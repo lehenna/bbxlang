@@ -1,0 +1,116 @@
+[p][icode]@bbxlang/react[/icode] shows a document in React 18.2 or later, with your own components in it. Documents stay what they are: text that anyone can write, without code.[/p]
+[code=sh]npm install @bbxlang/html @bbxlang/react[/code]
+[code=ts]import { renderView } from "@bbxlang/html";
+import { BbxView } from "@bbxlang/react";
+
+const components = { "site-search": SiteSearch, audio: AudioPlayer };
+const view = renderView(source, data, { components: libraries, keep: Object.keys(components) });
+
+<BbxView view={view} components={components} />;[/code]
+[p][icode]keep[/icode] says what your app draws: [url=/docs/user-components/]host components[/url] and official ones. What has no state and is not yours stays as HTML, so a bracket of thousands of elements costs React almost nothing.[/p]
+[alert type=info title="Make the view on the server"]A view is plain JSON. In a server component, the browser gets no WebAssembly: only about 3 KB of JavaScript.[/alert]
+
+[h2]Actions and links[/h2]
+[p]Put [icode]BbxActions[/icode] around your documents, in a client component:[/p]
+[code=ts]"use client";
+
+export function SiteActions({ children }) {
+  const router = useRouter();
+  return (
+    <BbxActions
+      actions={{ "cart.add": (id) => cart.add(id) }}
+      onNavigate={(href) => router.push(href)}
+      onPrefetch={(href) => router.prefetch(href)}
+    >
+      {children}
+    </BbxActions>
+  );
+}[/code]
+[list]
+  [*] [icode]actions[/icode] and [icode]onError[/icode] are those of [url=/docs/actions/]hydrate[/url].
+  [*] [icode]onNavigate[/icode] gets plain clicks on links to your site, also the ones of [icode][pagination][/icode], and its search forms ([icode][form][/icode] without [icode]action[/icode]). New tabs, other sites and anchors stay with the browser. Its third argument is the [icode]<a>[/icode] or the [icode]<form>[/icode], for example to call [icode]router.replace[/icode] for forms. If it returns a promise, that element has [icode]aria-busy[/icode] until it ends.
+  [*] [icode]locale[/icode] is the language of [icode][time format=…][/icode].
+  [*] If [icode]BbxView[/icode] is in a client component, it takes these props itself.
+  [*] [icode]useBbxAction("cart.add")[/icode] calls an action from your own components.
+[/list]
+
+[h2]Your components[/h2]
+[p]A host component gets its props in camelCase, already validated, and its content as [icode]children[/icode]. One that replaces an official component also gets [icode]html[/icode]: the attributes of its first tag. Spread them to keep its look.[/p]
+[code=ts]import type { BbxComponents, BbxOfficialProps } from "@bbxlang/react";
+
+function AudioPlayer({ src, html }: BbxOfficialProps<"audio">) {
+  return <Player {...html} src={src} />;
+}
+
+const components: BbxComponents<{ "site-search": { q?: string } }> = {
+  "site-search": SiteSearch,
+  audio: AudioPlayer,
+};[/code]
+[p]Write their types from the libraries that declare them, so both cannot disagree:[/p]
+[code=sh]npx bbxlang types sheets/site.bbx --out app/hosts.ts[/code]
+[code=ts]import type { BbxHosts } from "./hosts";
+
+const components: BbxComponents<BbxHosts> = { "site-search": SiteSearch, audio: AudioPlayer };[/code]
+[p]With [icode]--check[/icode], it fails in CI when the file is out of date. A prop of type [icode]any[/icode] is [icode]unknown[/icode]: say what it is with [icode]BbxHosts & { "site-filters": { filters: Filter[] } }[/icode].[/p]
+[p]To draw links with your router's component, pass [icode]link={SiteLink}[/icode] and ask for the view with [icode]links: "component"[/icode].[/p]
+
+[h2]When the data changes[/h2]
+[p]Render again with a new view, or refresh the server component. What the reader wrote, the focus, the open tab and the open details stay. Items of [icode][each][/icode] move with their state if they have an [icode]id[/icode], or the field given with [icode]key=[/icode].[/p]
+[alert type=warning title="A view contains HTML"]It is as safe as the output of [icode]render[/icode], so it must come from [icode]renderView[/icode]. Do not build one from what a user sends.[/alert]
+[h2]In Next.js[/h2]
+[p]Import a [icode].bbx[/icode] and use it as a component. Its props are its data:[/p]
+[code=ts]// next.config.ts
+import { withBbx } from "@bbxlang/react/next";
+
+export default withBbx({});
+
+// app/page.tsx
+import Songs from "../sheets/songs.bbx";
+
+export default async function Page() {
+  return <Songs songs={await getSongs()} />;
+}[/code]
+[p]It is a server component: the page arrives as HTML, and the browser gets neither the document nor WebAssembly. Only what needs the browser is a client component, such as tabs, or those of yours that say [icode]"use client"[/icode].[/p]
+[h3]Actions of a page[/h3]
+[p]The page that uses a document says what its actions do, so two pages can have a [icode]save[/icode] each:[/p]
+[code=ts]// app/songs/page.tsx
+import Songs from "../../sheets/songs.bbx";
+
+async function save(id: string) {
+  "use server";
+  await db.favorites.add(id); // on the server
+  revalidatePath("/songs");
+}
+
+export default async function Page() {
+  return <Songs songs={await getSongs()} actions={{ save }} />;
+}[/code]
+[list]
+  [*] In a server component they are server functions. They get the value, or what the form has: check it.
+  [*] For those of the browser, put a [icode]BbxActions[/icode] around the document, in a client component.
+  [*] Those that the page does not give are looked for in the [icode]BbxActions[/icode] around, such as the one of [icode]layout.tsx[/icode].
+[/list]
+[p][icode]bbx-components.tsx[/icode], next to [icode]package.json[/icode] or in [icode]src/[/icode], says what your app draws in every document:[/p]
+[code=ts]// bbx-components.tsx
+import type { BbxComponents } from "@bbxlang/react";
+
+export const components: BbxComponents<BbxHosts> = { "site-search": SiteSearch, audio: AudioPlayer };
+export { default as link } from "next/link"; // optional: draws the links[/code]
+[list]
+  [*] The [icode]components[/icode] of [url=/docs/tooling/]bbxlang.config.json[/url] are the libraries that documents can use, and its [icode]actions[/icode], the ones that exist.
+  [*] An error in a document stops the build, with its file and line. In development, editing one updates the page.
+  [*] What every page shares goes in a [icode]BbxActions[/icode] of a client component, around the pages.
+  [*] Filters live in the URL: a host component calls [icode]router.replace("/?q=…")[/icode] and the page is evaluated again.
+  [*] After an action that changes data, call [icode]router.refresh()[/icode].
+  [*] Documents that users write, or that live in a database, go through [icode]renderView[/icode].
+[/list]
+[alert type=warning title="Import them from server components"]In a client component it also works, but the browser downloads about 375 KB more to evaluate it. Pass the document as its [icode]children[/icode] instead.[/alert]
+[p]The repository has a [url=https://github.com/Lehenna/bbxlang/tree/main/examples/next]complete Next.js example[/url].[/p]
+
+[h2]In Vite[/h2]
+[p]The same import works with a plugin:[/p]
+[code=ts]// vite.config.ts
+import { bbx } from "@bbxlang/react/vite";
+
+export default defineConfig({ plugins: [bbx(), react()] });[/code]
+[p]An app that runs only in the browser evaluates its documents there, with about 375 KB more. In Astro, use [url=/docs/astro/]@bbxlang/astro[/url]: it does not need React.[/p]

@@ -1,0 +1,66 @@
+[p]A bbxlang document is text with tags in square brackets. If you have written BBCode, you already know everything on this page except a few small additions, marked [badge type=info]New[/badge].[/p]
+
+[h2]Tags[/h2]
+[p]A tag opens with [icode][name][/icode] and closes with [icode][/name][/icode]. Tags can nest. Every classic BBCode tag works and means the same thing.[/p]
+[code=bbx-live][b]bold[/b], [i]italic[/i], [u]underline[/u], [s]strike[/s]
+[url=https://example.com]a link[/url] and [email]ada@example.com[/email]
+[quote=Ada]The engine might compose music.[/quote]
+[icode]fn main() {}[/icode]
+[list]
+[*] one
+[*] two
+[/list][/code]
+[list]
+  [*] Tag names are case-insensitive: [icode][B][/icode] is [icode][b][/icode]. The formatter writes them in lowercase.
+  [*] Tags that never have content, such as [icode][hr][/icode], [icode][br][/icode], [icode][divider][/icode] and [icode][field][/icode], need no closing tag. A trailing [icode]/][/icode] is allowed too.
+  [*] [icode][*][/icode] list items close themselves at the next [icode][*][/icode].
+  [*] A tag that bbxlang does not know is shown as text, and the checker warns about it with a suggestion.
+[/list]
+
+[h2]Text and line breaks[/h2]
+[p]Text is written as is, and always escaped: [icode]<script>[/icode] in a post is shown as text, never run. A line break in text becomes a [icode]<br>[/icode]. Line breaks between block tags, such as two paragraphs or a list after a heading, are ignored, so you can format your source freely.[/p]
+[code=bbx-live]First line
+second line, same paragraph.
+
+[p]A paragraph.[/p]
+[p]Another paragraph.[/p][/code]
+
+[h2]Attributes [badge type=info]New[/badge][/h2]
+[p]The classic [icode][tag=value][/icode] form still works. Tags can also take named attributes, separated by spaces:[/p]
+[code=bbx-live][url=https://example.com newtab]opens in a new tab[/url]
+[alert type=warning title="Heads up"]Named attributes.[/alert]
+[badge=success]Shorthand for type=success[/badge][/code]
+[table]
+  [tr][th]Form[/th][th]Example[/th][th]Meaning[/th][/tr]
+  [tr][td]Default value[/td][td][icode][quote=Ada][/icode][/td][td]Sets the tag's main attribute (here, [icode]author[/icode]).[/td][/tr]
+  [tr][td]Word[/td][td][icode]type=warning[/icode][/td][td]A single word, no quotes needed.[/td][/tr]
+  [tr][td]Quoted[/td][td][icode]title="Heads up"[/icode][/td][td]Any text, including spaces.[/td][/tr]
+  [tr][td]Flag[/td][td][icode]required[/icode][/td][td]A name alone means [icode]true[/icode].[/td][/tr]
+  [tr][td]Value[/td][td][icode]title={{p.name}}[/icode][/td][td]A value from your data. See [url=/docs/values/]Values[/url].[/td][/tr]
+[/table]
+[p]Every tag also accepts four global attributes: [icode]id[/icode], [icode]class[/icode], [icode]color[/icode] (text color) and [icode]bg[/icode] (background).[/p]
+[code=bbx-live][box pad=md bg=#ecfccb color=#1a2e05]A box with custom colors.[/box][/code]
+
+[h2]Comments [badge type=info]New[/badge][/h2]
+[p]Comments start with [icode][!--[/icode] and end with [icode]--][/icode]. They can span lines and never reach the output.[/p]
+[code=bbx][!-- Only for writers and reviewers. --]
+Visible text.[/code]
+
+[h2]Escapes[/h2]
+[p]To write a literal bracket, double it: [icode][[[/icode] writes [icode][[/icode] and [icode]]][/icode] writes [icode]][/icode]. To show a whole fragment exactly as written, use [icode][raw][/icode] (or the classic [icode][noparse][/icode]). The content of [icode][code][/icode] and [icode][icode][/icode] is never parsed either.[/p]
+[code=bbx-live]Write [[b]] for bold.
+[raw][b]Not bold[/b] and {{not a value}}[/raw][/code]
+
+[h2]Errors are never fatal[/h2]
+[p]A broken document still renders: an unclosed tag is closed for you, and a stray closing tag is shown as text. The [url=/docs/tooling/]checker[/url] reports each problem with its position, so writers can fix it.[/p]
+[code=bbx-live][b]Bold that never ends
+[/i] stray closing tag
+[crad]typo in a tag name[/crad][/code]
+
+[h2]Grammar at a glance[/h2]
+[code=txt]document  := (text | value | tag | comment | escape)*
+value     := "{{" expr "}}"
+tag       := "[" name ("=" default)? attr* "/"? "]" content "[/" name "]"
+attr      := name ("=" (word | "quoted text" | value))?
+comment   := "[!--" … "--]"
+escape    := "[[" | "]]"[/code]

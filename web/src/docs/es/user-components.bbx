@@ -1,0 +1,97 @@
+[p]Cuando una pieza se repite (la tarjeta de un producto, el nombre de un usuario, la fila de un partido), defínela una vez como componente y úsala como cualquier otra etiqueta. Un componente se escribe en bbxlang: sin código y sin compilación aparte.[/p]
+[code=bbx-live][component name=product-card]
+  [prop name=product type=any required]
+  [prop name=compact type=bool]
+  [card title={{product.name}} footer="{{product.price}} €"]
+    [if {{!compact}}]{{product.description}}[/if]
+    [slot]
+  [/card]
+[/component]
+
+[grid cols=3]
+  [each {{products}} as=p]
+    [product-card product={{p}}][badge type=info]#{{p.id}}[/badge][/product-card]
+  [/each]
+[/grid][/code]
+
+[h2]Definir un componente[/h2]
+[p][icode][component name=…][/icode] define un componente; su contenido es lo que renderiza cada uso. El nombre debe llevar un [icode]-[/icode] ([icode]product-card[/icode], [icode]user-chip[/icode]), como los custom elements de HTML, y no puede ser el de un componente incluido ([icode]media-card[/icode], [icode]avatar-group[/icode]). Las definiciones van en el nivel superior del documento, antes o después de sus usos, y por sí solas no renderizan nada.[/p]
+
+[h3]Props[/h3]
+[p]Cada [icode][prop][/icode] declara un valor que recibe el componente. Dentro del componente es [icode]{{nombre}}[/icode]; al usarlo, es un atributo.[/p]
+[code=bbx][component name=user-chip doc="El nombre de un usuario como insignia."]
+  [prop name=name required doc="El nombre que se muestra."]
+  [prop name=tone type=enum values="neutral, success, warning" default=neutral]
+  [prop name=size type=int default=1]
+  [badge type={{tone}}]{{name}}[/badge]
+[/component]
+
+[user-chip name={{user.name}} tone=success][/code]
+[table]
+  [tr][th]Atributo[/th][th]Significado[/th][/tr]
+  [tr][td][icode]name[/icode][/td][td]El nombre de la prop. [icode][prop=title][/icode] equivale a [icode][prop name=title][/icode].[/td][/tr]
+  [tr][td][icode]type[/icode][/td][td][icode]text[/icode] (por defecto), [icode]url[/icode], [icode]color[/icode], [icode]length[/icode], [icode]space[/icode], [icode]size[/icode], [icode]int[/icode], [icode]number[/icode], [icode]bool[/icode], [icode]ident[/icode], [icode]options[/icode], [icode]any[/icode] (objetos y listas, como un producto entero) o [icode]enum[/icode].[/td][/tr]
+  [tr][td][icode]values[/icode][/td][td]Los valores de un [icode]enum[/icode]: [icode]values="sm, md, lg"[/icode].[/td][/tr]
+  [tr][td][icode]required[/icode][/td][td]Todo uso debe darla.[/td][/tr]
+  [tr][td][icode]default[/icode][/td][td]El valor cuando no se da, o no es válido.[/td][/tr]
+  [tr][td][icode]doc[/icode][/td][td]Qué es, lo muestran los editores.[/td][/tr]
+[/table]
+[p]Las props se validan por su tipo igual que los atributos de los componentes incluidos: una [icode]url[/icode] siempre es segura, un [icode]int[/icode] es un número y un [icode]enum[/icode] es uno de sus valores. Un valor inválido escrito en el código es un error para [icode]compile[/icode] y [icode]check[/icode]; si viene de los datos, se usa el valor por defecto.[/p]
+[p][icode][user-chip=Ada][/icode] da valor a la primera prop, como hace [icode][url=…][/icode].[/p]
+
+[h3]Solo sus props[/h3]
+[p]Un componente ve sus props y nada más: ni los datos del documento ni las variables de los [icode][each][/icode] que lo rodean. Eso lo hace predecible: lo que muestra depende solo de lo que recibe. [icode]check[/icode] avisa ([icode]BBX304[/icode]) de cualquier [icode]{{valor}}[/icode] dentro que no sea una prop.[/p]
+
+[h2]El slot[/h2]
+[p][icode][slot][/icode] muestra el contenido que un uso le da al componente, entre sus etiquetas. Ese contenido pertenece al lugar donde está escrito: ve los datos y variables de ese lugar, no las props del componente.[/p]
+[code=bbx-live][component name=note-box]
+  [prop name=title]
+  [alert title={{title}}][slot]Nada que añadir.[/slot][/alert]
+[/component]
+
+[note-box title="Hola {{user.name}}"]Tienes {{cart.count}} artículos.[/note-box]
+[note-box title=Vacío][/note-box][/code]
+[p]Escrito con contenido ([icode][slot]…[/slot][/icode]), ese contenido se muestra cuando el uso no da ninguno. Su etiqueta de cierre es opcional: un [icode][slot][/icode] suelto también funciona. Lo mismo vale para los usos de un componente: [icode][user-chip name=Ada][/icode] no necesita [icode][/user-chip][/icode] si no tiene contenido. Las etiquetas de apertura y cierre del mismo nombre se emparejan como paréntesis, así que un componente también puede contenerse a sí mismo: [icode][x-box]a [x-box]b[/x-box] c[/x-box][/icode].[/p]
+
+[h2]Componentes dentro de componentes[/h2]
+[p]Un componente puede usar otros y pasarles su slot. No puede usarse a sí mismo, ni directamente ni a través de otros: es un error ([icode]BBX303[/icode]) y no renderiza nada.[/p]
+[code=bbx][component name=price-tag][prop name=price type=number][badge]{{price}} €[/badge][/component]
+
+[component name=product-row]
+  [prop name=product type=any]
+  [row justify=between]{{product.name}} [price-tag price={{product.price}}][/row]
+[/component][/code]
+
+[h2]Bibliotecas de componentes[/h2]
+[p]Para compartir componentes entre documentos, guárdalos en su propio código y pásalos con la opción [icode]components[/icode]: un nombre (cualquier etiqueta, como un nombre de archivo) y un código que solo tenga definiciones. Todo documento compilado con ella puede usarlos.[/p]
+[code=ts]import { compile } from "@bbxlang/html";
+
+const components = { "cards.bbx": readFileSync("cards.bbx", "utf8") };
+const template = compile(page, { components });
+template.components(); // [{ name: "product-card", props: [{ name: "product", type: …, required: true }], … }]
+
+render(post, data, { components }); // render() también las acepta[/code]
+[code=rust]let mut options = bbxlang_html::Options::default();
+options.language.components.insert("cards.bbx".into(), cards_source);
+let template = bbxlang_html::compile_with(page, &options)?;[/code]
+[p]Los diagnósticos de una biblioteca llevan su nombre en [icode]file[/icode]. [icode]Template.components()[/icode] lista todos los componentes que puede usar una plantilla, con sus props, para autocompletado y formularios en editores.[/p]
+
+[h2]Componentes host[/h2]
+[p]Algunas piezas necesitan lógica: una barra de filtros, un reproductor, un mapa. Con [icode]host[/icode], una biblioteca declara un componente que dibuja tu plataforma (un componente de React, una vista nativa…). Los documentos lo usan como cualquier otra etiqueta.[/p]
+[code=bbx][component name=site-filters host doc="La barra de filtros de una lista."]
+  [prop name=filters type=any required]
+  [prop name=q]
+  [form action=filter][field name=q label=Buscar value={{q}}][/form]
+[/component][/code]
+[list]
+  [*] En el [url=/es/docs/api/]árbol de vista[/url], cada uso es un nodo [icode]host[/icode] con sus props y el contenido que recibió.
+  [*] Su propio contenido es el respaldo: lo que muestran el HTML, el texto plano y las plataformas que no lo dibujan. Sin contenido, equivale a [icode][slot][/icode].
+  [*] Las props llegan validadas y con sus valores por defecto. Una inválida o [icode]null[/icode] se omite; si falta una [icode]required[/icode], ese uso muestra el respaldo.
+  [*] [icode]any[/icode] no se valida por dentro: para un enlace, usa una prop de tipo [icode]url[/icode].
+  [*] Solo las bibliotecas pueden definir hosts ([icode]BBX306[/icode]) y un documento no puede redefinirlos: así, quien escribe documentos no puede cambiar los tipos en los que confía tu código.
+  [*] Las props no pueden llamarse [icode]children[/icode], [icode]html[/icode], [icode]key[/icode] ni [icode]ref[/icode], y van en minúsculas.
+[/list]
+
+[h2]Cómo se renderiza[/h2]
+[p]Cada uso se sustituye por el contenido del componente, así que el [url=/es/docs/api/]árbol de vista[/url] ([icode]renderTree[/icode]), el HTML y el texto plano nunca contienen componentes propios, salvo los host en el árbol: cualquier renderizador obtiene el mismo resultado sin trabajo extra. Las plantillas compiladas compilan cada componente una vez.[/p]
+[p]El renderizado se detiene a 32 componentes de profundidad, y un render expande componentes y slots hasta un presupuesto de 8 MiB de su código fuente: a partir de ahí, los usos siguientes no renderizan nada. Así, un post que define componentes que se usan unos a otros varias veces no puede crecer de forma exponencial. [icode]check[/icode] avisa ([icode]BBX305[/icode]) de un componente o un documento que supera alguno de los dos límites.[/p]

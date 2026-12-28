@@ -1,0 +1,67 @@
+[p]bbxlang renders semantic HTML with [icode]bbx-*[/icode] classes and nothing else: no inline layout, no framework. Style it with the optional default theme, with your own CSS, or by mapping every class to your design system's classes.[/p]
+
+[h2]The default theme[/h2]
+[p][icode]@bbxlang/html/bbxlang.css[/icode] styles every component with CSS variables. It is optional: import it, or write your own CSS for the same classes.[/p]
+[code=ts]import "@bbxlang/html/bbxlang.css";[/code]
+[p]Every rule of the theme has zero specificity ([icode]:where()[/icode]), so any CSS of yours wins without [icode]!important[/icode].[/p]
+
+[h3]Light and dark[/h3]
+[p]The theme follows the system preference. Set [icode]data-bbx-scheme[/icode] on [icode]<html>[/icode] or on any container to choose instead, for instance to follow your site's own theme switch:[/p]
+[code=html]<html data-bbx-scheme="dark">            <!-- everything dark -->
+<div data-bbx-scheme="light">…</div>     <!-- this part light, whatever the system says -->[/code]
+
+[h3]Variables[/h3]
+[p]Override any variable on [icode]:root[/icode], or on a container to theme only part of a page: a tournament, a user's profile, a preview.[/p]
+[code=css].tournament-page {
+  --bbx-primary: #c6ff3d;
+  --bbx-radius: 0;
+  --bbx-font-mono: "JetBrains Mono", monospace;
+}[/code]
+[table]
+  [tr][th]Variables[/th][th]What[/th][/tr]
+  [tr][td][icode]--bbx-primary[/icode], [icode]secondary[/icode], [icode]success[/icode], [icode]warning[/icode], [icode]error[/icode], [icode]info[/icode], [icode]muted[/icode][/td][td]Colors of variants ([icode]type[/icode], [icode]variant[/icode]) and of [icode]color=[/icode] theme names[/td][/tr]
+  [tr][td][icode]--bbx-fg[/icode], [icode]bg[/icode], [icode]surface[/icode], [icode]border[/icode][/td][td]Text, background, raised surfaces and borders[/td][/tr]
+  [tr][td][icode]--bbx-radius[/icode], [icode]--bbx-font-mono[/icode][/td][td]Corner radius and monospace font[/td][/tr]
+  [tr][td][icode]--bbx-space-{none,xs,sm,md,lg,xl}[/icode][/td][td]The [icode]gap[/icode], [icode]padding[/icode] and [icode]margin[/icode] scale[/td][/tr]
+  [tr][td][icode]--bbx-text-{xs,sm,md,lg,xl,2xl}[/icode][/td][td]The [icode]size[/icode] scale[/td][/tr]
+  [tr][td][icode]--bbx-chart-{1…6}[/icode][/td][td]Series colors of [url=/docs/chart/][icode][chart][/icode][/url][/td][/tr]
+  [tr][td][icode]--bbx-hl-*[/icode][/td][td]Syntax highlighting, see [url=/docs/tooling/]Tooling[/url][/td][/tr]
+[/table]
+
+[h3]Design tokens[/h3]
+[p]The default theme is defined once, as JSON: [icode]bbxlang/tokens.json[/icode] in npm and [icode]bbxlang::theme::TOKENS[/icode] in Rust. The CSS variables are generated from it, and renderers for other platforms (native apps, PDF, email) can read the same values. A color is either one value or [icode]{ "light": …, "dark": … }[/icode].[/p]
+[code=ts]import tokens from "bbxlang/tokens.json" with { type: "json" };
+tokens.color.primary; // { light: "#4f46e5", dark: "#818cf8" }
+tokens.space.md;      // "1rem"[/code]
+
+[h2]Your own classes[/h2]
+[p]If your site already has a design system, give bbxlang your classes with the [icode]classes[/icode] option: a map from [b]slot[/b] to classes. Your classes are added after the [icode]bbx-*[/icode] class, never instead of it, so the default theme and your CSS can be combined or dropped freely.[/p]
+[code=ts]const classes = {
+  "button": "btn",
+  "button--primary": "btn-primary",
+  "card": "panel",
+  "card__title": "panel-title",
+};
+render("[button]Join[/button]", data, { classes });
+// <button type="button" class="bbx-button btn bbx-button--primary btn-primary">Join</button>
+
+const template = compile(source, { classes }); // compiled templates too[/code]
+[code=rust]let options = bbxlang_html::Options {
+    classes: bbxlang_html::Classes::new([("button", "btn"), ("card", "panel")]),
+    ..Default::default()
+};
+let html = bbxlang_html::render_with(source, &data, &options);[/code]
+[p]Classes are set by the host, never by authors: a document cannot change them. Slots and classes that are not valid class names are ignored.[/p]
+
+[h3]Slots[/h3]
+[p]A slot is a [icode]bbx-*[/icode] class without its prefix. There are three kinds:[/p]
+[list]
+  [*][b]Block[/b]: the component itself: [icode]card[/icode], [icode]alert[/icode], [icode]grid[/icode].
+  [*][b]Element[/b], after [icode]__[/icode]: a part of it: [icode]card__title[/icode], [icode]alert__body[/icode], [icode]tabs__tab[/icode].
+  [*][b]Modifier[/b], after [icode]--[/icode] or [icode]-[/icode]: a variant: [icode]alert--warning[/icode], [icode]button--ghost[/icode], [icode]align-center[/icode], [icode]font-mono[/icode].
+[/list]
+[p][icode]slots[/icode] lists the slots of every component, so an editor or a host can show them all and check its map. A test checks that the list matches the HTML exactly.[/p]
+[code=ts]import { slots } from "@bbxlang/html";
+slots.card;
+// ["card", "card__body", "card__footer", "card__header", "card__image", "card__title"][/code]
+[p]Classic tags ([icode][b][/icode], [icode][url][/icode], [icode][h1][/icode]…) render plain HTML elements with no class; style them through a container.[/p]

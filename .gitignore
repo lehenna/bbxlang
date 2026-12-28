@@ -1,0 +1,36 @@
+/target
+node_modules/
+packages/*/dist/
+packages/*/src/wasm/
+packages/*/src/wasm-editor/
+*.vsix
+
+# Secrets / local env
+.env
+.env.*
+!.env.example
+
+# Packaging and logs
+*.tgz
+*.log
+npm-debug.log*
+
+# Coverage
+*.profraw
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+
+# Claude local settings
+.claude/settings.local.json
+
+# Next.js example
+examples/next/.next/
+examples/next/next-env.d.ts
+*.tsbuildinfo
+
+# Astro example
+examples/astro/dist/
+examples/astro/.astro/

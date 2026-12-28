@@ -1,0 +1,56 @@
+[p]Los valores son la única idea nueva de bbxlang. [icode]{{ruta}}[/icode] inserta un dato, en el texto o en un atributo. Todos los ejemplos en vivo de esta página usan los mismos datos de muestra:[/p]
+[code=json]{
+  "user": { "name": "Ada", "isAdmin": true, "nickname": "" },
+  "cart": { "count": 3, "total": 54, "items": [{ "title": "Cuaderno" }] },
+  "products": [{ "id": 1, "name": "Cuaderno", "price": 12 }, …],
+  "tags": ["rust", "wasm", "bbcode"]
+}[/code]
+
+[h2]Rutas[/h2]
+[p]Una ruta recorre tus datos con puntos. Los números eligen una posición en una lista, empezando en 0, y [icode].length[/icode] da el tamaño de una lista o un texto.[/p]
+[code=bbx-live]¡Hola {{user.name}}!
+Tienes {{cart.items.length}} producto: {{cart.items.0.title}}.
+El segundo producto es {{products.1.name}}.[/code]
+
+[h2]Valores en atributos[/h2]
+[p]Un valor puede ser un atributo completo o parte de uno entre comillas.[/p]
+[code=bbx-live][card title={{products.0.name}} footer="Solo {{products.0.price}} €"]
+  Bienvenida de nuevo, {{user.name}}.
+[/card][/code]
+
+[h2]Cómo se muestran[/h2]
+[table]
+  [tr][th]Dato[/th][th]Salida[/th][/tr]
+  [tr][td]Textos y números[/td][td]Tal cual, escapados para HTML.[/td][/tr]
+  [tr][td][icode]true[/icode] / [icode]false[/icode][/td][td][icode]true[/icode] / [icode]false[/icode][/td][/tr]
+  [tr][td]Listas[/td][td]Elementos unidos por comas: [icode]a, b, c[/icode].[/td][/tr]
+  [tr][td]Objetos, [icode]null[/icode], rutas inexistentes[/td][td]Nada.[/td][/tr]
+[/table]
+[code=bbx-live]Etiquetas: {{tags}}
+No existe: [{{does.not.exist}}]
+Escapado: {{evil}}[/code]
+[alert type=success title="Siempre escapados"]Un valor nunca puede inyectar HTML. [icode]{{evil}}[/icode] contiene una etiqueta [icode]<img onerror>[/icode] y se muestra como texto. Las URL, colores y tamaños que llegan como valores también se validan: consulta [url=/es/docs/security/]Seguridad[/url].[/alert]
+
+[h2]Expresiones[/h2]
+[p]Dentro de [icode]{{…}}[/icode] puedes comparar valores y combinar condiciones. Este es todo el lenguaje:[/p]
+[table]
+  [tr][th]Operador[/th][th]Significado[/th][/tr]
+  [tr][td][icode]!a[/icode][/td][td]no[/td][/tr]
+  [tr][td][icode]a && b[/icode], [icode]a || b[/icode][/td][td]y, o (devuelven uno de los valores, como en JavaScript)[/td][/tr]
+  [tr][td][icode]==[/icode] [icode]!=[/icode] [icode]<[/icode] [icode]<=[/icode] [icode]>[/icode] [icode]>=[/icode][/td][td]comparaciones[/td][/tr]
+  [tr][td][icode]( … )[/icode][/td][td]agrupación[/td][/tr]
+  [tr][td][icode]"texto"[/icode], [icode]'texto'[/icode], [icode]42[/icode], [icode]true[/icode], [icode]false[/icode], [icode]null[/icode][/td][td]literales[/td][/tr]
+[/table]
+[code=bbx-live]Hola {{user.nickname || user.name}}.
+[if {{cart.total >= 50 && !user.banned}}]¡Envío gratis![/if]
+[if {{products.length > 2}}]Mucho donde elegir.[/if][/code]
+
+[h2]Lo que no pueden hacer[/h2]
+[p]No hay aritmética, ni ternario [icode]?:[/icode], ni asignaciones, ni llamadas a funciones, ni filtros. Es deliberado: las plantillas siguen siendo legibles para quien no programa y no pueden esconder lógica ni ejecutar trabajo costoso. Calcula lo que necesites en tus datos antes de renderizar.[/p]
+[code=ts]// En lugar de {{price * 1.21}} en la plantilla:
+template.render({ ...product, priceWithTax: formatPrice(product.price * 1.21) });[/code]
+[p]Si lo intentas, bbxlang te lo dice con un error claro ([icode]BBX103[/icode]) en vez de adivinar.[/p]
+
+[h2]Validar rutas[/h2]
+[p]Un valor inexistente se renderiza como nada, lo que es seguro pero fácil de pasar por alto. Pasa datos de muestra a [icode]check[/icode] o [icode]lint[/icode] y cada ruta desconocida se convierte en un aviso ([icode]BBX209[/icode]):[/p]
+[code=ts]check(source, { data: sampleData }); // aviso: ruta desconocida `user.nmae`, ¿quisiste decir `user.name`?[/code]

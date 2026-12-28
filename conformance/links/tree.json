@@ -1,0 +1,265 @@
+{
+  "version": 2,
+  "children": [
+    {
+      "type": "element",
+      "name": "url",
+      "props": {
+        "href": "https://site.com/es/a?b=1#c"
+      },
+      "children": [
+        {
+          "type": "text",
+          "value": "own"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "value": " "
+    },
+    {
+      "type": "element",
+      "name": "url",
+      "props": {
+        "href": "https://site.com",
+        "newtab": true
+      },
+      "children": [
+        {
+          "type": "text",
+          "value": "home"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "value": " "
+    },
+    {
+      "type": "element",
+      "name": "url",
+      "props": {
+        "href": "https://site.com/a"
+      },
+      "children": [
+        {
+          "type": "text",
+          "value": "https://site.com/a"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "value": " "
+    },
+    {
+      "type": "element",
+      "name": "url",
+      "props": {
+        "href": "/already"
+      },
+      "children": [
+        {
+          "type": "text",
+          "value": "path"
+        }
+      ]
+    },
+    {
+      "type": "break"
+    },
+    {
+      "type": "element",
+      "name": "url",
+      "props": {
+        "href": "https://site.com.evil.com/a"
+      },
+      "children": [
+        {
+          "type": "text",
+          "value": "longer host"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "value": " "
+    },
+    {
+      "type": "element",
+      "name": "url",
+      "props": {
+        "href": "https://site.com@evil.com/a"
+      },
+      "children": [
+        {
+          "type": "text",
+          "value": "user"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "value": " "
+    },
+    {
+      "type": "element",
+      "name": "url",
+      "props": {
+        "href": "https://site.com:8080/a"
+      },
+      "children": [
+        {
+          "type": "text",
+          "value": "port"
+        }
+      ]
+    },
+    {
+      "type": "break"
+    },
+    {
+      "type": "element",
+      "name": "url",
+      "props": {
+        "href": "http://site.com/a"
+      },
+      "children": [
+        {
+          "type": "text",
+          "value": "scheme"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "value": " "
+    },
+    {
+      "type": "element",
+      "name": "url",
+      "props": {
+        "href": "https://site.com//evil.com"
+      },
+      "children": [
+        {
+          "type": "text",
+          "value": "two slashes"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "value": " "
+    },
+    {
+      "type": "element",
+      "name": "url",
+      "props": {
+        "href": "//site.com/a"
+      },
+      "children": [
+        {
+          "type": "text",
+          "value": "no scheme"
+        }
+      ]
+    },
+    {
+      "type": "break"
+    },
+    {
+      "type": "element",
+      "name": "button",
+      "props": {
+        "href": "https://site.com/start",
+        "variant": "primary"
+      },
+      "children": [
+        {
+          "type": "text",
+          "value": "Start"
+        }
+      ]
+    },
+    {
+      "type": "element",
+      "name": "pagination",
+      "props": {
+        "page": 2,
+        "pages": 3,
+        "href": "https://site.com/shop?page={page}",
+        "prev": "https://site.com/shop",
+        "around": 1,
+        "label": "Pagination",
+        "prev-label": "Previous",
+        "next-label": "Next"
+      }
+    },
+    {
+      "type": "element",
+      "name": "avatar",
+      "props": {
+        "name": "Ada",
+        "href": "https://site.com/ada",
+        "size": "md",
+        "shape": "circle"
+      }
+    },
+    {
+      "type": "element",
+      "name": "user",
+      "props": {
+        "name": "Ada",
+        "href": "https://site.com/ada",
+        "size": "sm"
+      }
+    },
+    {
+      "type": "element",
+      "name": "media-card",
+      "props": {
+        "title": "Map",
+        "href": "https://site.com/map",
+        "image": "https://site.com/map.png",
+        "layout": "vertical"
+      }
+    },
+    {
+      "type": "element",
+      "name": "matchup",
+      "props": {
+        "a": "A",
+        "b": "B",
+        "href": "https://site.com/match"
+      }
+    },
+    {
+      "type": "element",
+      "name": "standings",
+      "props": {
+        "rows": [
+          {
+            "href": "https://site.com/ada",
+            "name": "Ada"
+          },
+          {
+            "href": "https://site.com.evil.com/eve",
+            "name": "Eve"
+          }
+        ],
+        "rank-label": "#",
+        "name-label": "Name"
+      }
+    },
+    {
+      "type": "element",
+      "name": "img",
+      "props": {
+        "src": "https://site.com/a.png",
+        "alt": "x"
+      }
+    }
+  ]
+}

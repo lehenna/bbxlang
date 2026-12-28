@@ -1,0 +1,35 @@
+[p]bbxlang nunca calcula: tus datos llegan listos para mostrarse y las plantillas solo los ordenan. Algunos componentes ayudan con los tipos de datos más comunes.[/p]
+[list]
+  [*] [url=/es/docs/datagrid/][icode][datagrid][/icode][/url]: cualquier lista de objetos como tabla.
+  [*] [url=/es/docs/standings/][icode][standings][/icode][/url]: una tabla de clasificación.
+  [*] [url=/es/docs/chart/][icode][chart][/icode][/url]: gráficos de barras, líneas, áreas y circulares, dibujados en el servidor.
+  [*] [icode][time][/icode], en esta página: una fecha que entienden tanto las máquinas como los lectores.
+[/list]
+
+[h2]Fechas[/h2]
+[p][icode][time][/icode] envuelve una fecha escrita para personas con la misma fecha escrita para máquinas ([icode]at[/icode], en ISO 8601). Los buscadores, los lectores de pantalla y los navegadores leen [icode]at[/icode]; las personas leen el contenido. Sin contenido, muestra [icode]at[/icode].[/p]
+[code=bbx-live]Empieza el [time at={{when.at}}]{{when.label}}[/time].[/code]
+
+[h3]En la zona horaria del lector[/h3]
+[p]Un servidor no puede conocer la zona horaria del lector. Con [icode]format[/icode], el [url=/es/docs/actions/]runtime[/url] vuelve a mostrar la fecha en el idioma y la zona horaria del lector al cargar la página, y conserva tu texto como descripción emergente. Sin el runtime, o antes de que se ejecute, se queda tu texto.[/p]
+[table]
+  [tr][th][icode]format[/icode][/th][th]Muestra[/th][/tr]
+  [tr][td][icode]date[/icode][/td][td]La fecha: [i]21 dic 2026[/i].[/td][/tr]
+  [tr][td][icode]time[/icode][/td][td]La hora: [i]18:00[/i].[/td][/tr]
+  [tr][td][icode]datetime[/icode][/td][td]Ambas.[/td][/tr]
+  [tr][td][icode]relative[/icode][/td][td]Cuánto falta o cuánto pasó: [i]dentro de 3 días[/i], [i]ayer[/i].[/td][/tr]
+[/table]
+[code=bbx][time at={{match.at}} format=relative]{{match.label}}[/time][/code]
+[code=ts]import { hydrate } from "@bbxlang/html/runtime";
+
+hydrate(document.body, { locale: "es-MX" }); // por defecto, el idioma del navegador[/code]
+[!-- props: time --]
+
+[h2]Cuenta atrás[/h2]
+[p][icode][countdown][/icode] muestra cuánto falta para una fecha, y [icode]done[/icode] cuando ya pasó. Sin el runtime, es la fecha.[/p]
+[code=bbx-live]Empieza en [countdown=2030-01-01T18:00:00Z done="Ya empezó"][/code]
+[!-- props: countdown --]
+
+[h2]Valoración[/h2]
+[code=bbx-live][rating=4.5 label="(120)"][/code]
+[!-- props: rating --]

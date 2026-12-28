@@ -1,0 +1,27 @@
+[p][icode][modal][/icode] es un diálogo que abre un [icode][button opens=…][/icode] con su [icode]id[/icode]. Es un [icode]<dialog>[/icode] de verdad: mantiene el foco dentro, se cierra con [kbd]Esc[/kbd] y oscurece la página que queda detrás.[/p]
+[code=bbx-live][button opens=reglas variant=secondary]Leer el reglamento[/button]
+[modal id=reglas title="Reglamento del torneo" close="Cerrar"]
+  [list=1]
+    [*] Equipos de 2 a 4 jugadores.
+    [*] Los partidos empiezan a su hora; 10 minutos de retraso es una derrota.
+    [*] Sé amable.
+  [/list]
+[/modal][/code]
+
+[h2]Sin JavaScript[/h2]
+[p]El botón lleva [icode]commandfor[/icode] y [icode]command="show-modal"[/icode], así que los navegadores actuales abren el diálogo por sí solos, y el botón de cerrar es un [icode]<form method="dialog">[/icode], que lo cierra en cualquier navegador. En los navegadores antiguos, [url=/es/docs/interactive/][icode]@bbxlang/html/runtime[/icode][/url] lo abre a partir de [icode]data-bbx-opens[/icode].[/p]
+[p][icode]open[/icode] lo renderiza ya abierto, dentro de la página (no como modal): útil para mensajes que deben leerse primero, o para mostrar su contenido sin nada de JavaScript.[/p]
+
+[h2]Formularios dentro[/h2]
+[p]Una modal puede contener cualquier cosa, también formularios. Un [url=/es/docs/actions/][icode][form action=…][/icode][/url] dentro llama a tu acción como siempre; cierra el diálogo desde tu acción cuando termine.[/p]
+[code=bbx][button opens=unirse]Unirse al equipo[/button]
+[modal id=unirse title="Unirse a {{team.name}}" size=sm close="Cerrar"]
+  [form action=team.join]
+    [field name=code label="Código de invitación" required]
+    [button]Unirse[/button]
+  [/form]
+[/modal][/code]
+
+[h2]Referencia[/h2]
+[!-- props: modal --]
+[p][icode]close[/icode] es el nombre accesible del botón [icode]×[/icode]: escríbelo en el idioma de tus lectores. En [icode][button][/icode], [icode]opens[/icode] recibe el [icode]id[/icode] de la modal y lo convierte en un botón normal (nunca envía un formulario).[/p]

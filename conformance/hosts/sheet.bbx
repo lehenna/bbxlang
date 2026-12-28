@@ -1,0 +1,7 @@
+Before
+[x-filters filters={{filters}} q={{q}} home={{evil}}]
+  [b]Given[/b] {{q}}
+[/x-filters]
+[x-player src={{song}}] [x-player src={{evil}}]cannot play[/x-player]
+[x-panel q={{q}}][i]through[/i][/x-panel]
+[each {{songs}} as=s][x-player src={{s.src}}][/each]

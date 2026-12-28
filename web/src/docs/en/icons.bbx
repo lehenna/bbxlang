@@ -1,0 +1,16 @@
+[p][icode][icon=trophy][/icode] draws an icon in the size and color of the text around it. They are part of the HTML, as SVG: no font and no other file to load.[/p]
+[code=bbx-live][icon=trophy] Champion [icon=heart color=error size=2rem label=Favorite]
+[button href=#join icon=user-plus]Join[/button] [badge icon=check type=success]Paid[/badge] [button action=demo icon=trash label=Delete variant=danger /][/code]
+[p]An icon is decoration, and screen readers skip it. When it says something that the text does not, give it a [icode]label[/icode]. A button with only an icon needs one too.[/p]
+[p]These also have an [icode]icon[/icode] attribute: [icode][button][/icode], [icode][badge][/icode], [icode][card][/icode], [icode][alert][/icode], [icode][details][/icode], [icode][page-header][/icode], [icode][section-header][/icode], [icode][empty-state][/icode], [icode][stat][/icode], [icode][fact][/icode], [icode][item][/icode], [icode][event][/icode], [icode][feature][/icode], [icode][file][/icode] and [icode][menu-item][/icode].[/p]
+
+[h2]All of them[/h2]
+[!-- icons --]
+
+[h2]With the icons of your app[/h2]
+[p]In React, keep [icode]icon[/icode] and give a component for it: it draws [icode][icon][/icode] and also those inside of buttons, badges and the rest. It gets any [icode]name[/icode], also those that are not in the list, which [icode]check[/icode] only warns about.[/p]
+[code=tsx]const view = renderView(source, data, { keep: ["icon"] });
+
+<BbxView view={view} components={{ icon: ({ name }) => <Icon name={name} /> }} />[/code]
+[p][small]The icons are from [url=https://tabler.io/icons]Tabler Icons[/url], with the MIT license.[/small][/p]
+[!-- props: icon --]

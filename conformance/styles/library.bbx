@@ -1,0 +1,12 @@
+[style]
+name {
+  position: relative;
+  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+  box-shadow: 0 1px 3px black / 20%, inset 0 0 0 1px #ff0000;
+  transform: translate(0, -2px) rotate(3deg);
+}
+[/style]
+[component name=score-chip]
+  [prop name=value type=int]
+  [badge style=name]{{value}}[/badge]
+[/component]

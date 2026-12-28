@@ -1,0 +1,67 @@
+[p]bbxlang produce HTML semántico con clases [icode]bbx-*[/icode] y nada más: sin estilos de maquetación en línea, sin framework. Dale estilo con el tema por defecto, que es opcional, con tu propio CSS, o asociando cada clase a las clases de tu sistema de diseño.[/p]
+
+[h2]El tema por defecto[/h2]
+[p][icode]@bbxlang/html/bbxlang.css[/icode] da estilo a todos los componentes con variables CSS. Es opcional: impórtalo, o escribe tu propio CSS para las mismas clases.[/p]
+[code=ts]import "@bbxlang/html/bbxlang.css";[/code]
+[p]Todas las reglas del tema tienen especificidad cero ([icode]:where()[/icode]), así que cualquier CSS tuyo gana sin [icode]!important[/icode].[/p]
+
+[h3]Claro y oscuro[/h3]
+[p]El tema sigue la preferencia del sistema. Pon [icode]data-bbx-scheme[/icode] en [icode]<html>[/icode] o en cualquier contenedor para elegir tú, por ejemplo para seguir el selector de tema de tu sitio:[/p]
+[code=html]<html data-bbx-scheme="dark">            <!-- todo oscuro -->
+<div data-bbx-scheme="light">…</div>     <!-- esta parte clara, diga lo que diga el sistema -->[/code]
+
+[h3]Variables[/h3]
+[p]Cambia cualquier variable en [icode]:root[/icode], o en un contenedor para tematizar solo una parte de la página: un torneo, el perfil de un usuario, una vista previa.[/p]
+[code=css].tournament-page {
+  --bbx-primary: #c6ff3d;
+  --bbx-radius: 0;
+  --bbx-font-mono: "JetBrains Mono", monospace;
+}[/code]
+[table]
+  [tr][th]Variables[/th][th]Qué son[/th][/tr]
+  [tr][td][icode]--bbx-primary[/icode], [icode]secondary[/icode], [icode]success[/icode], [icode]warning[/icode], [icode]error[/icode], [icode]info[/icode], [icode]muted[/icode][/td][td]Colores de las variantes ([icode]type[/icode], [icode]variant[/icode]) y de los nombres de tema en [icode]color=[/icode][/td][/tr]
+  [tr][td][icode]--bbx-fg[/icode], [icode]bg[/icode], [icode]surface[/icode], [icode]border[/icode][/td][td]Texto, fondo, superficies elevadas y bordes[/td][/tr]
+  [tr][td][icode]--bbx-radius[/icode], [icode]--bbx-font-mono[/icode][/td][td]Radio de las esquinas y fuente monoespaciada[/td][/tr]
+  [tr][td][icode]--bbx-space-{none,xs,sm,md,lg,xl}[/icode][/td][td]La escala de [icode]gap[/icode], [icode]padding[/icode] y [icode]margin[/icode][/td][/tr]
+  [tr][td][icode]--bbx-text-{xs,sm,md,lg,xl,2xl}[/icode][/td][td]La escala de [icode]size[/icode][/td][/tr]
+  [tr][td][icode]--bbx-chart-{1…6}[/icode][/td][td]Colores de las series de [url=/es/docs/chart/][icode][chart][/icode][/url][/td][/tr]
+  [tr][td][icode]--bbx-hl-*[/icode][/td][td]Resaltado de sintaxis, ver [url=/es/docs/tooling/]Herramientas[/url][/td][/tr]
+[/table]
+
+[h3]Tokens de diseño[/h3]
+[p]El tema por defecto se define una sola vez, en JSON: [icode]bbxlang/tokens.json[/icode] en npm y [icode]bbxlang::theme::TOKENS[/icode] en Rust. Las variables CSS se generan a partir de él, y los renderizadores de otras plataformas (apps nativas, PDF, correo) pueden leer los mismos valores. Un color es un solo valor o [icode]{ "light": …, "dark": … }[/icode].[/p]
+[code=ts]import tokens from "bbxlang/tokens.json" with { type: "json" };
+tokens.color.primary; // { light: "#4f46e5", dark: "#818cf8" }
+tokens.space.md;      // "1rem"[/code]
+
+[h2]Tus propias clases[/h2]
+[p]Si tu sitio ya tiene un sistema de diseño, pásale tus clases a bbxlang con la opción [icode]classes[/icode]: un mapa de [b]slot[/b] a clases. Tus clases se añaden después de la clase [icode]bbx-*[/icode], nunca en su lugar, así que puedes combinar el tema por defecto con tu CSS o quitar cualquiera de los dos.[/p]
+[code=ts]const classes = {
+  "button": "btn",
+  "button--primary": "btn-primary",
+  "card": "panel",
+  "card__title": "panel-title",
+};
+render("[button]Unirme[/button]", data, { classes });
+// <button type="button" class="bbx-button btn bbx-button--primary btn-primary">Unirme</button>
+
+const template = compile(source, { classes }); // también en plantillas compiladas[/code]
+[code=rust]let options = bbxlang_html::Options {
+    classes: bbxlang_html::Classes::new([("button", "btn"), ("card", "panel")]),
+    ..Default::default()
+};
+let html = bbxlang_html::render_with(source, &data, &options);[/code]
+[p]Las clases las pone quien integra bbxlang, nunca quien escribe el documento: un documento no puede cambiarlas. Los slots y las clases que no son nombres de clase válidos se ignoran.[/p]
+
+[h3]Slots[/h3]
+[p]Un slot es una clase [icode]bbx-*[/icode] sin el prefijo. Hay tres tipos:[/p]
+[list]
+  [*][b]Bloque[/b]: el componente en sí: [icode]card[/icode], [icode]alert[/icode], [icode]grid[/icode].
+  [*][b]Elemento[/b], tras [icode]__[/icode]: una parte de él: [icode]card__title[/icode], [icode]alert__body[/icode], [icode]tabs__tab[/icode].
+  [*][b]Modificador[/b], tras [icode]--[/icode] o [icode]-[/icode]: una variante: [icode]alert--warning[/icode], [icode]button--ghost[/icode], [icode]align-center[/icode], [icode]font-mono[/icode].
+[/list]
+[p][icode]slots[/icode] lista los slots de cada componente, para que un editor o una aplicación pueda mostrarlos todos y comprobar su mapa. Un test verifica que la lista coincide exactamente con el HTML.[/p]
+[code=ts]import { slots } from "@bbxlang/html";
+slots.card;
+// ["card", "card__body", "card__footer", "card__header", "card__image", "card__title"][/code]
+[p]Las etiquetas clásicas ([icode][b][/icode], [icode][url][/icode], [icode][h1][/icode]…) producen elementos HTML sin clase; dales estilo a través de un contenedor.[/p]

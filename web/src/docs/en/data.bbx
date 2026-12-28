@@ -1,0 +1,35 @@
+[p]bbxlang never computes: your data arrives ready to show, and templates only lay it out. A few components help with the most common kinds of data.[/p]
+[list]
+  [*] [url=/docs/datagrid/][icode][datagrid][/icode][/url]: any list of objects as a table.
+  [*] [url=/docs/standings/][icode][standings][/icode][/url]: a ranking table.
+  [*] [url=/docs/chart/][icode][chart][/icode][/url]: bar, line, area and pie charts, drawn on the server.
+  [*] [icode][time][/icode], on this page: a date that machines and readers both understand.
+[/list]
+
+[h2]Time[/h2]
+[p][icode][time][/icode] wraps a date written for people with the same date written for machines ([icode]at[/icode], in ISO 8601). Search engines, screen readers and browsers read [icode]at[/icode]; people read the content. Without content, it shows [icode]at[/icode].[/p]
+[code=bbx-live]Starts [time at={{when.at}}]{{when.label}}[/time].[/code]
+
+[h3]In the reader's time zone[/h3]
+[p]A server cannot know the reader's time zone. With [icode]format[/icode], the [url=/docs/actions/]runtime[/url] shows the date again in the reader's language and time zone when the page loads, and keeps your text as its tooltip. Without the runtime, or before it runs, your text stays.[/p]
+[table]
+  [tr][th][icode]format[/icode][/th][th]Shows[/th][/tr]
+  [tr][td][icode]date[/icode][/td][td]The date: [i]Dec 21, 2026[/i].[/td][/tr]
+  [tr][td][icode]time[/icode][/td][td]The time: [i]6:00 PM[/i].[/td][/tr]
+  [tr][td][icode]datetime[/icode][/td][td]Both.[/td][/tr]
+  [tr][td][icode]relative[/icode][/td][td]How far from now: [i]in 3 days[/i], [i]yesterday[/i].[/td][/tr]
+[/table]
+[code=bbx][time at={{match.at}} format=relative]{{match.label}}[/time][/code]
+[code=ts]import { hydrate } from "@bbxlang/html/runtime";
+
+hydrate(document.body, { locale: "es-MX" }); // the browser's language by default[/code]
+[!-- props: time --]
+
+[h2]Countdown[/h2]
+[p][icode][countdown][/icode] shows how much is left until a date, and [icode]done[/icode] once it is over. Without the runtime, it is the date.[/p]
+[code=bbx-live]Starts in [countdown=2030-01-01T18:00:00Z done="Started"][/code]
+[!-- props: countdown --]
+
+[h2]Rating[/h2]
+[code=bbx-live][rating=4.5 label="(120)"][/code]
+[!-- props: rating --]

@@ -1,0 +1,97 @@
+[p]Las acciones conectan una página con tu código. Hay [b]un solo atributo[/b], [icode]action[/icode], y un [icode]value[/icode] opcional. bbxlang nunca ejecuta código por sí mismo: solo marca qué acción llama cada elemento, y tu app decide qué pasa.[/p]
+
+[h2]Botones[/h2]
+[code=bbx-live][button action=cart.add value={{products.0.id}}]Añadir al carrito[/button]
+[button action=post.delete value=42 variant=danger]Borrar post[/button][/code]
+[p]Un botón con [icode]action[/icode] la llama al hacer clic, con su [icode]value[/icode]. Sin [icode]action[/icode], el botón envía su formulario. [icode]variant[/icode] define el aspecto ([icode]primary[/icode], [icode]secondary[/icode], [icode]danger[/icode], [icode]ghost[/icode], [icode]link[/icode]) y [icode]disabled[/icode] lo desactiva.[/p]
+
+[h2]Formularios[/h2]
+[code=bbx-live][form action=profile.update]
+  [field name=name label="Nombre" value={{user.name}} required]
+  [field name=email type=email label="Correo" placeholder="ada@example.com" required]
+  [field name=plan type=select label="Plan" options="Gratis, Pro, Equipo"]
+  [field name=bio type=textarea label="Biografía" rows=3]
+  [field name=terms type=checkbox label="Acepto los términos" required]
+  [button]Guardar[/button]
+[/form][/code]
+[p]Al enviarse, la acción del formulario recibe sus datos como un objeto, con el [icode]name[/icode] de cada campo como clave: [icode]{ name, email, plan, bio, terms }[/icode]. Mientras la acción se ejecuta, el botón de envío queda marcado con [icode]aria-busy[/icode].[/p]
+
+[h3]Campos[/h3]
+[p][icode][field][/icode] no tiene cierre. Su [icode]type[/icode] es uno de [icode]text[/icode] (por defecto), [icode]email[/icode], [icode]number[/icode], [icode]password[/icode], [icode]textarea[/icode], [icode]select[/icode], [icode]checkbox[/icode], [icode]switch[/icode], [icode]checkboxes[/icode], [icode]radio[/icode], [icode]file[/icode], [icode]date[/icode], [icode]time[/icode], [icode]url[/icode], [icode]tel[/icode], [icode]search[/icode], [icode]color[/icode], [icode]range[/icode] o [icode]hidden[/icode].[/p]
+[table]
+  [tr][th]Atributo[/th][th]Descripción[/th][/tr]
+  [tr][td][icode]name[/icode] *[/td][td]Clave del valor en los datos del formulario.[/td][/tr]
+  [tr][td][icode]label[/icode], [icode]placeholder[/icode][/td][td]Etiqueta visible y pista. La regla [icode]field-label[/icode] pide al menos una.[/td][/tr]
+  [tr][td][icode]value[/icode][/td][td]Valor inicial. Puede ser un [icode]{{valor}}[/icode].[/td][/tr]
+  [tr][td][icode]options[/icode][/td][td]Opciones para [icode]select[/icode] y [icode]radio[/icode]: [icode]"a, b, c"[/icode] o una lista de tus datos.[/td][/tr]
+  [tr][td][icode]required[/icode], [icode]disabled[/icode][/td][td]Validación y estado.[/td][/tr]
+  [tr][td][icode]min[/icode], [icode]max[/icode], [icode]step[/icode], [icode]rows[/icode][/td][td]Límites para números, rangos y fechas; líneas de un textarea.[/td][/tr]
+  [tr][td][icode]action[/icode][/td][td]Se llama con el nuevo valor cada vez que el campo cambia.[/td][/tr]
+[/table]
+[code=bbx-live][field name=q type=search placeholder="Buscar productos…" action=search]
+[field name=size type=radio label="Talla" options="S, M, L"]
+[field name=volume type=range label="Volumen" min=0 max=10 value=7][/code]
+
+[h3]Varias opciones, archivos y ayuda[/h3]
+[code=bbx-live][form action=demo]
+  [field name=roles type=checkboxes label="Puedo jugar" options="Aim, Speed, Reading" value="Aim, Reading" help="Los que quieras."]
+  [field name=logo type=file label=Logo accept="image/*"]
+  [field name=news type=switch label="Recibir noticias" value=true]
+  [field name=mail label=Correo value=ada@ error="No es una dirección."]
+[/form][/code]
+[p]El valor de [icode]checkboxes[/icode], y el de un [icode]select[/icode] con [icode]multiple[/icode], es una lista. El de [icode]file[/icode] es un [icode]File[/icode], que solo puede leer una función en el navegador. [icode]error[/icode] ocupa el lugar de [icode]help[/icode].[/p]
+[!-- props: field --]
+
+[h2]Filtros[/h2]
+[p][icode][filters][/icode] es un formulario sin acción: abre la misma página, o [icode]href[/icode], con sus campos en la dirección ([icode]?q=…&region=…[/icode]). Funciona sin JavaScript, y con [icode]onNavigate[/icode] la abre tu router. Lee la dirección donde preparas los datos y devuélvelos como [icode]value[/icode].[/p]
+[code=bbx-live][filters clear=Limpiar submit=Buscar]
+  [field name=q type=search placeholder="Equipo o jugador"]
+  [field name=region type=select options="Europa, América, Asia" placeholder=Todas value={{user.nickname}}]
+[/filters][/code]
+[p]La opción que las incluye todas es el [icode]placeholder[/icode] del [icode]select[/icode]: su valor está vacío.[/p]
+[!-- props: filters --]
+
+[h2]Conectar las acciones[/h2]
+[p]En el HTML, las acciones se convierten en atributos simples: [icode]data-bbx-action[/icode] y [icode]data-bbx-value[/icode]. El pequeño runtime (menos de 3 KB) los conecta con tus funciones y además cambia las [icode][tabs][/icode]:[/p]
+[code=ts]import { hydrate } from "@bbxlang/html/runtime";
+
+const stop = hydrate(element, {
+  actions: {
+    "cart.add": (id) => cart.add(id),
+    "profile.update": async (data) => api.save(data), // el botón queda aria-busy hasta que termine
+    search: (q) => runSearch(q),
+  },
+  onError: (error) => console.error(error),
+});
+
+stop(); // quita todos los listeners[/code]
+[table]
+  [tr][th]Elemento[/th][th]Se llama al[/th][th]Tu función recibe[/th][/tr]
+  [tr][td][icode][button action=…][/icode][/td][td]hacer clic[/td][td]su [icode]value[/icode][/td][/tr]
+  [tr][td][icode][form action=…][/icode][/td][td]enviar[/td][td]los datos del formulario como objeto[/td][/tr]
+  [tr][td][icode][field action=…][/icode][/td][td]cambiar[/td][td]el nuevo valor del campo[/td][/tr]
+[/table]
+[h3]En el navegador, en un servidor y más allá[/h3]
+[p]El [icode]value[/icode] es igual en todas partes, y siempre es JSON. Lo que viene después depende de dónde se ejecuta la función:[/p]
+[table]
+  [tr][th]Dónde[/th][th]Segundo argumento[/th][/tr]
+  [tr][td]Navegador[/td][td]El evento[/td][/tr]
+  [tr][td]Servidor[/td][td]Nada[/td][/tr]
+  [tr][td]Otra plataforma[/td][td]Lo que diga su renderer, o nada[/td][/tr]
+[/table]
+[p]Por eso, lo que una acción necesita va en su [icode]value[/icode]. Si un servidor necesita algo del evento, tómalo en el navegador y envía solo eso:[/p]
+[code=ts]hydrate(element, {
+  actions: {
+    // se ejecuta en el servidor
+    save: (id, event) => saveOnServer(id, { quick: (event as MouseEvent).shiftKey }),
+  },
+});[/code]
+[p]Otra plataforma, como un teléfono, funciona igual: su router o su vibración están donde tu app escribe la función, y el documento no cambia.[/p]
+[p]¿Usas React, Vue, Svelte o nada de JavaScript? Lee tú mismo los atributos [icode]data-bbx-*[/icode]. Ese es todo el contrato.[/p]
+
+[h2]Los nombres de acción son texto literal[/h2]
+[p]Una acción siempre se escribe literalmente en el código, nunca como [icode]{{valor}}[/icode]. Escribir [icode]action={{x}}[/icode] es un error ([icode]BBX208[/icode]). Así se garantiza que los datos pueden elegir [i]qué valor[/i] se envía, pero nunca [i]qué función[/i] se ejecuta, y que leer una plantilla te dice todo lo que puede hacer.[/p]
+[p]Dale al validador la lista de acciones que admite tu app y cualquier otro nombre será un error, con sugerencia:[/p]
+[code=ts]check(source, { actions: ["cart.add", "profile.update", "search"] });
+// error: acción desconocida `cart.ad`, ¿quisiste decir `cart.add`? [BBX207][/code]
+[alert type=warning title="Valida en el servidor"]bbxlang le dice a tu código qué acción se activó y con qué valor. Trata ese valor como cualquier otra entrada de usuario y valídalo antes de actuar.[/alert]

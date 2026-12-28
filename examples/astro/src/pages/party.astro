@@ -1,0 +1,21 @@
+---
+import Site from "../layouts/Site.astro";
+import Songs from "../sheets/songs.bbx";
+
+const songs = ["Drift", "Echo"].map((name) => ({ id: name.toLowerCase(), name, artist: "Artist 1", src: `/audio/${name.toLowerCase()}.mp3` }));
+---
+
+<Site title="Party"><div id="party"><Songs songs={songs} /></div></Site>
+
+<script>
+  import { hydrate } from "@bbxlang/html/runtime";
+
+  // The same document as in the first page, and here its button does something else.
+  hydrate(document.querySelector("#party")!, {
+    actions: {
+      "favorites.add": (id) => {
+        document.querySelector("[role=status]")!.textContent = `${id} plays next`;
+      },
+    },
+  });
+</script>

@@ -1,0 +1,30 @@
+{
+  "user": { "name": "Ada", "isAdmin": false },
+  "cart": { "count": 2 },
+  "products": [
+    {
+      "id": 1,
+      "name": "Notebook",
+      "image": "https://picsum.photos/seed/notebook/400/240",
+      "price": 12,
+      "stock": 12,
+      "description": "A5, dotted pages, lies flat when open."
+    },
+    {
+      "id": 2,
+      "name": "Desk lamp",
+      "image": "https://picsum.photos/seed/lamp/400/240",
+      "price": 39,
+      "stock": 0,
+      "description": "Warm light, adjustable arm."
+    },
+    {
+      "id": 3,
+      "name": "Headphones",
+      "image": "https://picsum.photos/seed/headphones/400/240",
+      "price": 59,
+      "stock": 3,
+      "description": "Wireless, 30 hours of battery."
+    }
+  ]
+}

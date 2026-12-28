@@ -1,0 +1,70 @@
+[p]Give your documents and components their own look with [icode][style][/icode]. It is written like CSS, with fewer things to learn, and it looks the same on every platform.[/p]
+[code=bbx][style]
+match-row {
+  display: flex;
+  align-items: center;
+  gap: md;
+  padding: sm md;
+  background: surface;
+  border: 1px solid border;
+  border-radius: md;
+}
+match-row:hover { border-color: primary; }
+live { background: error / 10%; }
+
+@media (max-width: sm) {
+  match-row { flex-direction: column; }
+}
+[/style]
+
+[box style="match-row {{match.state}}"]…[/box][/code]
+[p]A small one, with its result:[/p]
+[code=bbx-live][style]
+team { display: flex; align-items: center; gap: sm; padding: sm md; border: 1px solid border; border-radius: md; }
+name { flex: 1; font-weight: 600; }
+winner { background: success / 12%; border-color: success; }
+list { display: flex; flex-direction: column; gap: sm; }
+[/style]
+[box style=list]
+  [box style="team winner"][box style=name]Night Owls[/box]5[/box]
+  [box style=team][box style=name]Blue Comets[/box]3[/box]
+[/box][/code]
+[p][icode][style][/icode] goes at the top level. Any component takes [icode]style=[/icode], with up to four names: the last one wins.[/p]
+
+[h2]If you come from CSS[/h2]
+[table]
+  [tr][th]CSS[/th][th]bbxlang[/th][/tr]
+  [tr][td]Selectors, specificity, [icode]!important[/icode][/td][td]Only names. In [icode]style="a b"[/icode], [icode]b[/icode] wins.[/td][/tr]
+  [tr][td]Variables[/td][td]Names of the [url=/docs/theme/]theme[/url]: [icode]md[/icode], [icode]primary[/icode], [icode]surface[/icode].[/td][/tr]
+  [tr][td][icode]color-mix()[/icode][/td][td][icode]primary / 10%[/icode]: that color, 10% opaque.[/td][/tr]
+  [tr][td][icode]flex-start[/icode], [icode]flex-end[/icode][/td][td][icode]start[/icode], [icode]end[/icode][/td][/tr]
+  [tr][td][icode]color: inherit[/icode][/td][td][icode]color: currentColor[/icode][/td][/tr]
+  [tr][td][icode]box-sizing[/icode][/td][td]Always [icode]border-box[/icode].[/td][/tr]
+  [tr][td][icode]:hover[/icode], [icode]:focus[/icode], [icode]:active[/icode], [icode]:disabled[/icode], [icode]:checked[/icode][/td][td]The same.[/td][/tr]
+  [tr][td][icode]@media (max-width: 640px)[/icode][/td][td]The same, also with names: [icode]sm[/icode], [icode]md[/icode], [icode]lg[/icode], [icode]xl[/icode].[/td][/tr]
+  [tr][td][icode]calc()[/icode], [icode]url()[/icode], [icode]::before[/icode], [icode]float[/icode], [icode]@keyframes[/icode][/td][td]They do not exist.[/td][/tr]
+[/table]
+[list]
+  [*] [icode]display[/icode] is [icode]block[/icode] until you set it: [icode]gap[/icode] needs [icode]flex[/icode] or [icode]grid[/icode]. [icode]check[/icode] warns when a property does nothing.
+  [*] The color of the text is [icode]text[/icode].
+  [*] Dark mode needs nothing: the colors of the theme change with it.
+  [*] The styles of a document work only in it. Those of a library work in every document and library that is given with it.
+  [*] Attributes such as [icode]color=[/icode] win over the styles.
+[/list]
+[p]A mistake is never silent: [icode]check[/icode] says which property or value is wrong and suggests another. The editor extension completes properties and values.[/p]
+
+[h2]Choose a style with data[/h2]
+[p][icode]style="match-row {{match.state}}"[/icode] adds the style with that name. A value that is not the name of a style adds nothing.[/p]
+
+[h2]In your page[/h2]
+[p]Styles become plain CSS, with a class for each one and no JavaScript. It does not depend on the data, so you can keep it with the source.[/p]
+[code=ts]import { css, render } from "@bbxlang/html";
+
+const page = `<style>${css(source)}</style>${render(source, data)}`;[/code]
+[p]In [url=/docs/react/]React[/url] there is nothing to do: [icode]BbxView[/icode] puts it in the page.[/p]
+
+[h2]What documents cannot do[/h2]
+[p]Documents written by other people cannot change the page around them: [icode]position: absolute[/icode], [icode]z-index[/icode], [icode]transform[/icode] and negative margins only work in component libraries, which are yours. A document can still make itself large: give its container [icode]contain: paint[/icode] to keep what overflows inside.[/p]
+
+[h2]Styles or classes?[/h2]
+[p][icode]class=[/icode] still exists for the CSS of your site, and only works on the web. The [icode]portable[/icode] lint rule finds it.[/p]

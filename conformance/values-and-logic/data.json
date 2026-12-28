@@ -1,0 +1,14 @@
+{
+  "user": {
+    "name": "Ada <3",
+    "admin": false
+  },
+  "cart": [
+    {
+      "name": "Pen"
+    },
+    {
+      "name": ""
+    }
+  ]
+}

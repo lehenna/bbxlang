@@ -1,0 +1,33 @@
+[!-- Data, conditions, lists, components and actions. Data: shop.json --]
+[h1]Hola {{user.name}}[/h1]
+You have [b]{{cart.count}}[/b] products in your cart.
+
+[if {{user.isAdmin}}]
+  [alert type=warning title="Admin mode"]You can edit every product.[/alert]
+[else]
+  [alert]Welcome back![/alert]
+[/if]
+
+[grid cols=3 gap=md]
+  [each {{products}} as=p]
+    [card title={{p.name}} image={{p.image}} footer="{{p.price}} €"]
+      {{p.description}}
+      [if {{p.stock == 0}}]
+        [badge type=error]Sold out[/badge]
+      [else]
+        [button action=cart.add value={{p.id}}]Add to cart[/button]
+      [/if]
+    [/card]
+  [empty]
+    No products yet.
+  [/each]
+[/grid]
+
+[details title="Subscribe to the newsletter"]
+  [form action=newsletter.subscribe]
+    [field name=email type=email label="Email" placeholder="ada@example.com" required]
+    [field name=topics type=select label="Topics" options="News, Offers, Events"]
+    [field name=terms type=checkbox label="I accept the terms" required]
+    [button]Subscribe[/button]
+  [/form]
+[/details]

@@ -1,0 +1,9 @@
+{
+  "name": "react-18",
+  "private": true,
+  "description": "The oldest React that @bbxlang/react supports, for its tests.",
+  "dependencies": {
+    "react": "18.2.0",
+    "react-dom": "18.2.0"
+  }
+}

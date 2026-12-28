@@ -1,0 +1,41 @@
+[p]bbxlang está hecho para contenido escrito por usuarios: posts de foros, comentarios, perfiles y páginas de un CMS. El renderizador es seguro por construcción. Nunca copia la entrada al HTML sin pasar por un escapador o una lista permitida, así que no hay una lista de bloqueo que mantener al día.[/p]
+
+[h2]Qué se garantiza[/h2]
+[list]
+  [*] [b]Sin HTML crudo.[/b] Un [icode]<script>[/icode] en un post se muestra como texto. Ninguna etiqueta produce HTML tal cual.
+  [*] [b]Todo se escapa.[/b] El texto, los [icode]{{valores}}[/icode] y los valores de atributos se escapan para HTML ([icode]& < > " '[/icode]). Los atributos siempre van entre comillas.
+  [*] [b]URL en lista permitida.[/b] [icode]href[/icode] y [icode]src[/icode] aceptan URL relativas y [icode]https:[/icode], [icode]http:[/icode], [icode]mailto:[/icode] y [icode]tel:[/icode], además de [icode]data:[/icode] solo para imágenes PNG, JPEG, GIF, WebP y AVIF en base64. Se rechazan las URL con comillas, espacios, [icode]<[/icode], [icode]>[/icode], barras invertidas o caracteres de control. Todo lo demás, como [icode]javascript:[/icode], se descarta y se informa como [icode]BBX204[/icode].
+  [*] [b]CSS en lista permitida.[/b] [icode]color[/icode], [icode]bg[/icode], [icode]size[/icode], [icode]width[/icode], [icode]pad[/icode] y similares deben ser un color, una longitud o una palabra del tema válidos. Cualquier otra cosa no produce ningún [icode]style[/icode].
+  [*] [b]Opciones en lista permitida.[/b] Un valor fuera de la lista, como [icode][alert type={{x}}][/icode] con un [icode]x[/icode] inesperado, se descarta.
+  [*] [b]Sin manejadores de eventos.[/b] Los nombres de atributo nunca vienen de la entrada, así que [icode]onclick[/icode] y compañía no pueden aparecer.
+  [*] [b]Enlaces y embebidos prudentes.[/b] Los enlaces externos llevan [icode]rel="nofollow noopener noreferrer"[/icode]; con la opción [url=/es/docs/api/#opciones]origin[/url], los de tu propio sitio pasan a ser rutas. Los videos de YouTube usan [icode]youtube-nocookie.com[/icode] y solo aceptan un id válido.
+  [*] [b]Acciones explícitas.[/b] Los nombres de acción son texto literal, nunca [icode]{{valores}}[/icode], así que los datos no pueden elegir qué función se ejecuta.
+[/list]
+[p]Los valores de tus datos reciben el mismo trato que los literales: una URL o un color que llega por [icode]{{…}}[/icode] se valida al renderizar.[/p]
+
+[h2]Compruébalo tú mismo[/h2]
+[p]Cada línea de abajo es un ataque. Cada línea se renderiza de forma inofensiva.[/p]
+[code=bbx-live][url=javascript:alert(1)]Regalo gratis[/url]
+<script>steal(document.cookie)</script>
+[color=red;background:url(x)]¿Con estilo?[/color]
+[size=999px]¿Enorme?[/size]
+[img alt=x]data:image/svg+xml,<svg onload=alert(1)>[/img]
+Valor: {{evil}}[/code]
+
+[h2]Límites[/h2]
+[table]
+  [tr][th]Límite[/th][th]Valor[/th][th]Qué pasa al superarlo[/th][/tr]
+  [tr][td]Profundidad de anidamiento[/td][td]128 niveles[/td][td]Las etiquetas más profundas se muestran como texto ([icode]BBX110[/icode]).[/td][/tr]
+  [tr][td]Elementos de [icode][each][/icode][/td][td]10 000[/td][td]Los elementos de más no se renderizan.[/td][/tr]
+  [tr][td]Profundidad de expresiones[/td][td]64 niveles[/td][td]La expresión se rechaza.[/td][/tr]
+  [tr][td]Componentes propios[/td][td]32 de profundidad; 8 MiB de código expandido por render[/td][td]Los usos siguientes no renderizan nada ([icode]BBX305[/icode] avisa).[/td][/tr]
+[/table]
+[p]El parser, el validador, el renderizador y el formateador nunca hacen panic. Se verifica con pruebas de propiedades sobre entradas aleatorias.[/p]
+
+[h2]Lo que sigue siendo responsabilidad tuya[/h2]
+[list]
+  [*] [b]Tus acciones.[/b] bbxlang solo le dice a tu código qué acción se activó y con qué valor. Valida esos valores en el servidor, como cualquier otra entrada.
+  [*] [b]Tus clases CSS.[/b] [icode]class=[/icode] permite usar clases de tu hoja de estilos. Si algunas no deberían estar disponibles en los posts, revisa o quita el atributo [icode]class[/icode] antes de renderizar.
+  [*] [b]Tamaño de la entrada.[/b] Limita la longitud de lo que aceptas, como con cualquier contenido de usuarios.
+[/list]
+[alert type=info title="¿Encontraste un problema?"]Los errores van en un [url=https://github.com/Lehenna/bbxlang/issues]issue[/url] con un ejemplo [icode].bbx[/icode] mínimo. Una forma de saltarse estas garantías es un problema de seguridad: repórtalo en privado mediante los [url=https://github.com/Lehenna/bbxlang/security/advisories/new]avisos de seguridad de GitHub[/url].[/alert]

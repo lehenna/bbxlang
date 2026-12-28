@@ -1,0 +1,8 @@
+{
+  "open": true,
+  "days": [
+    { "id": "mon", "name": "Monday", "games": 2 },
+    { "id": "tue", "name": "Tuesday", "games": 0 },
+    { "id": "wed", "name": "Wednesday", "games": 5 }
+  ]
+}

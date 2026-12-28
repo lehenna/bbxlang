@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "children": [
+    [
+      "h1",
+      0,
+      "Title"
+    ],
+    "One",
+    [
+      "br",
+      0
+    ],
+    "\ntwo",
+    {
+      "tag": "ul",
+      "attrs": {
+        "class": "bbx-list"
+      },
+      "html": "<li> a</li><li> <strong>b</strong></li>"
+    },
+    [
+      "div",
+      {
+        "class": "bbx-tabs",
+        "data-bbx-tabs": true
+      },
+      [
+        "div",
+        {
+          "class": "bbx-tabs__list",
+          "role": "tablist"
+        },
+        [
+          "button",
+          {
+            "type": "button",
+            "role": "tab",
+            "class": "bbx-tabs__tab",
+            "aria-selected": "true",
+            "data-bbx-tab": "0"
+          },
+          "One"
+        ],
+        [
+          "button",
+          {
+            "type": "button",
+            "role": "tab",
+            "class": "bbx-tabs__tab",
+            "aria-selected": "false",
+            "data-bbx-tab": "1"
+          },
+          "Two"
+        ]
+      ],
+      [
+        "div",
+        {
+          "class": "bbx-tabs__panel",
+          "role": "tabpanel",
+          "data-bbx-panel": "0"
+        },
+        "1"
+      ],
+      [
+        "div",
+        {
+          "class": "bbx-tabs__panel",
+          "role": "tabpanel",
+          "data-bbx-panel": "1",
+          "hidden": true
+        },
+        "2"
+      ]
+    ],
+    {
+      "tag": "pre",
+      "attrs": {
+        "class": "bbx-code"
+      },
+      "html": "<code class=\"language-js\">let x = &quot;[b]&quot;;</code>"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+[p][icode]@bbxlang/astro[/icode] permite a Astro importar un [icode].bbx[/icode] como componente. Se dibuja al compilar o en el servidor, sin React. Sus props son sus datos.[/p]
+[code=sh]npm install @bbxlang/html @bbxlang/astro[/code]
+[code=js]// astro.config.mjs
+import bbx from "@bbxlang/astro";
+
+export default defineConfig({ integrations: [bbx()] });[/code]
+[code=html]---
+import "@bbxlang/html/bbxlang.css";
+import Songs from "../sheets/songs.bbx";
+---
+
+<Songs songs={await getSongs()} />[/code]
+[alert type=info title="Sin JavaScript"]Una página solo recibe algo, unos 2 KB, si uno de sus documentos tiene acciones, pestañas, [icode][copy][/icode] o fechas en el idioma del lector.[/alert]
+
+[h2]Tus componentes[/h2]
+[p][icode]src/bbx-components.ts[/icode] dice qué dibuja tu sitio en todos los documentos:[/p]
+[code=ts]import Player from "./components/Player.astro";
+
+export const components = { "song-player": Player };[/code]
+[list]
+  [*] Un [url=/es/docs/user-components/]componente host[/url] recibe sus props en camelCase, ya validadas, y su contenido en [icode]<slot />[/icode].
+  [*] Uno que sustituye a un componente oficial recibe además [icode]html[/icode], los atributos de su primera etiqueta.
+  [*] Para uno de React que necesita el navegador, escribe un [icode].astro[/icode] alrededor: [icode]<Search client:load {...Astro.props} />[/icode].
+[/list]
+
+[h2]Acciones[/h2]
+[p]Un documento solo las nombra, [icode]action=save[/icode]. La página que lo usa dice qué hacen, con [url=/es/docs/actions/]hydrate[/url]. Otra página puede tener su propio [icode]save[/icode], incluso con el mismo documento:[/p]
+[code=html]<div id="songs"><Songs songs={await getSongs()} /></div>
+
+<script>
+  import { hydrate } from "@bbxlang/html/runtime";
+
+  hydrate(document.querySelector("#songs"), {
+    actions: { save: (id) => favorites.add(id) }, // solo aquí
+  });
+</script>[/code]
+[p]Para ejecutarla en el servidor, llama desde ahí a una [url=https://docs.astro.build/en/guides/actions/]acción de Astro[/url]:[/p]
+[code=ts]import { actions } from "astro:actions";
+
+hydrate(document.querySelector("#songs"), {
+  actions: { save: (id) => actions.saveSong({ id }) }, // se ejecuta en el servidor
+});[/code]
+[p]Las de todo el sitio van en [icode]src/bbx-actions.ts[/icode], que es opcional. Las de la página van primero:[/p]
+[code=ts]export const actions = { "cart.add": (id) => cart.add(id) };[/code]
+[p]Con [icode]<ClientRouter />[/icode] un script se ejecuta una sola vez: llama a [icode]hydrate[/icode] en el evento [icode]astro:page-load[/icode].[/p]
+
+[h2]Bibliotecas y errores[/h2]
+[p]Los [icode]components[/icode] de [url=/es/docs/tooling/]bbxlang.config.json[/url] son las bibliotecas que pueden usar los documentos. Un error en un documento detiene la compilación, con su archivo y su línea.[/p]
+[p]El repositorio tiene un [url=https://github.com/Lehenna/bbxlang/tree/main/examples/astro]ejemplo completo con Astro[/url].[/p]

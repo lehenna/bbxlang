@@ -1,0 +1,72 @@
+{
+  "name": "@bbxlang/html",
+  "version": "0.8.0",
+  "description": "Renders bbxlang (BBCode on steroids) as safe HTML, with a tiny browser runtime and an optional theme.",
+  "license": "MIT",
+  "author": "Lehenna",
+  "contributors": [
+    "bbxlang contributors (https://github.com/Lehenna/bbxlang/graphs/contributors)"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Lehenna/bbxlang.git",
+    "directory": "packages/html"
+  },
+  "homepage": "https://lehenna.github.io/bbxlang/",
+  "bugs": {
+    "url": "https://github.com/Lehenna/bbxlang/issues"
+  },
+  "type": "module",
+  "keywords": [
+    "bbcode",
+    "bbxlang",
+    "html",
+    "markup",
+    "template",
+    "renderer",
+    "wasm"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./editor": {
+      "types": "./dist/editor.d.ts",
+      "default": "./dist/editor.js"
+    },
+    "./runtime": {
+      "types": "./dist/runtime.d.ts",
+      "default": "./dist/runtime.js"
+    },
+    "./bbxlang.css": "./dist/bbxlang.css",
+    "./package.json": "./package.json"
+  },
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "THIRD-PARTY.txt"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": [
+    "./dist/index.js",
+    "./dist/editor.js",
+    "*.css"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "node ../../scripts/build-package.mjs",
+    "build:ts": "node ../../scripts/build-package.mjs --skip-wasm",
+    "test": "node --test test/*.test.mjs",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "dependencies": {
+    "bbxlang": "0.8.0"
+  }
+}

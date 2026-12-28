@@ -1,0 +1,8 @@
+[p]A [b]paragraph[box]with a box[/box][/b][/p]
+[p]A [b]good[/b] one [field name=q][/p]
+[url=/a]link [url=/b]in link[/url][/url]
+[table]
+  text
+  [tr][td]a[/td][/tr]
+  [each {{rows}} as=r][tr][td]{{r.name}}[field name=n value={{r.name}}][/td][/tr][/each]
+[/table]

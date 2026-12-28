@@ -1,0 +1,11 @@
+---
+import DocsPage from "../../../components/DocsPage.astro";
+import { pages } from "../../../docs/nav";
+
+export function getStaticPaths() {
+  return pages.map((p) => ({ params: { slug: p.slug || undefined } }));
+}
+const slug = Astro.params.slug ?? "";
+---
+
+<DocsPage lang="es" slug={slug} />

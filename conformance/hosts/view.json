@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "children": [
+    "Before",
+    {
+      "use": "x-filters",
+      "props": {
+        "filters": {
+          "open": true
+        },
+        "page": 1,
+        "q": "ada"
+      },
+      "key": "1",
+      "children": [
+        [
+          "strong",
+          0,
+          "Given"
+        ],
+        " ada"
+      ]
+    },
+    {
+      "use": "x-player",
+      "props": {
+        "src": "/a.mp3"
+      },
+      "key": "3"
+    },
+    " cannot play",
+    [
+      "article",
+      {
+        "key": "7.1",
+        "class": "bbx-card"
+      },
+      [
+        "div",
+        {
+          "class": "bbx-card__body"
+        },
+        {
+          "use": "x-filters",
+          "props": {
+            "filters": "ada",
+            "page": 1,
+            "q": "ada"
+          },
+          "key": "0",
+          "children": [
+            [
+              "em",
+              {
+                "key": "0.0"
+              },
+              "through"
+            ]
+          ]
+        }
+      ]
+    ],
+    {
+      "use": "x-player",
+      "props": {
+        "src": "/1.mp3"
+      },
+      "key": "9:s1.0"
+    },
+    {
+      "use": "x-player",
+      "props": {
+        "src": "/2.mp3"
+      },
+      "key": "9:s2.0"
+    }
+  ]
+}

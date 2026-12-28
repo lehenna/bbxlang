@@ -1,0 +1,35 @@
+[quote]Marcado para personas. Reglas para máquinas.[/quote]
+
+[p]BBCode conquistó los foros de la primera web por una razón: cualquiera podía escribirlo. No hacía falta saber HTML y era imposible romper la página. Veinte años después, el mismo problema sigue en todas partes. Las apps quieren contenido rico escrito por personas que no programan, y cada opción tiene un costo. El HTML es inseguro. Markdown no puede expresar componentes ni datos. Los motores de plantillas son lenguajes de programación, hechos para desarrolladores.[/p]
+[p]bbxlang toma el camino contrario. Parte de lo que la gente ya conoce y añade solo lo necesario, bajo reglas estrictas que la máquina siempre puede comprobar. Estos son los principios detrás de cada decisión de diseño.[/p]
+
+[h2]1. Primero, lo familiar[/h2]
+[p]Todo post BBCode es un documento bbxlang válido. Las etiquetas usan corchetes, los atributos se ven como [icode][url=…][/icode] y las etiquetas de cierre como [icode][/b][/icode]. Cuando necesitamos algo nuevo, lo hicimos parecer algo viejo: los componentes son etiquetas, los atributos son [icode]nombre=valor[/icode] y las condiciones son etiquetas [icode][if][/icode].[/p]
+[p]Hay exactamente [b]una idea nueva[/b]: [icode]{{valores}}[/icode], para insertar datos. Si has visto cualquier lenguaje de plantillas, ya la entiendes.[/p]
+
+[h2]2. Seguro por diseño, no por filtrado[/h2]
+[p]La mayoría de sistemas que aceptan contenido de usuarios parten de HTML e intentan quitar las partes peligrosas. Es una carrera que tarde o temprano se pierde. bbxlang nunca produce HTML que no haya construido él mismo. No hay etiqueta para HTML crudo, los nombres de atributo nunca vienen de la entrada, cada valor se escapa y las URL, colores y tamaños deben coincidir con una lista permitida.[/p]
+[p]El resultado es fácil de razonar: [b]cualquier entrada produce HTML seguro[/b], incluida la entrada rota, hostil o generada por un modelo.[/p]
+
+[h2]3. Sin lógica, a propósito[/h2]
+[p]bbxlang tiene condiciones y bucles, porque el contenido de verdad los necesita. No tiene aritmética, llamadas a funciones, filtros ni asignaciones. Si una plantilla necesita un precio con impuestos, una fecha formateada o una lista ordenada, calcúlalo en tus datos antes de renderizar.[/p]
+[p]Es un compromiso. A cambio, una plantilla es algo que un moderador, una redactora o un revisor pueden leer y aprobar. No puede entrar en un bucle infinito, no puede llamar a tu base de datos y no puede sorprenderte en producción.[/p]
+
+[h2]4. Acciones explícitas[/h2]
+[p]La interactividad se declara, no se programa. Un botón dice [icode][button action=cart.add][/icode] y la página solo recibe un atributo [icode]data-bbx-action[/icode]. Tu código decide qué hace [icode]cart.add[/icode], o si siquiera existe.[/p]
+[p]Los nombres de acción siempre se escriben como texto en el código, nunca se calculan a partir de datos. Así siempre puedes responder “¿qué puede hacer esta página?” con solo leerla, y el validador puede rechazar cualquier acción que no esperabas.[/p]
+
+[h2]5. Nunca fallarle al lector, siempre avisarle al autor[/h2]
+[p]Renderizar nunca falla. Una etiqueta sin cerrar o un error de tipeo producen la mejor salida posible, mostrando la parte rota como texto. Mientras tanto, cada problema se le informa a quien escribe con línea, columna, un mensaje claro y, cuando es posible, una corrección: [i]“etiqueta desconocida [icode][crad][/icode], ¿quisiste decir [icode][card][/icode]?”[/i].[/p]
+[p]Quien lee nunca ve una página en blanco. Quien escribe siempre sabe qué salió mal.[/p]
+
+[h2]6. Un núcleo, en todas partes[/h2]
+[p]El parser, el validador, el linter y el formateador son un crate de Rust, y el renderizador de HTML es otro sobre él. Los paquetes de npm son esos mismos crates compilados a WebAssembly, y la CLI ejecuta el mismo código. El HTML que previsualizas en el navegador es, byte a byte, el que renderiza tu servidor, y el error que ves en tu editor es el que reporta tu CI.[/p]
+
+[h2]Lo que bbxlang no es[/h2]
+[list]
+  [*] [b]No es un lenguaje de programación.[/b] Si tus plantillas necesitan lógica real, usa un motor de plantillas para desarrolladores.
+  [*] [b]No reemplaza a Markdown en la documentación.[/b] Markdown es ideal para prosa. bbxlang es para contenido que mezcla prosa, datos y componentes.
+  [*] [b]No es un framework.[/b] Renderiza HTML y marca acciones. Funciona con React, Vue, Svelte, JavaScript puro o un servidor, y no depende de ninguno.
+[/list]
+[alert type=success title="La versión corta"]Escríbelo como BBCode. Renderízalo donde quieras. Confía en el resultado.[/alert]

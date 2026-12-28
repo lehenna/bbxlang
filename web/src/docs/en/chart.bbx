@@ -1,0 +1,23 @@
+[p][icode][chart][/icode] draws a chart as SVG while rendering, on the server. Nothing runs in the browser, so it shows in emails, in feeds and with JavaScript turned off, and it takes the colors of your theme.[/p]
+[code=bbx-live][chart data={{visits}} title="Visits this week"][/code]
+
+[h2]Data[/h2]
+[p][icode]data[/icode] is a list of numbers, or of [icode]{ label, value }[/icode] objects. Numbers written as text are read too; anything else is skipped. Static data can be written inline: [icode]data="3, 5, 2"[/icode].[/p]
+[code=json]{ "visits": [{ "label": "Mon", "value": 12 }, { "label": "Tue", "value": 19 }] }[/code]
+[p]The scale goes from 0 to the largest value, or to [icode]max[/icode]. Negative values are drawn as 0. At most 1 000 points are drawn.[/p]
+
+[h2]Types[/h2]
+[code=bbx-live][grid cols=2 gap=md]
+  [chart type=line data={{visits}} title=Line]
+  [chart type=area data={{visits}} max=30 title="Area, up to 30"]
+[/grid][/code]
+[code=bbx-live][chart type=pie data={{visits}} title="Share of visits"][/code]
+[p]Bars, lines and areas use [icode]--bbx-chart-1[/icode]; pie slices use [icode]--bbx-chart-1[/icode] to [icode]--bbx-chart-6[/icode], in order. Each point has its value as a tooltip, and the labels are listed under the chart, so it reads well without seeing it. [icode]title[/icode] is its accessible name and caption.[/p]
+
+[code=bbx-live][grid cols=2 gap=md]
+  [chart type=donut data={{visits}} title=Donut]
+  [chart type=ranking data={{visits}} title="Ranking, with its values"]
+[/grid][/code]
+
+[h2]Reference[/h2]
+[!-- props: chart --]

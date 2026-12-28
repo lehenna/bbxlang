@@ -1,0 +1,5 @@
+body { margin: 0; font-family: system-ui, sans-serif; }
+main { max-width: 60rem; margin: 0 auto; padding: 2rem 1rem; }
+.search { display: flex; gap: 1rem; align-items: center; }
+.player[aria-pressed="true"] { font-weight: bold; }
+.notice { position: fixed; right: 1rem; bottom: 1rem; }

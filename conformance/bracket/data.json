@@ -1,0 +1,7 @@
+{
+  "matches": [
+    { "number": 1, "round": 1, "a": "A", "b": "B", "winnerTo": 3 },
+    { "number": 2, "round": 1, "a": "C", "b": "D", "winnerTo": 3 },
+    { "number": 3, "round": 2, "href": "/m/3" }
+  ]
+}

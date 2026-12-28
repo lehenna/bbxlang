@@ -1,0 +1,174 @@
+{
+  "version": 2,
+  "children": [
+    {
+      "type": "text",
+      "value": " "
+    },
+    {
+      "type": "element",
+      "name": "card",
+      "key": "2:7.1",
+      "props": {
+        "title": "A"
+      },
+      "children": [
+        {
+          "type": "element",
+          "name": "b",
+          "children": [
+            {
+              "type": "text",
+              "value": "static list"
+            }
+          ]
+        },
+        {
+          "type": "element",
+          "name": "i",
+          "children": [
+            {
+              "type": "text",
+              "value": "no keys"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "element",
+      "name": "card",
+      "key": "2:x~1y.1",
+      "props": {
+        "title": "B"
+      },
+      "children": [
+        {
+          "type": "element",
+          "name": "b",
+          "children": [
+            {
+              "type": "text",
+              "value": "static list"
+            }
+          ]
+        },
+        {
+          "type": "element",
+          "name": "i",
+          "children": [
+            {
+              "type": "text",
+              "value": "no keys"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "element",
+      "name": "card",
+      "key": "2:7~~1.1",
+      "props": {
+        "title": "again"
+      },
+      "children": [
+        {
+          "type": "element",
+          "name": "b",
+          "children": [
+            {
+              "type": "text",
+              "value": "static list"
+            }
+          ]
+        },
+        {
+          "type": "element",
+          "name": "i",
+          "children": [
+            {
+              "type": "text",
+              "value": "no keys"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "value": " "
+    },
+    {
+      "type": "element",
+      "name": "badge",
+      "key": "4:c1.0",
+      "props": {
+        "type": "neutral"
+      },
+      "children": [
+        {
+          "type": "text",
+          "value": "M"
+        }
+      ]
+    },
+    {
+      "type": "element",
+      "name": "badge",
+      "key": "4:#1.0",
+      "props": {
+        "type": "neutral"
+      },
+      "children": [
+        {
+          "type": "text",
+          "value": "N"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "value": " "
+    },
+    {
+      "type": "element",
+      "name": "badge",
+      "key": "6:#0.0",
+      "props": {
+        "type": "neutral"
+      },
+      "children": [
+        {
+          "type": "text",
+          "value": "a"
+        }
+      ]
+    },
+    {
+      "type": "element",
+      "name": "badge",
+      "key": "6:#1.0",
+      "props": {
+        "type": "neutral"
+      },
+      "children": [
+        {
+          "type": "text",
+          "value": "a"
+        }
+      ]
+    },
+    {
+      "type": "element",
+      "name": "p",
+      "key": "8",
+      "children": [
+        {
+          "type": "text",
+          "value": "after"
+        }
+      ]
+    }
+  ]
+}

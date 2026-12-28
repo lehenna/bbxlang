@@ -1,0 +1,19 @@
+---
+interface Props {
+  src: string;
+  songTitle?: string;
+}
+const { src, songTitle } = Astro.props;
+---
+
+<button type="button" class="player" data-src={src} aria-label={`Play ${songTitle}`} aria-pressed="false">Play</button>
+
+<script>
+  for (const button of document.querySelectorAll(".player")) {
+    button.addEventListener("click", () => {
+      const playing = button.getAttribute("aria-pressed") !== "true";
+      button.setAttribute("aria-pressed", String(playing));
+      button.textContent = playing ? "Pause" : "Play";
+    });
+  }
+</script>

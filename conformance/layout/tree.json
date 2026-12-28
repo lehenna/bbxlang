@@ -1,0 +1,107 @@
+{
+  "version": 2,
+  "children": [
+    {
+      "type": "element",
+      "name": "h1",
+      "children": [
+        {
+          "type": "text",
+          "value": "Title"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "value": "One"
+    },
+    {
+      "type": "break"
+    },
+    {
+      "type": "text",
+      "value": "two"
+    },
+    {
+      "type": "element",
+      "name": "list",
+      "children": [
+        {
+          "type": "element",
+          "name": "*",
+          "children": [
+            {
+              "type": "text",
+              "value": " a"
+            }
+          ]
+        },
+        {
+          "type": "element",
+          "name": "*",
+          "children": [
+            {
+              "type": "text",
+              "value": " "
+            },
+            {
+              "type": "element",
+              "name": "b",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "b"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "element",
+      "name": "tabs",
+      "children": [
+        {
+          "type": "element",
+          "name": "tab",
+          "props": {
+            "title": "One"
+          },
+          "children": [
+            {
+              "type": "text",
+              "value": "1"
+            }
+          ]
+        },
+        {
+          "type": "element",
+          "name": "tab",
+          "props": {
+            "title": "Two"
+          },
+          "children": [
+            {
+              "type": "text",
+              "value": "2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "element",
+      "name": "code",
+      "props": {
+        "lang": "js"
+      },
+      "children": [
+        {
+          "type": "text",
+          "value": "let x = \"[b]\";"
+        }
+      ]
+    }
+  ]
+}

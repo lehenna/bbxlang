@@ -1,0 +1,477 @@
+{
+  "version": 2,
+  "children": [
+    {
+      "type": "element",
+      "name": "tabs",
+      "children": [
+        {
+          "type": "element",
+          "name": "tab",
+          "key": "1.0.0",
+          "props": {
+            "title": "First"
+          },
+          "children": [
+            {
+              "type": "text",
+              "value": "one"
+            }
+          ]
+        },
+        {
+          "type": "element",
+          "name": "tab",
+          "key": "3:mon.1.0.0",
+          "props": {
+            "title": "Monday"
+          },
+          "children": [
+            {
+              "type": "text",
+              "value": "2 games"
+            },
+            {
+              "type": "element",
+              "name": "tabs",
+              "children": [
+                {
+                  "type": "element",
+                  "name": "tab",
+                  "props": {
+                    "title": "Inner"
+                  },
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "in Monday"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "element",
+          "name": "tab",
+          "key": "3:wed.1.0.0",
+          "props": {
+            "title": "Wednesday"
+          },
+          "children": [
+            {
+              "type": "text",
+              "value": "5 games"
+            },
+            {
+              "type": "element",
+              "name": "tabs",
+              "children": [
+                {
+                  "type": "element",
+                  "name": "tab",
+                  "props": {
+                    "title": "Inner"
+                  },
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "in Wednesday"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "element",
+          "name": "tab",
+          "key": "5.1",
+          "props": {
+            "title": "Rules"
+          },
+          "children": [
+            {
+              "type": "text",
+              "value": "rules"
+            }
+          ]
+        },
+        {
+          "type": "element",
+          "name": "tab",
+          "key": "7",
+          "props": {
+            "title": "Last"
+          },
+          "children": [
+            {
+              "type": "text",
+              "value": "last"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "element",
+      "name": "steps",
+      "props": {
+        "direction": "horizontal"
+      },
+      "children": [
+        {
+          "type": "element",
+          "name": "step",
+          "key": "0.0.0",
+          "props": {
+            "title": "Open",
+            "status": "todo"
+          },
+          "children": [
+            {
+              "type": "text",
+              "value": "a"
+            }
+          ]
+        },
+        {
+          "type": "element",
+          "name": "step",
+          "key": "1:mon.0",
+          "props": {
+            "title": "Monday",
+            "status": "todo"
+          }
+        },
+        {
+          "type": "element",
+          "name": "step",
+          "key": "1:tue.0",
+          "props": {
+            "title": "Tuesday",
+            "status": "todo"
+          }
+        },
+        {
+          "type": "element",
+          "name": "step",
+          "key": "1:wed.0",
+          "props": {
+            "title": "Wednesday",
+            "status": "todo"
+          }
+        }
+      ]
+    },
+    {
+      "type": "element",
+      "name": "bracket",
+      "props": {
+        "round-label": "Round {number}",
+        "winner-label": "Winner of #{number}",
+        "loser-label": "Loser of #{number}"
+      },
+      "children": [
+        {
+          "type": "element",
+          "name": "round",
+          "key": "0:mon.0",
+          "props": {
+            "title": "Monday"
+          },
+          "children": [
+            {
+              "type": "element",
+              "name": "matchup",
+              "props": {
+                "a": "A",
+                "b": "B"
+              }
+            }
+          ]
+        },
+        {
+          "type": "element",
+          "name": "round",
+          "key": "0:tue.0",
+          "props": {
+            "title": "Tuesday"
+          },
+          "children": [
+            {
+              "type": "element",
+              "name": "matchup",
+              "props": {
+                "a": "A",
+                "b": "B"
+              }
+            }
+          ]
+        },
+        {
+          "type": "element",
+          "name": "round",
+          "key": "0:wed.0",
+          "props": {
+            "title": "Wednesday"
+          },
+          "children": [
+            {
+              "type": "element",
+              "name": "matchup",
+              "props": {
+                "a": "A",
+                "b": "B"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "element",
+      "name": "scoreboard",
+      "props": {
+        "a": "A",
+        "b": "B"
+      },
+      "children": [
+        {
+          "type": "element",
+          "name": "score",
+          "key": "0:mon.0",
+          "props": {
+            "a": "1",
+            "b": "2"
+          },
+          "children": [
+            {
+              "type": "text",
+              "value": "Monday"
+            }
+          ]
+        },
+        {
+          "type": "element",
+          "name": "score",
+          "key": "0:tue.0",
+          "props": {
+            "a": "1",
+            "b": "2"
+          },
+          "children": [
+            {
+              "type": "text",
+              "value": "Tuesday"
+            }
+          ]
+        },
+        {
+          "type": "element",
+          "name": "score",
+          "key": "0:wed.0",
+          "props": {
+            "a": "1",
+            "b": "2"
+          },
+          "children": [
+            {
+              "type": "text",
+              "value": "Wednesday"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "element",
+      "name": "avatar-group",
+      "props": {
+        "more": 2,
+        "size": "md"
+      },
+      "children": [
+        {
+          "type": "element",
+          "name": "avatar",
+          "key": "0:mon.0",
+          "props": {
+            "name": "Monday",
+            "size": "md",
+            "shape": "circle"
+          }
+        },
+        {
+          "type": "element",
+          "name": "avatar",
+          "key": "0:tue.0",
+          "props": {
+            "name": "Tuesday",
+            "size": "md",
+            "shape": "circle"
+          }
+        },
+        {
+          "type": "element",
+          "name": "avatar",
+          "key": "0:wed.0",
+          "props": {
+            "name": "Wednesday",
+            "size": "md",
+            "shape": "circle"
+          }
+        }
+      ]
+    },
+    {
+      "type": "element",
+      "name": "list",
+      "children": [
+        {
+          "type": "element",
+          "name": "*",
+          "key": "0.0.0",
+          "children": [
+            {
+              "type": "text",
+              "value": "open"
+            }
+          ]
+        },
+        {
+          "type": "element",
+          "name": "*",
+          "key": "1:mon.0",
+          "children": [
+            {
+              "type": "text",
+              "value": "Monday"
+            }
+          ]
+        },
+        {
+          "type": "element",
+          "name": "*",
+          "key": "1:tue.0",
+          "children": [
+            {
+              "type": "text",
+              "value": "Tuesday"
+            }
+          ]
+        },
+        {
+          "type": "element",
+          "name": "*",
+          "key": "1:wed.0",
+          "children": [
+            {
+              "type": "text",
+              "value": "Wednesday"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "element",
+      "name": "table",
+      "children": [
+        {
+          "type": "element",
+          "name": "tr",
+          "key": "0:mon.0",
+          "children": [
+            {
+              "type": "element",
+              "name": "td",
+              "key": "0",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "Monday"
+                }
+              ]
+            },
+            {
+              "type": "element",
+              "name": "td",
+              "key": "1.0.0",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "x"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "element",
+          "name": "tr",
+          "key": "0:tue.0",
+          "children": [
+            {
+              "type": "element",
+              "name": "td",
+              "key": "0",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "Tuesday"
+                }
+              ]
+            },
+            {
+              "type": "element",
+              "name": "td",
+              "key": "1.0.0",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "x"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "element",
+          "name": "tr",
+          "key": "0:wed.0",
+          "children": [
+            {
+              "type": "element",
+              "name": "td",
+              "key": "0",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "Wednesday"
+                }
+              ]
+            },
+            {
+              "type": "element",
+              "name": "td",
+              "key": "1.0.0",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "x"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "element",
+      "name": "tabs"
+    }
+  ]
+}

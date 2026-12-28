@@ -1,0 +1,23 @@
+[p][icode][chart][/icode] dibuja un gráfico como SVG al renderizar, en el servidor. No se ejecuta nada en el navegador, así que se ve en correos, en feeds y con JavaScript desactivado, y toma los colores de tu tema.[/p]
+[code=bbx-live][chart data={{visits}} title="Visitas de esta semana"][/code]
+
+[h2]Datos[/h2]
+[p][icode]data[/icode] es una lista de números o de objetos [icode]{ label, value }[/icode]. También se leen los números escritos como texto; todo lo demás se omite. Los datos fijos pueden escribirse en línea: [icode]data="3, 5, 2"[/icode].[/p]
+[code=json]{ "visits": [{ "label": "Lun", "value": 12 }, { "label": "Mar", "value": 19 }] }[/code]
+[p]La escala va de 0 al valor más alto, o a [icode]max[/icode]. Los valores negativos se dibujan como 0. Se dibujan como máximo 1000 puntos.[/p]
+
+[h2]Tipos[/h2]
+[code=bbx-live][grid cols=2 gap=md]
+  [chart type=line data={{visits}} title=Líneas]
+  [chart type=area data={{visits}} max=30 title="Área, hasta 30"]
+[/grid][/code]
+[code=bbx-live][chart type=pie data={{visits}} title="Reparto de visitas"][/code]
+[p]Las barras, las líneas y las áreas usan [icode]--bbx-chart-1[/icode]; las porciones del gráfico circular usan de [icode]--bbx-chart-1[/icode] a [icode]--bbx-chart-6[/icode], en orden. Cada punto lleva su valor como descripción emergente y las etiquetas se enumeran debajo del gráfico, así que se entiende sin verlo. [icode]title[/icode] es su nombre accesible y su pie.[/p]
+
+[code=bbx-live][grid cols=2 gap=md]
+  [chart type=donut data={{visits}} title=Anillo]
+  [chart type=ranking data={{visits}} title="Ranking, con sus valores"]
+[/grid][/code]
+
+[h2]Referencia[/h2]
+[!-- props: chart --]

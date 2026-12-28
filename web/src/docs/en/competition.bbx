@@ -1,0 +1,48 @@
+[p]Match results are data, but they deserve better than a table row. [icode][matchup][/icode] is the compact form, for lists and brackets; [icode][scoreboard][/icode] is the large one, for the page of a match. Both call the sides [icode]a[/icode] and [icode]b[/icode], so they fit teams, players or anything else that competes.[/p]
+
+[h2]Matchup[/h2]
+[code=bbx-live][grid cols=2 gap=sm]
+  [matchup a=Northwind b="Night Owls" a-score=5 b-score=1 winner=a status=Final time="Sat 18:00" href="#m1"][/matchup]
+  [matchup a="Blue Comets" b="Paper Tigers" a-score=2 b-score=2 a-image=/demo/headphones.svg b-image=/demo/lamp.svg status=Live live][/matchup]
+[/grid][/code]
+[list]
+  [*] [icode]winner=a[/icode] or [icode]winner=b[/icode] marks the winner in bold and the loser muted.
+  [*] [icode]live[/icode] highlights a match being played. [icode]status[/icode] and [icode]time[/icode] are plain text: write them in your readers' language.
+  [*] With [icode]href[/icode], both sides are one link to the match. Its content, if any, goes under it.
+  [*] A side without a name shows a dash, for matches still waiting for a winner.
+[/list]
+[p]Lists of matches come from your data with [icode][each][/icode]:[/p]
+[code=bbx-live][column gap=sm]
+  [each {{matches}} as=m]
+    [matchup a={{m.a}} b={{m.b}} a-score={{m.aScore}} b-score={{m.bScore}} winner={{m.winner}} status={{m.round}}][/matchup]
+  [/each]
+[/column][/code]
+[h3]In detail[/h3]
+[p][icode]size=lg[/icode] is for the page of a match. Each side can have a flag, a link, a label and a color; [icode]number[/icode] and [icode]title[/icode] say which match it is, and the content goes below.[/p]
+[code=bbx-live][matchup size=lg number=14 title=Final a=Northwind b="Blue Comets" a-flag=MX b-flag=ES a-score=2 b-score=4
+         a-label=Red a-color=#dc2626 b-label=Blue b-color=#0284c7 a-href=#northwind b-href=#comets time={{when.at}}]
+  [button href=#stream size=sm icon=twitch]Watch[/button]
+[/matchup][/code]
+[p]A side that is not decided is muted. [icode]a-from[/icode] and [icode]b-from[/icode] say where it comes from:[/p]
+[code=bbx-live][matchup number=15 a=Northwind b-from="Winner of #14"][/code]
+[!-- props: matchup --]
+
+[h2]Scoreboard[/h2]
+[p][icode][scoreboard][/icode] shows the final result large, and one [icode][score][/icode] row per game under it: both scores, with what was played in the middle.[/p]
+[code=bbx-live][scoreboard title="Grand final · Best of 5" a=Northwind b="Blue Comets" a-score=3 b-score=1 winner=a a-image=/demo/notebook.svg b-image=/demo/headphones.svg]
+  [score a=812,345 b=790,001 winner=a]Game 1[/score]
+  [score a=640,120 b=701,800 winner=b]Game 2[/score]
+  [score a=955,000 b=410,230 winner=a]Game 3[/score]
+  [score a=702,511 b=699,980 winner=a]Game 4[/score]
+[/scoreboard][/code]
+[p]Scores are text: format them as you like before they reach the template ([icode]812,345[/icode], [icode]98.2%[/icode], [icode]W[/icode]).[/p]
+[h3][icode][scoreboard][/icode][/h3]
+[!-- props: scoreboard --]
+[h3][icode][score][/icode][/h3]
+[!-- props: score --]
+
+[h2]More[/h2]
+[list]
+  [*] [url=/docs/bracket/]Brackets[/url]: rounds of matchups side by side.
+  [*] [url=/docs/standings/]Standings[/url]: ranking tables from a list.
+[/list]

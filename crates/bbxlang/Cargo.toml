@@ -1,0 +1,55 @@
+[package]
+name = "bbxlang"
+description = "bbxlang, the language: BBCode on steroids. Parser, checker, linter, formatter and a platform-neutral view tree."
+documentation = "https://docs.rs/bbxlang"
+readme = "README.md"
+keywords = ["bbcode", "markup", "template", "parser", "linter"]
+categories = ["parser-implementations", "template-engine", "wasm"]
+include = ["/theme/*", "/src/**/*.rs", "/src/icons.LICENSE", "/tests/**/*.rs", "/benches/**/*.rs", "/examples/*", "/README.md", "/LICENSE"]
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+
+[features]
+# Everything by default. For renderers only: `default-features = false`.
+default = ["check", "lint", "fmt"]
+# Semantic checks: unknown tags and attributes, invalid values, unknown actions.
+check = []
+# Lint rules with autofix (`lint`, `fix`).
+lint = ["check"]
+# The formatter (`format`).
+fmt = []
+
+[dependencies]
+memchr.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+criterion.workspace = true
+proptest.workspace = true
+taffy.workspace = true
+
+[[bench]]
+name = "language"
+harness = false
+required-features = ["lint", "fmt"]
+
+[[test]]
+name = "tooling"
+required-features = ["lint", "fmt"]
+
+[[test]]
+name = "styles"
+required-features = ["lint", "fmt"]
+
+[[test]]
+name = "no_panic"
+required-features = ["lint", "fmt"]
+
+[lints]
+workspace = true

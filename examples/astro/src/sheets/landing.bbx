@@ -1,0 +1,68 @@
+[component name=x-feature]
+  [prop name=title required]
+  [box style=tile]
+    [h3]{{title}}[/h3]
+    [text muted][slot][/text]
+  [/box]
+[/component]
+
+[header]
+  [row justify=between align=center]
+    [text weight=bold size=lg]Tempo[/text]
+    [nav label=Main]
+      [row gap=md]
+        [each {{links}} as=link][url={{link.href}} style=link]{{link.name}}[/url][/each]
+      [/row]
+    [/nav]
+  [/row]
+[/header]
+
+[section style=hero]
+  [badge type=info]New: teams[/badge]
+  [h1 style=title]Plan your week in five minutes[/h1]
+  [text size=lg muted]Tempo turns your list into a calendar.[/text]
+  [row gap=sm justify=center]
+    [button href=/start]Start free[/button]
+    [button href=/demo variant=ghost]See a demo[/button]
+  [/row]
+[/section]
+
+[section label=Features]
+  [grid cols=3 gap=lg]
+    [x-feature title=Fast]Everything has a shortcut.[/x-feature]
+    [x-feature title=Shared]Your team sees the same week.[/x-feature]
+    [x-feature title=Private]Your data never leaves your account.[/x-feature]
+  [/grid]
+[/section]
+
+[section]
+  [h2 align=center]Prices[/h2]
+  [grid cols=3 gap=lg]
+    [each {{plans}} as=plan]
+      [box style="tile {{plan.kind}}"]
+        [h3]{{plan.name}}[/h3]
+        [row align=baseline gap=xs][text style=price]{{plan.price}} €[/text][text muted]/ month[/text][/row]
+        [list][each {{plan.features}} as=feature][*]{{feature}}[/each][/list]
+        [button href=/start style=end]Choose {{plan.name}}[/button]
+      [/box]
+    [/each]
+  [/grid]
+[/section]
+
+[footer style=foot]Made with bbxlang.[/footer]
+
+[style]
+link { color: muted; text-decoration: none; }
+link:hover { color: text; }
+hero { display: flex; flex-direction: column; align-items: center; gap: md; padding: 5rem md; text-align: center; }
+title { font-size: 3rem; line-height: 1.1; }
+tile { display: flex; flex-direction: column; gap: md; padding: lg; border: 1px solid border; border-radius: md; }
+best { border-color: primary; box-shadow: 0 8px 24px primary / 20%; }
+price { font-size: 2rem; font-weight: 700; }
+end { margin-top: auto; }
+foot { padding: xl 0; color: muted; text-align: center; }
+
+@media (max-width: sm) {
+  title { font-size: 2rem; }
+}
+[/style]

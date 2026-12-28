@@ -1,0 +1,65 @@
+[p]Two tags give templates their logic: [icode][if][/icode] shows content when a condition is true, and [icode][each][/icode] repeats content for every item of a list. Both take a [url=/docs/values/]value or expression[/url] in [icode]{{…}}[/icode].[/p]
+
+[h2]Conditions: [icode][if][/icode][/h2]
+[code=bbx-live][if {{user.isAdmin}}]
+  [badge type=warning]Admin[/badge]
+[elseif {{user.isMember}}]
+  [badge type=info]Member[/badge]
+[else]
+  [badge]Guest[/badge]
+[/if][/code]
+[list]
+  [*] [icode][elseif][/icode] and [icode][else][/icode] are optional. You can chain as many [icode][elseif][/icode] as you need.
+  [*] [icode][if][/icode] needs a value: [icode][if {{x}}][/icode]. Writing [icode][if x][/icode] is an error ([icode]BBX109[/icode]).
+[/list]
+
+[h3]What counts as true[/h3]
+[p]Conditions follow JavaScript, with one exception that makes templates nicer: an [b]empty list is false[/b]. So [icode][if {{items}}][/icode] means “if there are items”.[/p]
+[table]
+  [tr][th]False[/th][th]True[/th][/tr]
+  [tr][td][icode]false[/icode], [icode]null[/icode], missing values[/td][td][icode]true[/icode][/td][/tr]
+  [tr][td][icode]0[/icode] and [icode]""[/icode] (empty text)[/td][td]Any other number or text[/td][/tr]
+  [tr][td][icode][][/icode] (empty list)[/td][td]Lists with items, and any object[/td][/tr]
+[/table]
+[code=bbx-live][if {{empty}}]Never shown.[else]The list is empty.[/if]
+[if {{cart.total >= 50}}]
+  [alert type=success]You get free shipping.[/alert]
+[/if][/code]
+
+[h2]Loops: [icode][each][/icode][/h2]
+[code=bbx-live][list=1]
+  [each {{products}} as=p]
+    [*] [b]{{p.name}}[/b], {{p.price}} €
+  [/each]
+[/list][/code]
+[list]
+  [*] [icode]as=[/icode] names each item. Without it, the item is [icode]{{item}}[/icode].
+  [*] [icode]key=[/icode] is the field that identifies each item, for platforms that update the view when the list changes: [icode][each {{maps}} as=map key=code][/icode]. By default, its [icode]id[/icode]. It does not change what is shown.
+  [*] [icode]{{index}}[/icode] is the position of the item, starting at 0.
+  [*] [icode]{{first}}[/icode] and [icode]{{last}}[/icode] are true for the first and the last item: [icode][if {{last}}][/icode] avoids a trailing separator. Inside a loop they shadow data with the same name; components don't see them.
+  [*] Loops can be nested. An inner [icode]as=[/icode] name shadows an outer one.
+  [*] At most 10,000 items are rendered, to keep output bounded.
+[/list]
+
+[h3]Empty lists: [icode][empty][/icode][/h3]
+[p][icode][empty][/icode] is shown when the list is empty or missing. It is optional, but the [icode]each-empty[/icode] lint rule can require it, so readers never face a blank space.[/p]
+[code=bbx-live][each {{empty}} as=x]
+  {{x}}
+[empty]
+  [alert]Nothing here yet.[/alert]
+[/each][/code]
+
+[h2]Putting it together[/h2]
+[code=bbx-live][grid cols=3 gap=sm]
+  [each {{products}} as=p]
+    [card title={{p.name}} image={{p.image}}]
+      [if {{p.stock == 0}}]
+        [badge type=error]Sold out[/badge]
+      [elseif {{p.stock < 5}}]
+        [badge type=warning]Only {{p.stock}} left[/badge]
+      [else]
+        [badge type=success]In stock[/badge]
+      [/if]
+    [/card]
+  [/each]
+[/grid][/code]

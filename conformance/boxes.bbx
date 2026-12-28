@@ -1,0 +1,256 @@
+[!-- row 600 --]
+[style]
+row { display: flex; gap: md; padding: sm md; border: 1px solid border; }
+a { width: 100px; height: 40px; }
+b { flex: 1; height: 20px; }
+c { flex: 2; height: 60px; margin-left: 10px; }
+[/style]
+[box style=row][box style=a][/box][box style=b][/box][box style=c][/box][/box]
+
+[!-- column 400 --]
+[style]
+column { display: flex; flex-direction: column; gap: 12px 30px; height: 300px; padding: lg; }
+a { height: 40px; }
+grow { flex-grow: 1; min-height: 20px; max-height: 90px; }
+end { align-self: end; width: 25%; height: 2rem; }
+[/style]
+[box style=column][box style=a][/box][box style=grow][/box][box style=end][/box][/box]
+
+[!-- shrink 300 --]
+[style]
+row { display: flex; }
+a { width: 200px; height: 10px; }
+b { width: 200px; height: 10px; flex-shrink: 3; }
+c { width: 100px; height: 10px; flex-shrink: 0; }
+d { width: 200px; height: 10px; min-width: 60px; }
+[/style]
+[box style=row][box style=a][/box][box style=b][/box][box style=c][/box][/box]
+[box style=row][box style=d][/box][box style=a][/box][box style=b][/box][/box]
+
+[!-- wrap 320 --]
+[style]
+row { display: flex; flex-wrap: wrap; gap: 8px 16px; height: 200px; align-content: space-between; }
+a { width: 90px; height: 30px; }
+b { flex: 1 1 140px; height: 20px; }
+[/style]
+[box style=row][box style=a][/box][box style=a][/box][box style=a][/box][box style=b][/box][box style=b][/box][box style=a][/box][/box]
+
+[!-- justify 500 --]
+[style]
+row { display: flex; height: 50px; }
+between { justify-content: space-between; align-items: center; }
+around { justify-content: space-around; align-items: end; }
+evenly { justify-content: space-evenly; align-items: start; }
+center { justify-content: center; }
+end { justify-content: end; }
+a { width: 60px; height: 20px; }
+b { width: 90px; }
+[/style]
+[box style="row between"][box style=a][/box][box style=b][/box][box style=a][/box][/box]
+[box style="row around"][box style=a][/box][box style=b][/box][box style=a][/box][/box]
+[box style="row evenly"][box style=a][/box][box style=b][/box][box style=a][/box][/box]
+[box style="row center"][box style=a][/box][box style=b][/box][/box]
+[box style="row end"][box style=a][/box][box style=b][/box][/box]
+
+[!-- reverse 400 --]
+[style]
+row { display: flex; flex-direction: row-reverse; padding-left: 20px; }
+column { display: flex; flex-direction: column-reverse; height: 100px; justify-content: start; align-items: end; }
+a { width: 60px; height: 20px; }
+b { width: 90px; height: 30px; margin: 4px 8px; }
+[/style]
+[box style=row][box style=a][/box][box style=b][/box][/box]
+[box style=column][box style=a][/box][box style=b][/box][/box]
+
+[!-- auto-margins 400 --]
+[style]
+row { display: flex; height: 80px; }
+push { margin-left: auto; width: 50px; height: 20px; }
+middle { margin-block: auto; width: 50px; height: 20px; }
+centered { margin-inline: auto; width: 60%; max-width: 200px; height: 20px; }
+[/style]
+[box style=row][box style=middle][/box][box style=push][/box][/box]
+[box style=centered][/box]
+
+[!-- grid 620 --]
+[style]
+grid { display: grid; grid-template-columns: 100px 1fr 2fr; gap: 10px 20px; padding: 5%; }
+a { height: 30px; }
+wide { grid-column: 2 / 4; height: 50px; }
+all { grid-column: 1 / -1; height: 10px; }
+span { grid-column: span 2; grid-row: span 2; }
+[/style]
+[box style=grid][box style=a][/box][box style=a][/box][box style=a][/box][box style=wide][/box][box style=all][/box][box style=span][/box][box style=a][/box][box style=a][/box][/box]
+
+[!-- grid-fill 500 --]
+[style]
+fill { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: sm; }
+fit { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: sm; }
+a { height: 30px; }
+[/style]
+[box style=fill][box style=a][/box][box style=a][/box][/box]
+[box style=fit][box style=a][/box][box style=a][/box][/box]
+
+[!-- grid-rows 400 --]
+[style]
+grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 40px auto 1fr; height: 300px; gap: 6px; }
+flow { display: grid; grid-auto-flow: column; grid-template-rows: 20px 20px; column-gap: 4px; }
+a { min-height: 25px; }
+side { grid-row: 1 / 4; grid-column: 1; }
+small { width: 30px; }
+[/style]
+[box style=grid][box style=side][/box][box style=a][/box][box style=a][/box][box style=a][/box][/box]
+[box style=flow][box style=small][/box][box style=small][/box][box style=small][/box][/box]
+
+[!-- grid-align 400 --]
+[style]
+grid { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 80px 80px; }
+center { place-items: center; }
+mixed { align-items: end; justify-items: start; }
+a { width: 40px; height: 20px; }
+own { justify-self: end; align-self: start; width: 50%; height: 50%; }
+stretch { justify-self: stretch; align-self: stretch; }
+narrow { display: grid; grid-template-columns: 50px 50px; justify-content: space-between; align-content: center; height: 90px; }
+[/style]
+[box style="grid center"][box style=a][/box][box style=own][/box][box style=stretch][/box][/box]
+[box style="grid mixed"][box style=a][/box][box style=own][/box][box style=stretch][/box][/box]
+[box style=narrow][box style=a][/box][box style=a][/box][/box]
+
+[!-- grid-content 500 --]
+[style]
+grid { display: grid; grid-template-columns: auto max-content min-content 1fr; gap: 5px; }
+a { width: 60px; height: 20px; }
+b { width: 90px; height: 25px; }
+[/style]
+[box style=grid][box][box style=a][/box][/box][box][box style=b][/box][/box][box][box style=a][/box][/box][box][box style=b][/box][/box][box][box style=b][/box][/box][/box]
+
+[!-- block 400 --]
+[style]
+outer { padding: 10px; border: 2px solid border; }
+a { height: 20px; margin: 10px 20px; }
+b { height: 20px; margin-top: 30px; width: 50%; }
+c { margin-bottom: 15px; }
+[/style]
+[box style=outer][box style=a][/box][box style=b][/box][box style=c][box style=a][/box][/box][box style=b][/box][/box]
+[box style=c][box style=a][/box][/box]
+[box style=b][/box]
+
+[!-- negative-margins 400 --]
+[style]
+row { display: flex; padding: 20px; }
+a { width: 60px; height: 40px; }
+over { margin-left: -20px; margin-top: -10px; }
+up { height: 30px; margin-top: -15px; }
+[/style]
+[box style=row][box style=a][/box][box style="a over"][/box][box style="a over"][/box][/box]
+[box style=up][/box]
+
+[!-- absolute 400 --]
+[style]
+frame { position: relative; height: 200px; padding: 20px; border: 5px solid border; }
+corner { position: absolute; top: 10px; right: 10px; width: 40px; height: 40px; }
+cover { position: absolute; inset: 0; }
+bottom { position: absolute; bottom: -10px; left: 50%; width: 50%; height: 25%; }
+part { position: absolute; inset: 10% 20px; }
+a { height: 30px; }
+nudge { position: relative; top: 5px; left: -5px; height: 30px; }
+[/style]
+[box style=frame][box style=corner][/box][box style=cover][/box][box style=a][/box][box style=nudge][/box][box style=bottom][/box][box style=part][/box][/box]
+
+[!-- absolute-nested 400 --]
+[style]
+frame { position: relative; display: flex; height: 160px; padding: 10px; justify-content: center; align-items: center; }
+plain { padding: 15px; width: 50%; }
+mark { position: absolute; top: 0; left: 0; width: 20px; height: 20px; }
+a { height: 30px; }
+[/style]
+[box style=frame][box style=plain][box style=a][/box][box style=mark][/box][/box][/box]
+
+[!-- ratio 400 --]
+[style]
+wide { aspect-ratio: 16 / 9; width: 50%; }
+square { aspect-ratio: 1; height: 50px; }
+row { display: flex; align-items: start; gap: 10px; }
+grow { flex: 1; }
+full { aspect-ratio: 4 / 1; }
+grid { display: grid; grid-template-columns: 1fr 3fr; gap: 10px; }
+[/style]
+[box style=wide][/box]
+[box style=square][/box]
+[box style=row][box style=square][/box][box style=grow][box style=full][/box][/box][/box]
+[box style=full][/box]
+[box style=grid][box style=full][/box][box style=full][/box][/box]
+
+[!-- limits 400 --]
+[style]
+a { width: 100%; max-width: 300px; min-height: 40px; }
+b { width: 10%; min-width: 80px; height: 100px; max-height: 50px; }
+c { width: 50vw; height: 10vh; }
+d { padding: 1em 2rem; }
+e { width: 20px; padding: 0 30px; height: 10px; }
+[/style]
+[box style=a][/box][box style=b][/box][box style=c][/box][box style=d][/box][box style=e][/box]
+
+[!-- percent-height 400 --]
+[style]
+fixed { height: 200px; display: flex; }
+half { height: 50%; width: 30%; }
+inner { height: 50%; }
+column { flex: 1; display: flex; flex-direction: column; }
+auto { }
+[/style]
+[box style=fixed][box style=half][box style=inner][/box][/box][box style=column][box style=inner][/box][/box][/box]
+[box style=auto][box style=inner][/box][/box]
+
+[!-- overflow 300 --]
+[style]
+row { display: flex; }
+clip { flex: 1; overflow: hidden; height: 40px; }
+free { flex: 1; height: 40px; }
+long { width: 260px; height: 80px; }
+scroll { overflow: auto; height: 50px; }
+[/style]
+[box style=row][box style=clip][box style=long][/box][/box][box style=free][/box][/box]
+[box style=row][box style=free][box style=long][/box][/box][box style=free][/box][/box]
+[box style=scroll][box style=long][/box][/box]
+
+[!-- hidden 400 --]
+[style]
+row { display: flex; gap: 20px; }
+a { width: 50px; height: 20px; }
+gone { display: none; }
+[/style]
+[box style=row][box style=a][/box][box style="a gone"][box style=a][/box][/box][box style=a][/box][/box]
+[box style=gone][/box][box style=a][/box]
+
+[!-- narrow 500 --]
+[style]
+card { display: flex; gap: md; padding: md; }
+a { width: 120px; height: 40px; }
+b { flex: 1; height: 40px; }
+@media (max-width: sm) { card { flex-direction: column; } a { width: auto; } b { flex: none; } }
+@media (min-width: md) { card { padding: xl; } }
+[/style]
+[box style=card][box style=a][/box][box style=b][/box][/box]
+
+[!-- wide 900 --]
+[style]
+card { display: flex; gap: md; padding: md; }
+a { width: 120px; height: 40px; }
+b { flex: 1; height: 40px; }
+@media (max-width: sm) { card { flex-direction: column; } a { width: auto; } b { flex: none; } }
+@media (min-width: md) { card { padding: xl; } }
+[/style]
+[box style=card][box style=a][/box][box style=b][/box][/box]
+
+[!-- match 700 --]
+[style]
+match { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: md; padding: sm md; border: 1px solid border; }
+team { display: flex; align-items: center; gap: sm; }
+right { flex-direction: row-reverse; }
+flag { width: 32px; height: 24px; flex-shrink: 0; }
+name { flex: 1; min-width: 0; height: 20px; }
+score { display: inline-flex; justify-content: center; width: 3rem; height: 2rem; }
+list { display: flex; flex-direction: column; gap: sm; }
+[/style]
+[box style=list][box style=match][box style=team][box style=flag][/box][box style=name][/box][/box][box style=score][/box][box style="team right"][box style=flag][/box][box style=name][/box][/box][/box][box style=match][box style=team][box style=flag][/box][/box][box style=score][/box][box style="team right"][box style=flag][/box][/box][/box][/box]

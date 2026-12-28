@@ -1,0 +1,123 @@
+{
+  "version": 1,
+  "children": [
+    {
+      "tag": "div",
+      "attrs": {
+        "class": "bbx-p"
+      },
+      "html": "A <strong>paragraph<div class=\"bbx-box\">with a box</div></strong>"
+    },
+    [
+      "p",
+      0,
+      "A ",
+      [
+        "strong",
+        0,
+        "good"
+      ],
+      " one ",
+      [
+        "label",
+        {
+          "class": "bbx-field"
+        },
+        [
+          "input",
+          {
+            "type": "text",
+            "name": "q"
+          }
+        ]
+      ]
+    ],
+    {
+      "tag": "a",
+      "attrs": {
+        "href": "/a"
+      },
+      "html": "link <span>in link</span>"
+    },
+    [
+      "div",
+      {
+        "class": "bbx-table-wrap"
+      },
+      [
+        "table",
+        {
+          "class": "bbx-table"
+        },
+        [
+          "tbody",
+          0,
+          [
+            "tr",
+            0,
+            [
+              "td",
+              0,
+              "text"
+            ]
+          ],
+          {
+            "tag": "tr",
+            "key": "1",
+            "html": "<td>a</td>"
+          },
+          [
+            "tr",
+            {
+              "key": "3:1.0"
+            },
+            [
+              "td",
+              0,
+              "A",
+              [
+                "label",
+                {
+                  "class": "bbx-field"
+                },
+                [
+                  "input",
+                  {
+                    "type": "text",
+                    "name": "n",
+                    "value": "A"
+                  }
+                ]
+              ]
+            ]
+          ],
+          [
+            "tr",
+            {
+              "key": "3:2.0"
+            },
+            [
+              "td",
+              0,
+              "<B>",
+              [
+                "label",
+                {
+                  "class": "bbx-field"
+                },
+                [
+                  "input",
+                  {
+                    "type": "text",
+                    "name": "n",
+                    "value": "<B>"
+                  }
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  ]
+}

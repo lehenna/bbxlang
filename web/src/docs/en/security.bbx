@@ -1,0 +1,41 @@
+[p]bbxlang is built for content written by users: forum posts, comments, profiles and CMS pages. The renderer is safe by construction. It never copies input into HTML without going through an escaper or an allow-list, so there is no blocklist to keep up to date.[/p]
+
+[h2]What is guaranteed[/h2]
+[list]
+  [*] [b]No raw HTML.[/b] [icode]<script>[/icode] in a post is shown as text. No tag outputs HTML as is.
+  [*] [b]Everything is escaped.[/b] Text, [icode]{{values}}[/icode] and attribute values are HTML-escaped ([icode]& < > " '[/icode]). Attributes are always quoted.
+  [*] [b]URLs are allow-listed.[/b] [icode]href[/icode] and [icode]src[/icode] accept relative URLs and [icode]https:[/icode], [icode]http:[/icode], [icode]mailto:[/icode] and [icode]tel:[/icode], plus [icode]data:[/icode] only for base64 PNG, JPEG, GIF, WebP and AVIF images. URLs with quotes, spaces, [icode]<[/icode], [icode]>[/icode], backslashes or control characters are rejected. Anything else, such as [icode]javascript:[/icode], is dropped and reported as [icode]BBX204[/icode].
+  [*] [b]CSS is allow-listed.[/b] [icode]color[/icode], [icode]bg[/icode], [icode]size[/icode], [icode]width[/icode], [icode]pad[/icode] and similar values must be a valid color, length or theme keyword. Anything else produces no [icode]style[/icode] at all.
+  [*] [b]Options are allow-listed.[/b] A value outside the list, such as [icode][alert type={{x}}][/icode] with an unexpected [icode]x[/icode], is dropped.
+  [*] [b]No event handlers.[/b] Attribute names never come from the input, so [icode]onclick[/icode] and friends cannot appear.
+  [*] [b]Polite links and embeds.[/b] External links get [icode]rel="nofollow noopener noreferrer"[/icode]; with the [url=/docs/api/#options]origin[/url] option, those to your own site become paths. YouTube embeds use [icode]youtube-nocookie.com[/icode] and only accept a valid video id.
+  [*] [b]Explicit actions.[/b] Action names are plain text in the source, never [icode]{{values}}[/icode], so data cannot choose which function runs.
+[/list]
+[p]Values from your data get the same treatment as literal ones: a URL or a color that arrives through [icode]{{…}}[/icode] is validated when the template renders.[/p]
+
+[h2]See it for yourself[/h2]
+[p]Every line below is an attack. Every line renders harmlessly.[/p]
+[code=bbx-live][url=javascript:alert(1)]Free gift[/url]
+<script>steal(document.cookie)</script>
+[color=red;background:url(x)]Styled?[/color]
+[size=999px]Huge?[/size]
+[img alt=x]data:image/svg+xml,<svg onload=alert(1)>[/img]
+Value: {{evil}}[/code]
+
+[h2]Limits[/h2]
+[table]
+  [tr][th]Limit[/th][th]Value[/th][th]What happens beyond it[/th][/tr]
+  [tr][td]Nesting depth[/td][td]128 levels[/td][td]Deeper tags are shown as text ([icode]BBX110[/icode]).[/td][/tr]
+  [tr][td][icode][each][/icode] items[/td][td]10,000[/td][td]Extra items are not rendered.[/td][/tr]
+  [tr][td]Expression depth[/td][td]64 levels[/td][td]The expression is rejected.[/td][/tr]
+  [tr][td]User components[/td][td]32 deep; 8 MiB of expanded source per render[/td][td]Further uses render nothing ([icode]BBX305[/icode] warns).[/td][/tr]
+[/table]
+[p]The parser, checker, renderer and formatter never panic. This is verified with property tests over random input.[/p]
+
+[h2]What stays your responsibility[/h2]
+[list]
+  [*] [b]Your actions.[/b] bbxlang only tells your code which action was triggered and with what value. Validate those values on the server, like any other input.
+  [*] [b]Your CSS classes.[/b] [icode]class=[/icode] lets authors use classes from your stylesheet. If some classes should not be available in posts, check or strip the [icode]class[/icode] attribute before rendering.
+  [*] [b]Input size.[/b] Limit the length of what you accept, as with any user content.
+[/list]
+[alert type=info title="Found a problem?"]Bugs go in an [url=https://github.com/Lehenna/bbxlang/issues]issue[/url] with a minimal [icode].bbx[/icode] example. A way around these guarantees is a security problem: please report it privately through [url=https://github.com/Lehenna/bbxlang/security/advisories/new]GitHub security advisories[/url] instead.[/alert]

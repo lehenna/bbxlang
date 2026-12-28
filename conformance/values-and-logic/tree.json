@@ -1,0 +1,71 @@
+{
+  "version": 2,
+  "children": [
+    {
+      "type": "text",
+      "value": "Hello "
+    },
+    {
+      "type": "element",
+      "name": "b",
+      "key": "1",
+      "children": [
+        {
+          "type": "text",
+          "value": "Ada <3"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "value": ", you have 2 items. "
+    },
+    {
+      "type": "element",
+      "name": "i",
+      "key": "5.1.0",
+      "children": [
+        {
+          "type": "text",
+          "value": "Guest"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "value": " "
+    },
+    {
+      "type": "element",
+      "name": "badge",
+      "key": "7:#0.0",
+      "props": {
+        "type": "neutral"
+      },
+      "children": [
+        {
+          "type": "text",
+          "value": "0: Pen"
+        }
+      ]
+    },
+    {
+      "type": "element",
+      "name": "badge",
+      "key": "7:#1.0",
+      "props": {
+        "type": "neutral"
+      },
+      "children": [
+        {
+          "type": "text",
+          "value": "1: unnamed"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "value": " No more."
+    }
+  ]
+}

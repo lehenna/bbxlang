@@ -1,0 +1,70 @@
+[p]Dale a tus documentos y componentes su propio aspecto con [icode][style][/icode]. Se escribe como CSS, con menos cosas que aprender, y se ve igual en todas las plataformas.[/p]
+[code=bbx][style]
+match-row {
+  display: flex;
+  align-items: center;
+  gap: md;
+  padding: sm md;
+  background: surface;
+  border: 1px solid border;
+  border-radius: md;
+}
+match-row:hover { border-color: primary; }
+live { background: error / 10%; }
+
+@media (max-width: sm) {
+  match-row { flex-direction: column; }
+}
+[/style]
+
+[box style="match-row {{match.state}}"]…[/box][/code]
+[p]Uno pequeño, con su resultado:[/p]
+[code=bbx-live][style]
+team { display: flex; align-items: center; gap: sm; padding: sm md; border: 1px solid border; border-radius: md; }
+name { flex: 1; font-weight: 600; }
+winner { background: success / 12%; border-color: success; }
+list { display: flex; flex-direction: column; gap: sm; }
+[/style]
+[box style=list]
+  [box style="team winner"][box style=name]Búhos[/box]5[/box]
+  [box style=team][box style=name]Cometas[/box]3[/box]
+[/box][/code]
+[p][icode][style][/icode] va en el nivel superior. Cualquier componente admite [icode]style=[/icode], con hasta cuatro nombres: gana el último.[/p]
+
+[h2]Si vienes de CSS[/h2]
+[table]
+  [tr][th]CSS[/th][th]bbxlang[/th][/tr]
+  [tr][td]Selectores, especificidad, [icode]!important[/icode][/td][td]Solo nombres. En [icode]style="a b"[/icode] gana [icode]b[/icode].[/td][/tr]
+  [tr][td]Variables[/td][td]Nombres del [url=/es/docs/theme/]tema[/url]: [icode]md[/icode], [icode]primary[/icode], [icode]surface[/icode].[/td][/tr]
+  [tr][td][icode]color-mix()[/icode][/td][td][icode]primary / 10%[/icode]: ese color, con un 10 % de opacidad.[/td][/tr]
+  [tr][td][icode]flex-start[/icode], [icode]flex-end[/icode][/td][td][icode]start[/icode], [icode]end[/icode][/td][/tr]
+  [tr][td][icode]color: inherit[/icode][/td][td][icode]color: currentColor[/icode][/td][/tr]
+  [tr][td][icode]box-sizing[/icode][/td][td]Siempre [icode]border-box[/icode].[/td][/tr]
+  [tr][td][icode]:hover[/icode], [icode]:focus[/icode], [icode]:active[/icode], [icode]:disabled[/icode], [icode]:checked[/icode][/td][td]Igual.[/td][/tr]
+  [tr][td][icode]@media (max-width: 640px)[/icode][/td][td]Igual, y también con nombres: [icode]sm[/icode], [icode]md[/icode], [icode]lg[/icode], [icode]xl[/icode].[/td][/tr]
+  [tr][td][icode]calc()[/icode], [icode]url()[/icode], [icode]::before[/icode], [icode]float[/icode], [icode]@keyframes[/icode][/td][td]No existen.[/td][/tr]
+[/table]
+[list]
+  [*] [icode]display[/icode] es [icode]block[/icode] mientras no lo cambies: [icode]gap[/icode] necesita [icode]flex[/icode] o [icode]grid[/icode]. [icode]check[/icode] avisa cuando una propiedad no hace nada.
+  [*] El color del texto es [icode]text[/icode].
+  [*] El modo oscuro no necesita nada: los colores del tema cambian con él.
+  [*] Los estilos de un documento solo funcionan en él. Los de una biblioteca, en todos los documentos y bibliotecas que la reciben.
+  [*] Atributos como [icode]color=[/icode] ganan a los estilos.
+[/list]
+[p]Un error nunca pasa en silencio: [icode]check[/icode] dice qué propiedad o valor está mal y sugiere otro. La extensión del editor completa propiedades y valores.[/p]
+
+[h2]Elegir un estilo con datos[/h2]
+[p][icode]style="match-row {{match.state}}"[/icode] añade el estilo con ese nombre. Un valor que no es el nombre de un estilo no añade nada.[/p]
+
+[h2]En tu página[/h2]
+[p]Los estilos se convierten en CSS normal, con una clase para cada uno y sin JavaScript. No depende de los datos, así que puedes guardarlo junto a la fuente.[/p]
+[code=ts]import { css, render } from "@bbxlang/html";
+
+const page = `<style>${css(source)}</style>${render(source, data)}`;[/code]
+[p]En [url=/es/docs/react/]React[/url] no hay que hacer nada: [icode]BbxView[/icode] lo pone en la página.[/p]
+
+[h2]Lo que un documento no puede hacer[/h2]
+[p]Los documentos que escriben otras personas no pueden cambiar la página que los rodea: [icode]position: absolute[/icode], [icode]z-index[/icode], [icode]transform[/icode] y los márgenes negativos solo funcionan en las bibliotecas de componentes, que son tuyas. Un documento sí puede hacerse muy grande: pon [icode]contain: paint[/icode] en su contenedor para que no se salga.[/p]
+
+[h2]¿Estilos o clases?[/h2]
+[p][icode]class=[/icode] sigue existiendo para el CSS de tu sitio, y solo funciona en la web. La regla [icode]portable[/icode] del linter lo encuentra.[/p]

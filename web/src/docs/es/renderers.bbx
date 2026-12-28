@@ -1,0 +1,49 @@
+[p]Un renderer dibuja documentos en algún sitio: vistas nativas, un PDF, una terminal, otro framework. bbxlang hace el resto: lee el documento, lo evalúa con tus datos, comprueba cada valor y da un [b]árbol de vista[/b].[/p]
+[code=ts]import { renderTree } from "bbxlang";
+
+renderTree("[b]Hola {{user}}[/b]", { user: "Ada" }).children;
+// [{ type: "element", name: "b", children: [{ type: "text", value: "Hola Ada" }] }][/code]
+[alert type=info title="¿Es para la web?"]Parte de la vista web que usa [url=/es/docs/react/]React[/url]: el marcado ya está hecho.[/alert]
+
+[h2]El más pequeño[/h2]
+[p]Es una función que recorre los nodos. En Rust:[/p]
+[code=rust]fn nodes(children: Children, out: &mut String) {
+    for node in children {
+        match node {
+            Node::Text(text) => escape(text, out),
+            Node::Break => out.push('\n'),
+            Node::Element(it) if it.name == "b" => bold(&it, out),
+            other => nodes(other.children(), out),
+        }
+    }
+}[/code]
+[p]El repositorio tiene [url=https://github.com/Lehenna/bbxlang/blob/main/crates/bbxlang/examples/markdown.rs]uno completo, a Markdown[/url], en unas 100 líneas.[/p]
+
+[h2]Las reglas[/h2]
+[list=1]
+  [*] [b]Muestra el contenido de lo que no conozcas[/b]: un componente, un tipo de nodo, un host sin vista.
+  [*] [b]Escapa el texto para tu formato.[/b] En el árbol está como debe verlo el lector.
+  [*] [b]Una prop que falta no es un error.[/b] No se escribió, o su valor no era válido. Los valores por defecto ya están puestos.
+  [*] [b]No te saltes la validación[/b]: toma una URL solo de una prop de tipo [icode]url[/icode].
+[/list]
+
+[h2]Acciones[/h2]
+[p]El documento da un nombre y un [icode]value[/icode], y tu renderer llama a la función de la app:[/p]
+[list]
+  [*] [b]El [icode]value[/icode] es lo único portable.[/b] Después puedes dar el evento de tu plataforma, y nunca a un servidor.
+  [*] [b]Gana la más cercana[/b]: la de la pantalla antes que la de la app.
+  [*] [b]Mientras trabaja, está ocupado[/b]: un botón o un formulario no la llama otra vez.
+  [*] [b]Si falla o no existe[/b], la app lo sabe una vez, y el documento sigue.
+[/list]
+[p]La [url=https://github.com/Lehenna/bbxlang/blob/main/docs/renderers.md#actions]guía completa[/url], en inglés, tiene el código y una lista de qué probar.[/p]
+
+[h2]Lo que trae el lenguaje[/h2]
+[table]
+  [tr][th]Para[/th][th]Tienes[/th][/tr]
+  [tr][td]Qué hace cada componente fuera de la web[/td][td][url=https://github.com/Lehenna/bbxlang/blob/main/docs/platforms.md]docs/platforms.md[/url] (en inglés)[/td][/tr]
+  [tr][td]Vistas que cambian[/td][td]Una [icode]key[/icode] por elemento, que se mantiene cuando cambian los datos[/td][/tr]
+  [tr][td]Piezas de la app[/td][td][url=/es/docs/user-components/]Componentes host[/url], con props comprobadas[/td][/tr]
+  [tr][td]El aspecto[/td][td][url=/es/docs/styles/]Estilos[/url] y el tema por defecto, con sus valores ya leídos[/td][/tr]
+  [tr][td]Saber que está bien[/td][td]Documentos con su árbol esperado, en [url=https://github.com/Lehenna/bbxlang/tree/main/conformance]conformance[/url][/td][/tr]
+[/table]
+[p]La [url=https://github.com/Lehenna/bbxlang/blob/main/docs/renderers.md]guía completa[/url], en inglés, tiene el orden de trabajo, las acciones, las actualizaciones y los estilos.[/p]

@@ -1,0 +1,44 @@
+Semifinals
+#1
+A 2 – 0 B
+
+#2
+C – D
+
+Final
+#3
+A –
+
+Upper
+#1
+A – B
+
+#2
+C – D
+
+Upper final
+#3
+Winner of #1 – Winner of #2
+
+Lower
+#4
+Loser of #1 – Loser of #2
+
+Lower final
+#5
+Loser of #3 – Winner of #4
+
+Final
+#6
+Winner of #3 – Winner of #5
+
+Ronda 1
+#1
+A – B
+
+#2
+C – D
+
+Ronda 2
+#3
+Ganador de #1 – Ganador de #2

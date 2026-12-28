@@ -1,0 +1,38 @@
+[p][icode][standings][/icode] turns a list into a ranking table: a rank, a name with its picture and link, and the columns you choose. The first rows can be marked as qualifying, and one row, usually the reader's own, highlighted.[/p]
+[code=bbx-live][standings rows={{teams}} columns="played: P, wins: W, points: Pts" top=2 highlight={{me.teamId}} name-label=Team][/code]
+
+[h2]Rows[/h2]
+[p]Each row is an object. These keys have a meaning; every other key can be a column:[/p]
+[table]
+  [tr][th]Key[/th][th]Meaning[/th][/tr]
+  [tr][td][icode]name[/icode][/td][td]Shown in the name column.[/td][/tr]
+  [tr][td][icode]rank[/icode][/td][td]Shown in the first column; the position in the list (1, 2, 3…) when absent.[/td][/tr]
+  [tr][td][icode]image[/icode][/td][td]A small picture before the name. Unsafe URLs are dropped.[/td][/tr]
+  [tr][td][icode]href[/icode][/td][td]Makes the name a link. Unsafe URLs are dropped.[/td][/tr]
+  [tr][td][icode]id[/icode][/td][td]Compared with [icode]highlight[/icode].[/td][/tr]
+  [tr][td][icode]sub[/icode][/td][td]A second line under the name.[/td][/tr]
+  [tr][td][icode]flag[/icode][/td][td]The code of a country, shown as its flag.[/td][/tr]
+  [tr][td][icode]badge[/icode][/td][td]A badge beside the name; [icode]badge-type[/icode] is its color.[/td][/tr]
+[/table]
+
+[h2]Columns[/h2]
+[p][icode]columns[/icode] lists the value columns as [icode]key: Label[/icode], separated by commas. A key can read inside an object: [icode]stats.wins: W[/icode]. From data, pass a list of [icode]{ value, label }[/icode], with the key as [icode]value[/icode].[/p]
+[code=bbx][standings rows={{groupA}} columns={{columns}}]
+[!-- with columns = [{ "value": "points", "label": "Pts" }] --][/code]
+
+[h2]Qualifying, your row and no rows[/h2]
+[list]
+  [*] [icode]top=4[/icode] marks the first four rows ([icode]bbx-standings__row--top[/icode]).
+  [*] [icode]highlight={{me.teamId}}[/icode] highlights the row whose [icode]id[/icode] matches, and gives it [icode]aria-current[/icode].
+  [*] [icode]empty[/icode] is shown instead of the rows when the list is empty.
+  [*] [icode]caption[/icode] titles the table; [icode]rank-label[/icode] and [icode]name-label[/icode] are the first two headers.
+[/list]
+[code=bbx-live][standings rows={{empty}} empty="No results yet." caption="Group B"][/code]
+
+[h2]Zones[/h2]
+[p][icode]zones[/icode] marks groups of rows, each with a color and a label in its first row. The positions are those of the table, from 1.[/p]
+[code=bbx-live][standings rows={{teams}} columns="points: Pts" zones="1-2: To the winners bracket, 3: To the losers bracket"][/code]
+
+[h2]Reference[/h2]
+[!-- props: standings --]
+[p][icode]deps()[/icode] knows what a standings table reads: with [icode]rows={{teams}}[/icode] and [icode]columns="points: Pts"[/icode] it lists [icode]teams[][/icode] paths for [icode]id[/icode], [icode]rank[/icode], [icode]name[/icode], [icode]image[/icode], [icode]href[/icode] and [icode]points[/icode]. See [url=/docs/api/]the API[/url].[/p]

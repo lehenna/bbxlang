@@ -1,0 +1,7 @@
+{
+  "home": "https://site.com",
+  "rows": [
+    { "name": "Ada", "href": "https://site.com/ada" },
+    { "name": "Eve", "href": "https://site.com.evil.com/eve" }
+  ]
+}

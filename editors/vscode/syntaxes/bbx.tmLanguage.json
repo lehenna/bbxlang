@@ -1,0 +1,198 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "bbxlang",
+  "scopeName": "text.bbx",
+  "patterns": [
+    { "include": "#comment" },
+    { "include": "#escape" },
+    { "include": "#style" },
+    { "include": "#raw" },
+    { "include": "#directive" },
+    { "include": "#close" },
+    { "include": "#open" },
+    { "include": "#value" }
+  ],
+  "repository": {
+    "comment": {
+      "name": "comment.block.bbx",
+      "begin": "\\[!--",
+      "end": "--\\]"
+    },
+    "escape": {
+      "name": "constant.character.escape.bbx",
+      "match": "\\[\\[|\\]\\]"
+    },
+    "raw": {
+      "begin": "(?i)(\\[)(code|icode|raw|noparse)\\b",
+      "beginCaptures": {
+        "1": { "name": "punctuation.definition.tag.begin.bbx" },
+        "2": { "name": "entity.name.tag.bbx" }
+      },
+      "end": "(?i)(\\[/)(\\2)(\\])",
+      "endCaptures": {
+        "1": { "name": "punctuation.definition.tag.begin.bbx" },
+        "2": { "name": "entity.name.tag.bbx" },
+        "3": { "name": "punctuation.definition.tag.end.bbx" }
+      },
+      "patterns": [
+        {
+          "begin": "\\G",
+          "end": "\\]",
+          "endCaptures": { "0": { "name": "punctuation.definition.tag.end.bbx" } },
+          "patterns": [{ "include": "#attributes" }]
+        },
+        { "name": "markup.raw.bbx", "match": "(?i)(?:(?!\\[/(?:code|icode|raw|noparse)\\]).)+" }
+      ]
+    },
+    "style": {
+      "begin": "(?i)(\\[)(style)(\\])",
+      "beginCaptures": {
+        "1": { "name": "punctuation.definition.tag.begin.bbx" },
+        "2": { "name": "entity.name.tag.bbx" },
+        "3": { "name": "punctuation.definition.tag.end.bbx" }
+      },
+      "end": "(?i)(\\[/)(style)(\\])",
+      "endCaptures": {
+        "1": { "name": "punctuation.definition.tag.begin.bbx" },
+        "2": { "name": "entity.name.tag.bbx" },
+        "3": { "name": "punctuation.definition.tag.end.bbx" }
+      },
+      "patterns": [
+        { "include": "#style-comment" },
+        {
+          "match": "(@media)|(\\band\\b)|(min-width|max-width)\\s*(:)\\s*(?:([\\d.]+[a-z]*)|([a-z]+))",
+          "captures": {
+            "1": { "name": "keyword.control.at-rule.bbx" },
+            "2": { "name": "keyword.operator.bbx" },
+            "3": { "name": "support.type.property-name.bbx" },
+            "4": { "name": "punctuation.separator.key-value.bbx" },
+            "5": { "name": "constant.numeric.bbx" },
+            "6": { "name": "support.constant.property-value.bbx" }
+          }
+        },
+        {
+          "begin": "(?<=[a-z0-9])\\s*(\\{)",
+          "beginCaptures": { "1": { "name": "punctuation.section.block.begin.bbx" } },
+          "end": "\\}",
+          "endCaptures": { "0": { "name": "punctuation.section.block.end.bbx" } },
+          "patterns": [
+            { "include": "#style-comment" },
+            {
+              "begin": "([a-z-]+)\\s*(:)",
+              "beginCaptures": {
+                "1": { "name": "support.type.property-name.bbx" },
+                "2": { "name": "punctuation.separator.key-value.bbx" }
+              },
+              "end": "(;)|(?=\\})",
+              "endCaptures": { "1": { "name": "punctuation.terminator.rule.bbx" } },
+              "patterns": [
+                { "name": "constant.other.color.bbx", "match": "#[0-9A-Fa-f]+\\b" },
+                { "name": "constant.numeric.bbx", "match": "-?\\b[\\d.]+[a-z%]*" },
+                { "name": "support.constant.property-value.bbx", "match": "[A-Za-z][A-Za-z0-9-]*" }
+              ]
+            }
+          ]
+        },
+        { "name": "entity.other.attribute-name.pseudo-class.bbx", "match": ":[a-z]+" },
+        { "name": "entity.name.class.bbx", "match": "[a-z][a-z0-9_-]*" }
+      ]
+    },
+    "style-comment": {
+      "name": "comment.block.bbx",
+      "begin": "/\\*",
+      "end": "\\*/"
+    },
+    "directive": {
+      "begin": "(?i)(\\[)(if|elseif|each)\\b",
+      "beginCaptures": {
+        "1": { "name": "punctuation.definition.tag.begin.bbx" },
+        "2": { "name": "keyword.control.bbx" }
+      },
+      "end": "/?\\]",
+      "endCaptures": { "0": { "name": "punctuation.definition.tag.end.bbx" } },
+      "patterns": [{ "include": "#value" }, { "include": "#attributes" }]
+    },
+    "close": {
+      "match": "(?i)(\\[/)(if|each)(\\])|(\\[/)([A-Za-z0-9_.:\\-*]+)(\\])",
+      "captures": {
+        "1": { "name": "punctuation.definition.tag.begin.bbx" },
+        "2": { "name": "keyword.control.bbx" },
+        "3": { "name": "punctuation.definition.tag.end.bbx" },
+        "4": { "name": "punctuation.definition.tag.begin.bbx" },
+        "5": { "name": "entity.name.tag.bbx" },
+        "6": { "name": "punctuation.definition.tag.end.bbx" }
+      }
+    },
+    "open": {
+      "patterns": [
+        {
+          "match": "(?i)(\\[)(else|empty)(\\])",
+          "captures": {
+            "1": { "name": "punctuation.definition.tag.begin.bbx" },
+            "2": { "name": "keyword.control.bbx" },
+            "3": { "name": "punctuation.definition.tag.end.bbx" }
+          }
+        },
+        {
+          "begin": "(\\[)([A-Za-z][A-Za-z0-9_.:\\-]*|\\*)(?=[\\s=\\]/])",
+          "beginCaptures": {
+            "1": { "name": "punctuation.definition.tag.begin.bbx" },
+            "2": { "name": "entity.name.tag.bbx" }
+          },
+          "end": "/?\\]",
+          "endCaptures": { "0": { "name": "punctuation.definition.tag.end.bbx" } },
+          "patterns": [
+            {
+              "begin": "\\G(=)",
+              "beginCaptures": { "1": { "name": "punctuation.separator.key-value.bbx" } },
+              "end": "(?=\\s+[A-Za-z_][\\w.\\-]*=|/?\\])",
+              "patterns": [{ "include": "#string" }, { "include": "#value" }, { "name": "string.unquoted.bbx", "match": "[^\\]{\"]+?" }]
+            },
+            { "include": "#attributes" }
+          ]
+        }
+      ]
+    },
+    "attributes": {
+      "patterns": [
+        {
+          "begin": "([A-Za-z_][\\w.:\\-]*)(=)",
+          "beginCaptures": {
+            "1": { "name": "entity.other.attribute-name.bbx" },
+            "2": { "name": "punctuation.separator.key-value.bbx" }
+          },
+          "end": "(?=[\\s\\]]|/\\])",
+          "patterns": [
+            { "include": "#string" },
+            { "include": "#value" },
+            { "name": "string.unquoted.bbx", "match": "[^\\s\\]{\"]+" }
+          ]
+        },
+        { "name": "entity.other.attribute-name.bbx", "match": "[A-Za-z_][\\w.:\\-]*" }
+      ]
+    },
+    "string": {
+      "name": "string.quoted.double.bbx",
+      "begin": "\"",
+      "end": "\"|$",
+      "patterns": [
+        { "name": "constant.character.escape.bbx", "match": "\\\\." },
+        { "include": "#value" }
+      ]
+    },
+    "value": {
+      "name": "meta.embedded.expression.bbx",
+      "begin": "\\{\\{",
+      "end": "\\}\\}",
+      "beginCaptures": { "0": { "name": "punctuation.section.embedded.begin.bbx" } },
+      "endCaptures": { "0": { "name": "punctuation.section.embedded.end.bbx" } },
+      "patterns": [
+        { "name": "keyword.operator.bbx", "match": "&&|\\|\\||==|!=|<=|>=|<|>|!" },
+        { "name": "constant.language.bbx", "match": "\\b(true|false|null)\\b" },
+        { "name": "constant.numeric.bbx", "match": "-?\\b\\d+(\\.\\d+)?\\b" },
+        { "name": "string.quoted.bbx", "match": "\"(?:[^\"\\\\]|\\\\.)*\"|'(?:[^'\\\\]|\\\\.)*'" },
+        { "name": "variable.other.bbx", "match": "[A-Za-z_$][\\w$\\-]*(?:\\.[\\w$\\-]+)*" }
+      ]
+    }
+  }
+}

@@ -1,0 +1,5 @@
+link <script>"x"&'y'</script> text
+<script>"x"&'y'</script>
+<script>"x"&'y'</script>
+<script>"x"&'y'</script>
+[unknown a={{js}}]<script>"x"&'y'</script>[/unknown]

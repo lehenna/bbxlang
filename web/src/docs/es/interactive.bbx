@@ -1,0 +1,24 @@
+[p]bbxlang renderiza en el servidor y todo lo que renderiza funciona sin JavaScript, salvo donde el navegador no puede ayudar: copiar al portapapeles, llamar a tus acciones y mostrar fechas en la zona horaria del lector. Para eso está [icode]@bbxlang/html/runtime[/icode]: unos cientos de líneas, menos de 3 KB comprimido y sin WebAssembly, que leen atributos [icode]data-bbx-*[/icode].[/p]
+[code=ts]import { hydrate } from "@bbxlang/html/runtime";
+
+const stop = hydrate(document.body, { actions: { "team.join": (form) => api.join(form) } });[/code]
+[table]
+  [tr][th]Componente[/th][th]Sin el runtime[/th][th]Con él[/th][/tr]
+  [tr][td][icode][button action][/icode], [icode][form action][/icode], [icode][field action][/icode][/td][td]Los botones y formularios no hacen nada.[/td][td]Llaman a tus acciones.[/td][/tr]
+  [tr][td][icode][tabs][/icode][/td][td]Se ve la primera pestaña.[/td][td]Las pestañas cambian.[/td][/tr]
+  [tr][td][url=/es/docs/modal/][icode][modal][/icode][/url][/td][td]Se abre y se cierra en los navegadores actuales.[/td][td]También se abre en los antiguos.[/td][/tr]
+  [tr][td][icode][copy][/icode][/td][td]Muestra el texto, para seleccionarlo a mano.[/td][td]Copia al hacer clic.[/td][/tr]
+  [tr][td][url=/es/docs/data/][icode][time format][/icode][/url][/td][td]Tu texto.[/td][td]El idioma y la zona horaria del lector.[/td][/tr]
+  [tr][td][icode][pagination action][/icode][/td][td]Nada (usa [icode]href[/icode] en su lugar).[/td][td]Llama a tu acción con la página.[/td][/tr]
+  [tr][td][icode][countdown][/icode][/td][td]La fecha.[/td][td]Cuánto falta, cada segundo.[/td][/tr]
+[/table]
+
+[h2]Copiar[/h2]
+[p][icode][copy][/icode] es un botón que copia un texto: un comando de invitación, un código, un enlace. Su contenido se muestra y se copia; para copiar otra cosa, indica [icode]value[/icode]. Tras copiar, muestra una marca de verificación y [icode]done[/icode] como descripción emergente durante un momento.[/p]
+[code=bbx-live][copy]!mp invite Northwind[/copy] [copy value="https://example.com/r/42" label="Copiar enlace" done="Enlace copiado"]Enlace de invitación[/copy][/code]
+[!-- props: copy --]
+
+[h2]Ayudas emergentes[/h2]
+[p][icode][tooltip][/icode] explica una palabra cuando el puntero o el foco está sobre ella. Es CSS: sin runtime.[/p]
+[code=bbx-live]Ordenados por [tooltip="Puntos por partido"]PPP[/tooltip].[/code]
+[!-- props: tooltip --]

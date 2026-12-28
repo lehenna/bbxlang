@@ -1,0 +1,149 @@
+[p]bbxlang es una biblioteca de componentes: con ellos, una página no necesita ninguno propio. Producen HTML semántico y accesible con clases [icode]bbx-*[/icode], que puedes estilizar tú o con el tema opcional [icode]@bbxlang/html/bbxlang.css[/icode] (variables CSS, modo claro y oscuro), o asociar a tus propias clases: ver [url=/es/docs/theme/]Tema y clases[/url]. Todo componente acepta los atributos globales [icode]id[/icode], [icode]class[/icode], [icode]color[/icode] y [icode]bg[/icode].[/p]
+[alert type=info]Los ejemplos de esta página siguen el tema del sitio. Cambia entre modo claro y oscuro para verlos adaptarse.[/alert]
+
+[p]Esta página tiene el texto, la maquetación y los bloques básicos. El resto está en:[/p]
+[list]
+  [*] [url=/es/docs/pages/]Partes de una página[/url]: títulos, portadas, estados vacíos, llamadas a la acción.
+  [*] [url=/es/docs/content/]Listas y datos[/url]: cifras, datos, personas, cronologías, mensajes, insignias.
+  [*] [url=/es/docs/icons/]Iconos[/url]: 158, y un atributo [icode]icon[/icode].
+  [*] [url=/es/docs/media/]Multimedia[/url]: archivos, canciones, galerías, logos, directos.
+  [*] [url=/es/docs/navigation/]Navegación[/url]: menús, migas de pan, páginas, pasos.
+  [*] [url=/es/docs/actions/]Formularios y filtros[/url]: campos, filtros, botones.
+  [*] [url=/es/docs/competition/]Competición[/url]: partidos, cuadros, clasificaciones.
+[/list]
+
+[h2]Texto[/h2]
+[p]Todo el formato clásico de BBCode, más algunos extras para contenido moderno.[/p]
+[code=bbx-live][b]negrita[/b] [i]cursiva[/i] [u]subrayado[/u] [s]tachado[/s] [mark]resaltado[/mark]
+H[sub]2[/sub]O y E = mc[sup]2[/sup], pulsa [kbd]Ctrl[/kbd] + [kbd]S[/kbd]
+[small]Letra pequeña[/small], [icode]código en línea[/icode]
+[color=#16a34a]verde[/color], [size=lg]grande[/size], [font=mono]monoespaciada[/font]
+[text size=sm weight=bold muted]Texto con estilo[/text][/code]
+[table]
+  [tr][th]Etiqueta[/th][th]Atributos[/th][/tr]
+  [tr][td][icode][b] [i] [u] [s] [mark] [kbd] [sub] [sup] [small][/icode][/td][td]Ninguno.[/td][/tr]
+  [tr][td][icode][color=…][/icode][/td][td]Un color CSS: [icode]red[/icode], [icode]#16a34a[/icode], [icode]rgb(…)[/icode].[/td][/tr]
+  [tr][td][icode][size=…][/icode][/td][td][icode]xs[/icode]–[icode]2xl[/icode], los clásicos [icode]1[/icode]–[icode]7[/icode], un porcentaje o una longitud.[/td][/tr]
+  [tr][td][icode][font=…][/icode][/td][td][icode]sans[/icode], [icode]serif[/icode] o [icode]mono[/icode].[/td][/tr]
+  [tr][td][icode][text][/icode][/td][td][icode]size[/icode], [icode]weight[/icode] ([icode]normal[/icode], [icode]medium[/icode], [icode]bold[/icode]), [icode]muted[/icode].[/td][/tr]
+[/table]
+
+[h3]Títulos y párrafos[/h3]
+[p][icode][h1][/icode] a [icode][h6][/icode] y [icode][p][/icode] aceptan [icode]align[/icode] ([icode]left[/icode], [icode]center[/icode], [icode]right[/icode], [icode]justify[/icode]). [icode][center][/icode], [icode][left][/icode] y [icode][right][/icode] alinean bloques completos.[/p]
+[code=bbx-live][h3 align=center]Un título centrado[/h3]
+[p align=center]Y un párrafo centrado.[/p][/code]
+
+[h3]Enlaces e imágenes[/h3]
+[code=bbx-live][url]https://example.com[/url]
+[url=https://example.com newtab title="Se abre en otra pestaña"]example.com[/url]
+[email]ada@example.com[/email]
+[img src=/demo/notebook.svg alt="Un cuaderno" width=160][/code]
+[table]
+  [tr][th]Etiqueta[/th][th]Atributos[/th][/tr]
+  [tr][td][icode][url][/icode][/td][td][icode]href[/icode] (o el contenido), [icode]newtab[/icode], [icode]title[/icode].[/td][/tr]
+  [tr][td][icode][email][/icode][/td][td][icode]address[/icode] (o el contenido).[/td][/tr]
+  [tr][td][icode][img][/icode][/td][td][icode]src[/icode] (o el contenido), [icode]alt[/icode], [icode]width[/icode], [icode]height[/icode], [icode]title[/icode].[/td][/tr]
+[/table]
+
+[h3]Citas, código y listas[/h3]
+[code=bbx-live][quote=Ada]Ese cerebro mío es algo más que simplemente mortal.[/quote]
+[list=a]
+[*] Lista
+[*] con letras
+[/list][/code]
+[p][icode][list][/icode] acepta un [icode]type[/icode]: [icode]1[/icode] (números), [icode]a[/icode] / [icode]A[/icode] (letras), [icode]i[/icode] / [icode]I[/icode] (romanos), [icode]disc[/icode], [icode]circle[/icode], [icode]square[/icode] o [icode]none[/icode]. [icode][code=lenguaje][/icode] muestra un bloque de código tal cual, con un lenguaje opcional para el resaltado.[/p]
+
+[h3]Insignias, spoilers y separadores[/h3]
+[code=bbx-live][badge]Neutral[/badge] [badge=info]Info[/badge] [badge=success]Éxito[/badge] [badge=warning]Aviso[/badge] [badge=error]Error[/badge]
+[spoiler=Final]Y vivieron felices para siempre.[/spoiler]
+[hr][/code]
+
+[h2]Maquetación[/h2]
+[p]Las etiquetas de maquetación ordenan otro contenido. El espaciado usa la escala del tema: [icode]none[/icode], [icode]xs[/icode], [icode]sm[/icode], [icode]md[/icode], [icode]lg[/icode], [icode]xl[/icode].[/p]
+[code=bbx-live][row gap=sm align=center justify=between wrap]
+  [badge=success]Fila[/badge] [badge=info]de[/badge] [badge=warning]elementos[/badge]
+[/row]
+[divider]
+[grid cols=3 gap=sm]
+  [box pad=sm bg=#e0f2fe color=#0c4a6e]Uno[/box]
+  [box pad=sm bg=#dcfce7 color=#14532d]Dos[/box]
+  [box pad=sm bg=#fef3c7 color=#78350f]Tres[/box]
+[/grid][/code]
+[table]
+  [tr][th]Etiqueta[/th][th]Atributos[/th][/tr]
+  [tr][td][icode][row][/icode][/td][td][icode]gap[/icode], [icode]align[/icode], [icode]justify[/icode] ([icode]start[/icode], [icode]center[/icode], [icode]end[/icode], [icode]between[/icode], [icode]around[/icode], [icode]evenly[/icode]), [icode]wrap[/icode].[/td][/tr]
+  [tr][td][icode][column][/icode][/td][td][icode]gap[/icode], [icode]align[/icode], [icode]justify[/icode].[/td][/tr]
+  [tr][td][icode][grid][/icode][/td][td][icode]cols[/icode] (1–12, se apila en pantallas pequeñas), [icode]gap[/icode].[/td][/tr]
+  [tr][td][icode][box][/icode][/td][td][icode]pad[/icode], [icode]width[/icode] (ancho máximo), [icode]align[/icode].[/td][/tr]
+  [tr][td][icode][divider][/icode][/td][td]Ninguno. Sin cierre.[/td][/tr]
+[/table]
+[p][icode][header][/icode], [icode][nav][/icode], [icode][section][/icode] y [icode][footer][/icode] dicen qué es cada parte de una página a los lectores de pantalla y a los buscadores. No tienen aspecto propio: pon un [icode][row][/icode] dentro, o dales un [url=/es/docs/styles/]estilo[/url].[/p]
+
+[h2]Bloques[/h2]
+[h3]Tarjetas[/h3]
+[code=bbx-live][grid cols=2 gap=sm]
+  [card title="Cuaderno" image=/demo/notebook.svg footer="12 €"]A5, hojas punteadas.[/card]
+  [card title="Auriculares" image=/demo/headphones.svg footer="59 €"]Inalámbricos, 30 h de batería.[/card]
+[/grid][/code]
+[p][icode][card][/icode] acepta [icode]title[/icode], [icode]image[/icode] y [icode]footer[/icode], todos opcionales.[/p]
+
+[h3]Tarjetas con imagen[/h3]
+[p][icode][media-card][/icode] es la tarjeta para listas de cosas con imagen: equipos, entradas, eventos. Toda la tarjeta es un enlace ([icode]href[/icode]), [icode]sub[/icode] es una segunda línea y [icode]badge[/icode] una etiqueta corta sobre la imagen. [icode]layout=horizontal[/icode] pone la imagen junto al texto.[/p]
+[code=bbx-live][grid cols=2 gap=sm]
+  [media-card title="Blue Comets" sub="4 jugadores · ES" image=/demo/headphones.svg badge=Cabeza href="#comets"]Campeones de la copa de primavera.[/media-card]
+  [media-card title="Cuaderno" sub="12 €" image=/demo/notebook.svg layout=horizontal][/media-card]
+[/grid][/code]
+[!-- props: media-card --]
+
+[h3]Alertas[/h3]
+[code=bbx-live][alert]La información es el tipo por defecto.[/alert]
+[alert type=success title="Guardado"]Tus cambios ya están publicados.[/alert]
+[alert type=warning]Revisa tu correo electrónico.[/alert]
+[alert type=error]Algo salió mal.[/alert][/code]
+
+[h3]Detalles y pestañas[/h3]
+[code=bbx-live][details title="¿Qué es bbxlang?"]BBCode con esteroides.[/details]
+[tabs]
+  [tab title="npm"][icode]npm install @bbxlang/html[/icode][/tab]
+  [tab title="Cargo"][icode]cargo add bbxlang[/icode][/tab]
+[/tabs][/code]
+[p][icode][details][/icode] necesita un [icode]title[/icode] y puede empezar abierto con [icode]open[/icode]. [icode][tab][/icode] solo funciona dentro de [icode][tabs][/icode] y necesita un [icode]title[/icode]. Puede venir de un [icode][if][/icode], un [icode][each][/icode] o un componente propio. Las pestañas las cambia el [url=/es/docs/actions/]runtime[/url]; sin él, se muestran todas, una tras otra.[/p]
+
+[h3]Tablas[/h3]
+[code=bbx-live][table striped]
+  [thead][tr][th]Producto[/th][th align=right]Precio[/th][/tr][/thead]
+  [tbody]
+    [tr][td]Pen[/td][td align=right]4.50 €[/td][/tr]
+    [tr][td]Notebook[/td][td align=right]12.00 €[/td][/tr]
+    [tr][td colspan=2 align=center][small]Precios con impuestos[/small][/td][/tr]
+  [/tbody]
+[/table][/code]
+[p][icode][table][/icode] acepta [icode]striped[/icode]. Las celdas ([icode][th][/icode], [icode][td][/icode]) aceptan [icode]colspan[/icode], [icode]rowspan[/icode] y [icode]align[/icode]. [icode][thead][/icode] y [icode][tbody][/icode] son opcionales.[/p]
+
+[h2]Multimedia[/h2]
+[code=bbx][video poster=/poster.jpg]https://example.com/clip.mp4[/video]
+[audio]https://example.com/episodio.mp3[/audio]
+[youtube]https://www.youtube.com/watch?v=dQw4w9WgXcQ[/youtube][/code]
+[p][icode][video][/icode] acepta [icode]src[/icode], [icode]poster[/icode] y [icode]width[/icode]. [icode][youtube][/icode] acepta un id de video o cualquier URL de YouTube, y lo inserta desde [icode]youtube-nocookie.com[/icode].[/p]
+
+[h2]Formularios y botones[/h2]
+[p][icode][button][/icode], [icode][form][/icode] y [icode][field][/icode] se explican en [url=/es/docs/actions/]Acciones y formularios[/url].[/p]
+[p]Enlace a una página: [icode][button href=/start]Empezar[/button][/icode].[/p]
+[code=bbx-live][row gap=sm wrap]
+  [button action=demo]Principal[/button]
+  [button action=demo variant=secondary]Secundario[/button]
+  [button action=demo variant=ghost]Fantasma[/button]
+  [button action=demo variant=danger]Peligro[/button]
+  [button action=demo variant=link]Enlace[/button]
+[/row][/code]
+
+[h2]Estilos[/h2]
+[p]Cada componente tiene clases [icode]bbx-*[/icode] estables, como [icode]bbx-card[/icode], [icode]bbx-alert bbx-alert--warning[/icode] o [icode]bbx-button--primary[/icode]. El tema por defecto se controla con variables CSS:[/p]
+[code=css]:root {
+  --bbx-primary: #4f46e5;
+  --bbx-fg: #0f172a;
+  --bbx-bg: #ffffff;
+  --bbx-surface: #f8fafc;
+  --bbx-border: #e2e8f0;
+  --bbx-radius: 0.6rem;
+}[/code]

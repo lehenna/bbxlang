@@ -1,0 +1,56 @@
+[p]Values are the one new idea in bbxlang. [icode]{{path}}[/icode] inserts a piece of your data, in text or in an attribute. Every live example on this page uses the same sample data:[/p]
+[code=json]{
+  "user": { "name": "Ada", "isAdmin": true, "nickname": "" },
+  "cart": { "count": 3, "total": 54, "items": [{ "title": "Notebook" }] },
+  "products": [{ "id": 1, "name": "Notebook", "price": 12 }, …],
+  "tags": ["rust", "wasm", "bbcode"]
+}[/code]
+
+[h2]Paths[/h2]
+[p]A path walks into your data with dots. Numbers pick a position in a list, starting at 0, and [icode].length[/icode] gives the size of a list or a text.[/p]
+[code=bbx-live]Hello {{user.name}}!
+You have {{cart.items.length}} item: {{cart.items.0.title}}.
+The second product is {{products.1.name}}.[/code]
+
+[h2]Values in attributes[/h2]
+[p]A value can be a whole attribute, or part of a quoted one.[/p]
+[code=bbx-live][card title={{products.0.name}} footer="Only {{products.0.price}} €"]
+  Welcome back, {{user.name}}.
+[/card][/code]
+
+[h2]How values are shown[/h2]
+[table]
+  [tr][th]Data[/th][th]Output[/th][/tr]
+  [tr][td]Text and numbers[/td][td]As is, HTML-escaped.[/td][/tr]
+  [tr][td][icode]true[/icode] / [icode]false[/icode][/td][td][icode]true[/icode] / [icode]false[/icode][/td][/tr]
+  [tr][td]Lists[/td][td]Items joined with commas: [icode]a, b, c[/icode].[/td][/tr]
+  [tr][td]Objects, [icode]null[/icode], missing paths[/td][td]Nothing.[/td][/tr]
+[/table]
+[code=bbx-live]Tags: {{tags}}
+Missing: [{{does.not.exist}}]
+Escaped: {{evil}}[/code]
+[alert type=success title="Always escaped"]A value can never inject HTML. [icode]{{evil}}[/icode] above holds an [icode]<img onerror>[/icode] tag, and it is shown as text. URLs, colors and sizes that arrive through values are validated too: see [url=/docs/security/]Security[/url].[/alert]
+
+[h2]Expressions[/h2]
+[p]Inside [icode]{{…}}[/icode] you can compare values and combine conditions. This is the whole language:[/p]
+[table]
+  [tr][th]Operator[/th][th]Meaning[/th][/tr]
+  [tr][td][icode]!a[/icode][/td][td]not[/td][/tr]
+  [tr][td][icode]a && b[/icode], [icode]a || b[/icode][/td][td]and, or (they return one of the values, as in JavaScript)[/td][/tr]
+  [tr][td][icode]==[/icode] [icode]!=[/icode] [icode]<[/icode] [icode]<=[/icode] [icode]>[/icode] [icode]>=[/icode][/td][td]comparisons[/td][/tr]
+  [tr][td][icode]( … )[/icode][/td][td]grouping[/td][/tr]
+  [tr][td][icode]"text"[/icode], [icode]'text'[/icode], [icode]42[/icode], [icode]true[/icode], [icode]false[/icode], [icode]null[/icode][/td][td]literals[/td][/tr]
+[/table]
+[code=bbx-live]Hello {{user.nickname || user.name}}.
+[if {{cart.total >= 50 && !user.banned}}]Free shipping![/if]
+[if {{products.length > 2}}]A wide selection.[/if][/code]
+
+[h2]What expressions cannot do[/h2]
+[p]There is no arithmetic, no ternary [icode]?:[/icode], no assignment, no function calls and no filters. This is deliberate: templates stay readable by non-developers, and they cannot hide logic or run expensive work. Compute what you need in your data before rendering.[/p]
+[code=ts]// Instead of {{price * 1.21}} in the template:
+template.render({ ...product, priceWithTax: formatPrice(product.price * 1.21) });[/code]
+[p]If you try, bbxlang tells you so with a clear error ([icode]BBX103[/icode]) instead of guessing.[/p]
+
+[h2]Checking paths[/h2]
+[p]A missing value renders as nothing, which is safe but easy to miss. Pass sample data to [icode]check[/icode] or [icode]lint[/icode], and every unknown path becomes a warning ([icode]BBX209[/icode]):[/p]
+[code=ts]check(source, { data: sampleData }); // warning: unknown path `user.nmae`, did you mean `user.name`?[/code]

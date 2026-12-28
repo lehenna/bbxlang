@@ -1,0 +1,49 @@
+[p]A renderer draws documents somewhere: native views, a PDF, a terminal, another framework. bbxlang does the rest: it reads the document, evaluates it with your data, checks every value and gives a [b]view tree[/b].[/p]
+[code=ts]import { renderTree } from "bbxlang";
+
+renderTree("[b]Hello {{user}}[/b]", { user: "Ada" }).children;
+// [{ type: "element", name: "b", children: [{ type: "text", value: "Hello Ada" }] }][/code]
+[alert type=info title="Is it for the web?"]Start from the web view that [url=/docs/react/]React[/url] uses: the markup is already made.[/alert]
+
+[h2]The smallest one[/h2]
+[p]It is one function that goes through the nodes. In Rust:[/p]
+[code=rust]fn nodes(children: Children, out: &mut String) {
+    for node in children {
+        match node {
+            Node::Text(text) => escape(text, out),
+            Node::Break => out.push('\n'),
+            Node::Element(it) if it.name == "b" => bold(&it, out),
+            other => nodes(other.children(), out),
+        }
+    }
+}[/code]
+[p]The repository has [url=https://github.com/Lehenna/bbxlang/blob/main/crates/bbxlang/examples/markdown.rs]a complete one, to Markdown[/url], in about 100 lines.[/p]
+
+[h2]The rules[/h2]
+[list=1]
+  [*] [b]Show the content of what you do not know[/b]: a component, a kind of node, a host without a view.
+  [*] [b]Escape the text for your format.[/b] In the tree it is as the reader must see it.
+  [*] [b]A missing prop is not an error.[/b] It was not written, or its value was not valid. Defaults are already there.
+  [*] [b]Do not go around the validation[/b]: take a URL only from a prop of type [icode]url[/icode].
+[/list]
+
+[h2]Actions[/h2]
+[p]The document gives a name and a [icode]value[/icode], and your renderer calls the function of the app:[/p]
+[list]
+  [*] [b]The [icode]value[/icode] is all that is portable.[/b] After it you can give the event of your platform, and never to a server.
+  [*] [b]The closest one wins[/b]: that of the screen before that of the app.
+  [*] [b]While it works, it is busy[/b]: a button or a form does not call it again.
+  [*] [b]If it fails or does not exist[/b], the app knows it once, and the document goes on.
+[/list]
+[p]The [url=https://github.com/Lehenna/bbxlang/blob/main/docs/renderers.md#actions]full guide[/url] has the code, and a list of what to try.[/p]
+
+[h2]What comes with the language[/h2]
+[table]
+  [tr][th]For[/th][th]You have[/th][/tr]
+  [tr][td]What each component does, out of the web[/td][td][url=https://github.com/Lehenna/bbxlang/blob/main/docs/platforms.md]docs/platforms.md[/url][/td][/tr]
+  [tr][td]Views that change[/td][td]A [icode]key[/icode] for each element, that stays when the data changes[/td][/tr]
+  [tr][td]Pieces of the app[/td][td][url=/docs/user-components/]Host components[/url], with checked props[/td][/tr]
+  [tr][td]The look[/td][td][url=/docs/styles/]Styles[/url] and the default theme, with their values already read[/td][/tr]
+  [tr][td]Knowing that it is right[/td][td]Documents with their expected tree, in [url=https://github.com/Lehenna/bbxlang/tree/main/conformance]conformance[/url][/td][/tr]
+[/table]
+[p]The [url=https://github.com/Lehenna/bbxlang/blob/main/docs/renderers.md]full guide[/url] has the order of work, actions, updates and styles.[/p]

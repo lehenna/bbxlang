@@ -1,0 +1,4 @@
+{
+  "actions": ["favorites.add", "send"],
+  "components": ["sheets/site.bbx"]
+}

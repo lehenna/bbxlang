@@ -1,0 +1,156 @@
+[p]The same engine that renders bbxlang also understands it. Checking, linting, fixing and formatting are available in Rust, in JavaScript and on the command line, and they all report the same diagnostics.[/p]
+[table]
+  [tr][th][/th][th]Rust[/th][th]JavaScript[/th][th]CLI[/th][/tr]
+  [tr][td]Render[/td][td][icode]compile[/icode], [icode]render[/icode], [icode]render_text[/icode][/td][td][icode]compile[/icode], [icode]render[/icode], [icode]renderText[/icode][/td][td][icode]bbxlang render[/icode][/td][/tr]
+  [tr][td]Check[/td][td][icode]check[/icode][/td][td][icode]check[/icode][/td][td][icode]bbxlang check[/icode][/td][/tr]
+  [tr][td]Lint[/td][td][icode]lint[/icode], [icode]fix[/icode][/td][td][icode]lint[/icode], [icode]fix[/icode][/td][td][icode]bbxlang lint [--fix][/icode][/td][/tr]
+  [tr][td]Format[/td][td][icode]format[/icode][/td][td][icode]format[/icode][/td][td][icode]bbxlang fmt [--check][/icode][/td][/tr]
+  [tr][td]Syntax tree[/td][td][icode]parse[/icode][/td][td][icode]parse[/icode][/td][td][icode]bbxlang ast[/icode][/td][/tr]
+[/table]
+
+[h2]Diagnostics[/h2]
+[p]Each problem has a code, a severity ([icode]error[/icode], [icode]warning[/icode], [icode]info[/icode] or [icode]hint[/icode]), a message, an optional hint and fix, and a position. Lines and columns start at 1, and columns count UTF-16 units, like editors do.[/p]
+[code=txt]post.bbx:1:2 warning unknown tag `[crad]` [BBX201]
+  │ [crad title="Hi"]
+  │  ^^^^
+  └ did you mean `card`?[/code]
+[p]Rendering never fails, so diagnostics are a separate step. [icode]compile[/icode] refuses documents with errors so you notice them early, while [icode]render[/icode] is forgiving and always produces something.[/p]
+
+[h3]Syntax errors (BBX1xx)[/h3]
+[table]
+  [tr][th]Code[/th][th]Meaning[/th][/tr]
+  [tr][td]BBX101[/td][td]A quoted value is missing its closing quote.[/td][/tr]
+  [tr][td]BBX102[/td][td][icode]{{[/icode] without [icode]}}[/icode].[/td][/tr]
+  [tr][td]BBX103[/td][td]Invalid expression, such as arithmetic, [icode]?:[/icode], [icode]=[/icode] or a function call.[/td][/tr]
+  [tr][td]BBX104[/td][td]A tag is never closed.[/td][/tr]
+  [tr][td]BBX105[/td][td]A closing tag has no opening tag, so it is shown as text.[/td][/tr]
+  [tr][td]BBX106[/td][td]Malformed attribute.[/td][/tr]
+  [tr][td]BBX107[/td][td][icode][!--[/icode] without [icode]--][/icode].[/td][/tr]
+  [tr][td]BBX108[/td][td][icode][else][/icode], [icode][elseif][/icode] or [icode][empty][/icode] outside its [icode][if][/icode] or [icode][each][/icode].[/td][/tr]
+  [tr][td]BBX109[/td][td][icode][if][/icode], [icode][elseif][/icode] or [icode][each][/icode] without a [icode]{{value}}[/icode].[/td][/tr]
+  [tr][td]BBX110[/td][td]Nesting deeper than 128 levels.[/td][/tr]
+  [tr][td]BBX111[/td][td][icode][tag[/icode] without [icode]][/icode], shown as text (warning).[/td][/tr]
+  [tr][td]BBX112[/td][td]The same attribute is written twice.[/td][/tr]
+[/table]
+
+[h3]Checks (BBX2xx)[/h3]
+[table]
+  [tr][th]Code[/th][th]Meaning[/th][/tr]
+  [tr][td]BBX201[/td][td]Unknown tag (warning, with a suggestion).[/td][/tr]
+  [tr][td]BBX202[/td][td]Unknown attribute.[/td][/tr]
+  [tr][td]BBX203[/td][td]Invalid value: a bad color, length, number or option.[/td][/tr]
+  [tr][td]BBX204[/td][td]Unsafe URL, such as [icode]javascript:[/icode].[/td][/tr]
+  [tr][td]BBX205[/td][td]A required attribute or content is missing.[/td][/tr]
+  [tr][td]BBX206[/td][td]A tag in the wrong place, such as [icode][tab][/icode] outside [icode][tabs][/icode].[/td][/tr]
+  [tr][td]BBX207[/td][td]Unknown action (only when you pass [icode]actions[/icode]).[/td][/tr]
+  [tr][td]BBX208[/td][td][icode]action[/icode] must be plain text, not a [icode]{{value}}[/icode].[/td][/tr]
+  [tr][td]BBX209[/td][td]Unknown data path (warning, only when you pass sample [icode]data[/icode]).[/td][/tr]
+  [tr][td]BBX301[/td][td]Invalid [icode][component][/icode] or [icode][prop][/icode]: a name without [icode]-[/icode], a nested definition, an [icode]enum[/icode] without [icode]values[/icode], a default of the wrong type, a reserved or uppercase prop of a [icode]host[/icode].[/td][/tr]
+  [tr][td]BBX302[/td][td]Two components with the same name.[/td][/tr]
+  [tr][td]BBX303[/td][td]A component uses itself, directly or through others.[/td][/tr]
+  [tr][td]BBX304[/td][td]A [icode]{{value}}[/icode] inside a component that is not one of its props.[/td][/tr]
+  [tr][td]BBX305[/td][td]A component, or the document, goes past a rendering limit (32 components deep, or the expansion budget): part of it never shows.[/td][/tr]
+  [tr][td]BBX306[/td][td][icode]host[/icode] in a document: only component libraries can define [url=/docs/user-components/]host components[/url].[/td][/tr]
+[/table]
+[p]Tell the checker what you know to make it stricter:[/p]
+[code=ts]check(source, {
+  actions: ["cart.add", "profile.update"], // unknown actions become errors
+  data: sampleData,                        // unknown {{paths}} become warnings
+});[/code]
+
+[h2]Lint rules[/h2]
+[p][icode]lint[/icode] runs [icode]check[/icode] plus the rules below. Each rule can be set to [icode]off[/icode], [icode]info[/icode], [icode]warn[/icode] or [icode]error[/icode]. Rules marked with ✓ can fix themselves.[/p]
+[table]
+  [tr][th]Rule[/th][th]Default[/th][th align=center]Fix[/th][th]What it checks[/th][/tr]
+  [tr][td][icode]img-alt[/icode][/td][td]warn[/td][td align=center]✓[/td][td]Images need [icode]alt[/icode] text ([icode]alt=""[/icode] for decorative images).[/td][/tr]
+  [tr][td][icode]empty-tag[/icode][/td][td]warn[/td][td align=center]✓[/td][td]Formatting tags with nothing inside, such as [icode][b][/b][/icode].[/td][/tr]
+  [tr][td][icode]heading-order[/icode][/td][td]info[/td][td][/td][td]Headings should not skip levels.[/td][/tr]
+  [tr][td][icode]duplicate-id[/icode][/td][td]warn[/td][td][/td][td]Every [icode]id[/icode] must be unique.[/td][/tr]
+  [tr][td][icode]button-text[/icode][/td][td]warn[/td][td][/td][td]Buttons need visible text.[/td][/tr]
+  [tr][td][icode]field-label[/icode][/td][td]warn[/td][td][/td][td]Fields need a [icode]label[/icode] or at least a [icode]placeholder[/icode].[/td][/tr]
+  [tr][td][icode]max-depth[/icode][/td][td]warn[/td][td][/td][td]More than 32 nested tags.[/td][/tr]
+  [tr][td][icode]prefer-https[/icode][/td][td]info[/td][td align=center]✓[/td][td]Links and media should use [icode]https://[/icode].[/td][/tr]
+  [tr][td][icode]html-nesting[/icode][/td][td]warn[/td][td][/td][td]What HTML does not allow, and browsers move: blocks in [icode][p][/icode], links in links, text out of the cells of a [icode][table][/icode].[/td][/tr]
+  [tr][td][icode]unused-style[/icode][/td][td]warn[/td][td][/td][td]A style that nothing uses.[/td][/tr]
+  [tr][td][icode]portable[/icode][/td][td]off[/td][td][/td][td][icode]class=[/icode], which only works on the web.[/td][/tr]
+  [tr][td][icode]each-empty[/icode][/td][td]off[/td][td][/td][td][icode][each][/icode] without [icode][empty][/icode].[/td][/tr]
+[/table]
+[code=ts]lint(source, { rules: { "img-alt": "error", "each-empty": "warn" } });
+const fixed = fix(source); // applies every automatic fix[/code]
+
+[h2]Formatter[/h2]
+[p][icode]format[/icode] indents nested block tags by two spaces, writes tag names in lowercase, trims trailing spaces and keeps at most one blank line. Text, [icode][code][/icode] blocks and comments are kept exactly as written. It is idempotent: formatting twice gives the same result. It refuses to format a document with syntax errors, so it never makes things worse.[/p]
+
+[h2]CLI[/h2]
+[code=txt]bbxlang check  <files or dirs…>             Report errors and warnings
+bbxlang lint   <files or dirs…> [--fix]     check + lint rules (and fix them)
+bbxlang fmt    <files or dirs…> [--check]   Format files (or only check they are formatted)
+bbxlang render <file> [--data data.json] [--classes classes.json] [--text | --tree]
+bbxlang ast    <file>                       Print the syntax tree as JSON
+bbxlang deps   <file>                       Data paths, roots and actions it needs, as JSON
+bbxlang types  [files or dirs…]             TypeScript props of the host components of your libraries[/code]
+[p]Directories are searched for [icode].bbx[/icode] files. The exit code is 1 when there are errors, or when [icode]fmt --check[/icode] finds unformatted files, which makes it easy to use in CI. Options are read from [icode]bbxlang.config.json[/icode] in the current directory:[/p]
+[code=json]{ "actions": ["cart.add"], "rules": { "img-alt": "error" }, "data": "sample.json", "components": ["components/"] }[/code]
+[p][icode]check[/icode], [icode]lint[/icode], [icode]render[/icode] and [icode]deps[/icode] also take [icode]--components <file or dir>[/icode] (repeatable): component libraries the documents can use. A library's own problems are reported once, with its path.[/p]
+
+[h2]Syntax highlighting[/h2]
+[p]bbxlang ships its own highlighter, as HTML in [icode]@bbxlang/html[/icode] and as tokens in [icode]bbxlang[/icode]. It follows the parser's rules, never fails on half-written code, and is what colors every block on this site, the playground editor and the VS Code extension.[/p]
+[p][icode][code=bbx][/icode] blocks are highlighted automatically when a document is rendered:[/p]
+[code=bbx][!-- A comment --]
+[if {{user.isMember}}]
+  [card title="Hello, {{user.name}}" image={{user.avatar}}]
+    [button action=cart.add value={{item.id}} disabled={{item.stock == 0}}]Add[/button]
+  [/card]
+[/if][/code]
+[p]For your own pages, [icode]highlight()[/icode] returns escaped HTML with one [icode]span[/icode] per token, and [icode]tokens()[/icode] returns the raw pieces for editors and custom highlighters:[/p]
+[code=ts]import { tokens } from "bbxlang";
+import { highlight } from "@bbxlang/html";
+
+const html = `<pre class="bbx-code"><code>${highlight(source)}</code></pre>`;
+// <span class="bbx-hl-punctuation">[</span><span class="bbx-hl-tag">b</span>…
+
+tokens("[b]{{x}}"); // [{ kind: "punctuation", start: 0, end: 1 }, { kind: "tag", … }, …][/code]
+[code=rust]let html = bbxlang_html::highlight(source);
+let tokens = bbxlang::tokens(source); // byte spans[/code]
+
+[h3]Your own colors[/h3]
+[p]Colors are CSS variables in [icode]bbxlang.css[/icode], one per kind of token, with light and dark defaults. Override the ones you want:[/p]
+[code=css]:root {
+  --bbx-hl-tag: #c6ff3d;
+  --bbx-hl-keyword: #f0abfc;
+  --bbx-hl-attribute: #7dd3fc;
+  --bbx-hl-string: #fde68a;
+  --bbx-hl-delimiter: #a3e635;
+  --bbx-hl-comment: #5f6b62;
+}[/code]
+[p]Where there is no stylesheet (emails, a README), pass the colors and they are written inline. Invalid colors are dropped, like everywhere else in bbxlang.[/p]
+[code=ts]highlight(source, { colors: { tag: "#c6ff3d", comment: "#5f6b62" } });
+// <span class="bbx-hl-tag" style="color:#c6ff3d">b</span>[/code]
+
+[h3]Kinds of token[/h3]
+[table]
+  [tr][th]Kind[/th][th]What[/th][/tr]
+  [tr][td][icode]punctuation[/icode][/td][td][icode][[/icode], [icode]][/icode], [icode][/[/icode], [icode]/][/icode] and [icode]=[/icode] in tags[/td][/tr]
+  [tr][td][icode]tag[/icode][/td][td]Tag names: [icode]b[/icode], [icode]card[/icode], [icode]*[/icode][/td][/tr]
+  [tr][td][icode]keyword[/icode][/td][td]Control tags: [icode]if[/icode], [icode]elseif[/icode], [icode]else[/icode], [icode]each[/icode], [icode]empty[/icode][/td][/tr]
+  [tr][td][icode]attribute[/icode][/td][td]Attribute names[/td][/tr]
+  [tr][td][icode]string[/icode][/td][td]Attribute values[/td][/tr]
+  [tr][td][icode]delimiter[/icode][/td][td][icode]{{[/icode] and [icode]}}[/icode][/td][/tr]
+  [tr][td][icode]variable[/icode][/td][td]Paths in values: [icode]user.name[/icode][/td][/tr]
+  [tr][td][icode]number[/icode][/td][td]Numbers in values[/td][/tr]
+  [tr][td][icode]constant[/icode][/td][td][icode]true[/icode], [icode]false[/icode], [icode]null[/icode][/td][/tr]
+  [tr][td][icode]operator[/icode][/td][td][icode]![/icode], [icode]&&[/icode], [icode]==[/icode], [icode]<[/icode]…[/td][/tr]
+  [tr][td][icode]comment[/icode][/td][td][icode][!-- … --][/icode][/td][/tr]
+  [tr][td][icode]escape[/icode][/td][td][icode][[[/icode] and [icode]]][/icode][/td][/tr]
+[/table]
+[p]In the terminal, [icode]bbxlang highlight post.bbx[/icode] prints a file with colors, and [icode]--html[/icode] prints the HTML.[/p]
+
+[h2]Editors[/h2]
+[p][b]VS Code[/b]: the extension in [icode]editors/vscode[/icode] runs this same engine. It highlights [icode].bbx[/icode] files, shows errors and lint advice while you type, formats with [icode]Shift+Alt+F[/icode], fixes everything from the light bulb, and completes tags with their docs.[/p]
+[p]It follows your color theme by default. Switch to the bbxlang palette, or set any color yourself, in settings.json:[/p]
+[code=json]{
+  "bbxlang.palette": "bbxlang",
+  "bbxlang.colors": { "tag": "#c6ff3d", "comment": "#6b7280" }
+}[/code]
+[p]To install it, build the npm packages, then run [icode]npm install && npm run package[/icode] in [icode]editors/vscode[/icode] and install the [icode].vsix[/icode] ([i]Extensions → … → Install from VSIX[/i]).[/p]
+[p][b]Web editors[/b]: [icode]tokens()[/icode] colors the text, [icode]lint()[/icode] gives diagnostics with fixes, and [icode]components[/icode] gives every tag and attribute for completion. The [url=/playground/]playground[/url] is built exactly that way, on CodeMirror.[/p]

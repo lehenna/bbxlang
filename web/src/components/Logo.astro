@@ -1,0 +1,8 @@
+---
+import logo from "./logo-path.json";
+interface Props { class?: string; label?: string }
+const { class: cls, label = "bbxlang" } = Astro.props;
+---
+<svg class={cls} viewBox={`0 0 ${logo.w} ${logo.h}`} role="img" aria-label={label} fill="currentColor">
+  <path fill-rule="evenodd" d={logo.d} />
+</svg>

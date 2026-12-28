@@ -1,0 +1,6 @@
+[component name=x-chip]
+  [prop name=name required]
+  [prop name=tone type=enum values="info, success" default=info]
+  [badge type={{tone}}]{{name}}[/badge][slot]
+[/component]
+[component name=x-group][prop name=title][card title={{title}}][slot]empty[/slot][/card][/component]

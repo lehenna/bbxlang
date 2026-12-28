@@ -1,0 +1,8 @@
+{
+  "js": "javascript:alert(1)",
+  "html": "<script>\"x\"&'y'</script>",
+  "css": "red;background:url(x)",
+  "obj": {
+    "a": "\"><b>"
+  }
+}

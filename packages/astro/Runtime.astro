@@ -1,0 +1,15 @@
+---
+// A page gets this script, once, only if a document of it needs it.
+---
+
+<script>
+  import * as options from "virtual:bbxlang/actions";
+  import { hydrate } from "@bbxlang/html/runtime";
+
+  let stop = hydrate(document, options);
+  // `<ClientRouter />` changes the page without loading it again.
+  document.addEventListener("astro:after-swap", () => {
+    stop();
+    stop = hydrate(document, options);
+  });
+</script>

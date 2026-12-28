@@ -1,0 +1,24 @@
+{
+  "name": "bbxlang-example-next",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "types": "bbxlang types --out app/hosts.ts",
+    "check": "bbxlang check sheets && bbxlang types --out app/hosts.ts --check"
+  },
+  "dependencies": {
+    "@bbxlang/html": "0.8.0",
+    "@bbxlang/react": "0.8.0",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "bbxlang": "0.8.0",
+    "typescript": "^7.1.2"
+  }
+}

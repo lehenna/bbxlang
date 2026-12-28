@@ -1,0 +1,57 @@
+[!-- This page is written in bbxlang and rendered by bbxlang. --]
+[p][b]bbxlang[/b] is a markup language for content that people write and applications render: forum posts, comments, product pages, CMS blocks, emails, chat messages. It starts from BBCode, the bracket syntax that millions of people already know, and adds what modern apps need: data, conditions, loops, components and actions. It always outputs safe, semantic HTML.[/p]
+
+[p]If BBCode is JavaScript, bbxlang is TypeScript: every BBCode post is already a valid [icode].bbx[/icode] file, and the new parts look and feel like BBCode.[/p]
+
+[code=bbx-live][!-- Classic BBCode works as is --]
+[b]Hello[/b], [i]{{user.name}}[/i]! You have {{cart.count}} items.
+
+[if {{user.isAdmin}}]
+  [alert type=warning]Admin mode[/alert]
+[/if]
+
+[card title={{products.0.name}} footer="{{products.0.price}} €"]
+  {{products.0.description}}
+  [button action=cart.add value={{products.0.id}}]Add to cart[/button]
+[/card][/code]
+
+[h2]What you get[/h2]
+[list]
+  [*] [b]A familiar language.[/b] Classic tags, [icode][tag=value][/icode] and [icode]name=value[/icode] attributes. One new idea: [icode]{{values}}[/icode].
+  [*] [b]A safe renderer.[/b] No raw HTML. Values are escaped; URLs, colors and sizes go through allow-lists. See [url=/docs/security/]Security[/url].
+  [*] [b]Real components.[/b] Cards, alerts, tabs, tables, forms, media and layout, with accessible HTML and [icode]bbx-*[/icode] classes.
+  [*] [b]Explicit interactivity.[/b] Buttons and forms call [url=/docs/actions/]actions[/url] by name; your code decides what they do.
+  [*] [b]A full toolchain.[/b] Checker, linter with autofix, formatter and CLI, from the same engine. See [url=/docs/tooling/]Tooling[/url].
+  [*] [b]One core, many platforms.[/b] Rust crates, WebAssembly npm packages and a command-line tool.
+[/list]
+
+[h2]How it works[/h2]
+[p]A bbxlang template goes through four steps. Each step is available on its own, so you can use only what you need.[/p]
+[table]
+  [tr][th]Step[/th][th]What it does[/th][th]Functions[/th][/tr]
+  [tr][td]Parse[/td][td]Turns the source into a syntax tree. Never fails: broken markup becomes text.[/td][td][icode]parse[/icode][/td][/tr]
+  [tr][td]Check[/td][td]Finds unknown tags, invalid values, unsafe URLs and unknown actions.[/td][td][icode]check[/icode], [icode]lint[/icode], [icode]fix[/icode][/td][/tr]
+  [tr][td]Compile[/td][td]Prepares a template once, so it can render many times very fast.[/td][td][icode]compile[/icode][/td][/tr]
+  [tr][td]Render[/td][td]Produces HTML (or plain text) from the template and your data.[/td][td][icode]render[/icode], [icode]renderText[/icode][/td][/tr]
+[/table]
+
+[h2]When to use it[/h2]
+[p]bbxlang fits wherever people who are not developers write content that your app displays:[/p]
+[list]
+  [*] Forums, communities and comment sections that already speak BBCode.
+  [*] User profiles, signatures and bios with safe formatting.
+  [*] CMS blocks and landing pages edited by non-developers.
+  [*] Transactional emails and notifications built from templates and data.
+  [*] Game launchers, mod pages and patch notes.
+[/list]
+[alert type=info title="Not a general-purpose template engine"]bbxlang is deliberately small. It has no arithmetic, no functions and no raw HTML, so content stays safe and easy to review. If you need a full programming language in your templates, bbxlang is not the right tool, and that is by design. Read [url=/docs/philosophy/]Philosophy[/url] to see why.[/alert]
+
+[h2]Next steps[/h2]
+[grid cols=3 gap=md]
+  [card title="Install"]Add bbxlang to a JavaScript, TypeScript or Rust project in a minute.
+[url=/docs/installation/]Installation →[/url][/card]
+  [card title="Learn the language"]Tags, attributes, values, conditions and loops, step by step.
+[url=/docs/syntax/]Syntax →[/url][/card]
+  [card title="Try it live"]Edit a complete example and see the result as you type.
+[url=/playground/]Playground →[/url][/card]
+[/grid]

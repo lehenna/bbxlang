@@ -1,0 +1,97 @@
+[p]When the same piece repeats (a product card, a user chip, a match row), define it once as a component and use it like any other tag. A component is written in plain bbxlang: no code, no build step.[/p]
+[code=bbx-live][component name=product-card]
+  [prop name=product type=any required]
+  [prop name=compact type=bool]
+  [card title={{product.name}} footer="{{product.price}} €"]
+    [if {{!compact}}]{{product.description}}[/if]
+    [slot]
+  [/card]
+[/component]
+
+[grid cols=3]
+  [each {{products}} as=p]
+    [product-card product={{p}}][badge type=info]#{{p.id}}[/badge][/product-card]
+  [/each]
+[/grid][/code]
+
+[h2]Defining a component[/h2]
+[p][icode][component name=…][/icode] defines a component; its content is what every use renders. The name must contain a [icode]-[/icode] ([icode]product-card[/icode], [icode]user-chip[/icode]), like custom elements in HTML, and must not be the name of a built-in component ([icode]media-card[/icode], [icode]avatar-group[/icode]). Definitions go at the top level of the document, before or after their uses, and render nothing by themselves.[/p]
+
+[h3]Props[/h3]
+[p]Each [icode][prop][/icode] declares a value the component takes. Inside the component it is [icode]{{name}}[/icode]; when using it, it is an attribute.[/p]
+[code=bbx][component name=user-chip doc="A user's name as a badge."]
+  [prop name=name required doc="The name shown."]
+  [prop name=tone type=enum values="neutral, success, warning" default=neutral]
+  [prop name=size type=int default=1]
+  [badge type={{tone}}]{{name}}[/badge]
+[/component]
+
+[user-chip name={{user.name}} tone=success][/code]
+[table]
+  [tr][th]Attribute[/th][th]Meaning[/th][/tr]
+  [tr][td][icode]name[/icode][/td][td]The prop's name. [icode][prop=title][/icode] is short for [icode][prop name=title][/icode].[/td][/tr]
+  [tr][td][icode]type[/icode][/td][td][icode]text[/icode] (default), [icode]url[/icode], [icode]color[/icode], [icode]length[/icode], [icode]space[/icode], [icode]size[/icode], [icode]int[/icode], [icode]number[/icode], [icode]bool[/icode], [icode]ident[/icode], [icode]options[/icode], [icode]any[/icode] (objects and lists, such as a whole product) or [icode]enum[/icode].[/td][/tr]
+  [tr][td][icode]values[/icode][/td][td]The values of an [icode]enum[/icode]: [icode]values="sm, md, lg"[/icode].[/td][/tr]
+  [tr][td][icode]required[/icode][/td][td]Every use must give it.[/td][/tr]
+  [tr][td][icode]default[/icode][/td][td]The value when it is not given, or not valid.[/td][/tr]
+  [tr][td][icode]doc[/icode][/td][td]What it is, shown by editors.[/td][/tr]
+[/table]
+[p]Props are validated by their type exactly like the attributes of built-in components: a [icode]url[/icode] is always safe, an [icode]int[/icode] is a number, an [icode]enum[/icode] is one of its values. A value that is not valid is an error for [icode]compile[/icode] and [icode]check[/icode] when it is written in the source; when it comes from data, the default is used.[/p]
+[p][icode][user-chip=Ada][/icode] sets the first prop, like [icode][url=…][/icode] does.[/p]
+
+[h3]Only its props[/h3]
+[p]A component sees its props and nothing else: not the document's data, not the [icode][each][/icode] variables around it. That makes it predictable: what it shows depends only on what it is given. [icode]check[/icode] warns ([icode]BBX304[/icode]) about any [icode]{{value}}[/icode] inside it that is not a prop.[/p]
+
+[h2]The slot[/h2]
+[p][icode][slot][/icode] shows the content a use gives the component, between its tags. That content belongs to the place where it is written: it sees that place's data and variables, not the component's props.[/p]
+[code=bbx-live][component name=note-box]
+  [prop name=title]
+  [alert title={{title}}][slot]Nothing to add.[/slot][/alert]
+[/component]
+
+[note-box title="Hi {{user.name}}"]You have {{cart.count}} items.[/note-box]
+[note-box title=Empty][/note-box][/code]
+[p]Written with content ([icode][slot]…[/slot][/icode]), that content is shown when the use gives none. Its closing tag is optional: a lone [icode][slot][/icode] works too. The same goes for uses of a component: [icode][user-chip name=Ada][/icode] needs no [icode][/user-chip][/icode] when there is no content. Opening and closing tags of the same name pair up like brackets, so a component can also contain itself: [icode][x-box]a [x-box]b[/x-box] c[/x-box][/icode].[/p]
+
+[h2]Components in components[/h2]
+[p]A component can use others, and pass its slot on. It cannot use itself, directly or through others: that is an error ([icode]BBX303[/icode]) and it renders nothing.[/p]
+[code=bbx][component name=price-tag][prop name=price type=number][badge]{{price}} €[/badge][/component]
+
+[component name=product-row]
+  [prop name=product type=any]
+  [row justify=between]{{product.name}} [price-tag price={{product.price}}][/row]
+[/component][/code]
+
+[h2]Component libraries[/h2]
+[p]To share components between documents, keep them in their own sources and pass them with the [icode]components[/icode] option: a name (any label, such as a file name) and a source with only definitions. Every document compiled with it can use them.[/p]
+[code=ts]import { compile } from "@bbxlang/html";
+
+const components = { "cards.bbx": readFileSync("cards.bbx", "utf8") };
+const template = compile(page, { components });
+template.components(); // [{ name: "product-card", props: [{ name: "product", type: …, required: true }], … }]
+
+render(post, data, { components }); // render() takes them too[/code]
+[code=rust]let mut options = bbxlang_html::Options::default();
+options.language.components.insert("cards.bbx".into(), cards_source);
+let template = bbxlang_html::compile_with(page, &options)?;[/code]
+[p]Diagnostics in a library have its name as [icode]file[/icode]. [icode]Template.components()[/icode] lists every component a template can use, with its props, for autocompletion and forms in editors.[/p]
+
+[h2]Host components[/h2]
+[p]Some pieces need logic: a filter bar, a player, a map. With [icode]host[/icode], a library declares a component that your platform draws (a React component, a native view…). Documents use it like any other tag.[/p]
+[code=bbx][component name=site-filters host doc="The filter bar of a list."]
+  [prop name=filters type=any required]
+  [prop name=q]
+  [form action=filter][field name=q label=Search value={{q}}][/form]
+[/component][/code]
+[list]
+  [*] In the [url=/docs/api/]view tree[/url], each use is a [icode]host[/icode] node with its props and the content it was given.
+  [*] Its own content is the fallback, which HTML, plain text and platforms that do not draw it show. Without content, it is [icode][slot][/icode].
+  [*] Props arrive validated, with defaults. An invalid or [icode]null[/icode] one is left out; when a [icode]required[/icode] one is missing, that use shows the fallback.
+  [*] [icode]any[/icode] is not checked inside: for a link, use a prop of type [icode]url[/icode].
+  [*] Only libraries can define hosts ([icode]BBX306[/icode]), and a document cannot define them again, so whoever writes documents cannot change the types your code trusts.
+  [*] Props cannot be called [icode]children[/icode], [icode]html[/icode], [icode]key[/icode] or [icode]ref[/icode], and are lowercase.
+[/list]
+
+[h2]How it renders[/h2]
+[p]Each use is replaced by the component's content, so the [url=/docs/api/]view tree[/url] ([icode]renderTree[/icode]), the HTML and the plain text never contain user components, except hosts in the tree: any renderer gets the same result, with no extra work. Compiled templates compile each component once.[/p]
+[p]Rendering stops 32 components deep, and one render expands components and slots up to a budget of 8 MiB of their source: past it, further uses render nothing. That keeps a post that defines components using each other several times from growing exponentially. [icode]check[/icode] warns ([icode]BBX305[/icode]) about a component or a document that goes past either limit.[/p]

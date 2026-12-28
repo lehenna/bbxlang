@@ -1,0 +1,33 @@
+[h1]Songs[/h1]
+
+[site-search q={{q}} total={{total}}]
+
+[tabs]
+  [tab title=Songs]
+    [grid cols=3 gap=md]
+      [each {{songs}} as=song]
+        [card title={{song.name}} footer={{song.artist}}]
+          [url="/songs/{{song.id}}"]Open[/url]
+          [audio src={{song.src}}]
+          [button action=favorites.add value={{song.id}}]Add to favorites[/button]
+          [copy={{song.id}}]{{song.id}}[/copy]
+        [/card]
+      [empty]
+        No songs match [b]{{q}}[/b].
+      [/each]
+    [/grid]
+    [pagination page={{page}} pages={{pages}} href="?q={{q}}&page={page}"]
+  [/tab]
+  [tab title="Send a song"]
+    [form action=send]
+      [field name=name label=Name required]
+      [field name=notes label=Notes type=textarea]
+      [button]Send[/button]
+    [/form]
+    [if {{sent}}]The last one: [b]{{sent}}[/b][/if]
+  [/tab]
+[/tabs]
+
+Updated [time at={{now}} format=datetime]{{now}}[/time]. [button opens=about variant=ghost]About[/button]
+
+[modal id=about title=About]This page is a [b]bbxlang[/b] document.[/modal]

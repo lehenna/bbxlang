@@ -1,0 +1,27 @@
+[p][icode][modal][/icode] is a dialog, opened by a [icode][button opens=…][/icode] with its [icode]id[/icode]. It is a real [icode]<dialog>[/icode]: it keeps the focus inside, closes with [kbd]Esc[/kbd], and dims the page behind it.[/p]
+[code=bbx-live][button opens=rules variant=secondary]Read the rules[/button]
+[modal id=rules title="Tournament rules"]
+  [list=1]
+    [*] Teams of 2 to 4 players.
+    [*] Matches start on time; 10 minutes late is a forfeit.
+    [*] Be nice.
+  [/list]
+[/modal][/code]
+
+[h2]Without JavaScript[/h2]
+[p]The button carries [icode]commandfor[/icode] and [icode]command="show-modal"[/icode], so current browsers open the dialog by themselves, and the close button is a [icode]<form method="dialog">[/icode], which closes it in every browser. In older browsers, [url=/docs/interactive/][icode]@bbxlang/html/runtime[/icode][/url] opens it from [icode]data-bbx-opens[/icode].[/p]
+[p][icode]open[/icode] renders it already open, in the page's flow (not as a modal): useful for messages that must be read first, or to show its content without JavaScript at all.[/p]
+
+[h2]Forms inside[/h2]
+[p]A modal can hold anything, forms included. A [url=/docs/actions/][icode][form action=…][/icode][/url] inside calls your action as usual; close the dialog from your action when it is done.[/p]
+[code=bbx][button opens=join]Join the team[/button]
+[modal id=join title="Join {{team.name}}" size=sm close="Cerrar"]
+  [form action=team.join]
+    [field name=code label="Invite code" required]
+    [button]Join[/button]
+  [/form]
+[/modal][/code]
+
+[h2]Reference[/h2]
+[!-- props: modal --]
+[p][icode]close[/icode] is the accessible name of the [icode]×[/icode] button: set it in your readers' language. On [icode][button][/icode], [icode]opens[/icode] takes the modal's [icode]id[/icode] and makes it a plain button (it never submits a form).[/p]

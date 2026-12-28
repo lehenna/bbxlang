@@ -1,0 +1,95 @@
+{
+  "version": 2,
+  "children": [
+    {
+      "type": "text",
+      "value": "Before"
+    },
+    {
+      "type": "host",
+      "name": "x-filters",
+      "key": "1",
+      "props": {
+        "filters": {
+          "open": true
+        },
+        "q": "ada",
+        "page": 1
+      },
+      "children": [
+        {
+          "type": "element",
+          "name": "b",
+          "children": [
+            {
+              "type": "text",
+              "value": "Given"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": " ada"
+        }
+      ]
+    },
+    {
+      "type": "host",
+      "name": "x-player",
+      "key": "3",
+      "props": {
+        "src": "/a.mp3"
+      }
+    },
+    {
+      "type": "text",
+      "value": " cannot play"
+    },
+    {
+      "type": "element",
+      "name": "card",
+      "key": "7.1",
+      "children": [
+        {
+          "type": "host",
+          "name": "x-filters",
+          "key": "0",
+          "props": {
+            "filters": "ada",
+            "q": "ada",
+            "page": 1
+          },
+          "children": [
+            {
+              "type": "element",
+              "name": "i",
+              "key": "0.0",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "through"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "host",
+      "name": "x-player",
+      "key": "9:s1.0",
+      "props": {
+        "src": "/1.mp3"
+      }
+    },
+    {
+      "type": "host",
+      "name": "x-player",
+      "key": "9:s2.0",
+      "props": {
+        "src": "/2.mp3"
+      }
+    }
+  ]
+}

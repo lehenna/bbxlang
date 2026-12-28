@@ -1,0 +1,7 @@
+[if {{notice}}][alert]{{notice}}[/alert][/if]
+[each {{teams}} as=t]
+  [card title={{t.name}}][b]static list[/b][i]no keys[/i][/card]
+[/each]
+[each {{maps}} as=m key=info.code][badge]{{m.name}}[/badge][/each]
+[each {{tags}}][badge]{{item}}[/badge][/each]
+[p]after[/p]

@@ -1,0 +1,39 @@
+[package]
+name = "bbxlang-html"
+description = "Renders bbxlang (BBCode on steroids) as safe HTML."
+documentation = "https://docs.rs/bbxlang-html"
+readme = "README.md"
+keywords = ["bbcode", "bbxlang", "html", "markup", "template"]
+categories = ["template-engine", "web-programming", "wasm"]
+include = ["/src/**/*.rs", "/tests/**/*.rs", "/benches/**/*.rs", "/README.md", "/LICENSE"]
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+
+[features]
+default = ["check"]
+# `compile` also reports semantic errors: unknown tags, invalid values, ….
+# Without it, only syntax errors; rendering is just as safe.
+check = ["bbxlang/check"]
+
+[dependencies]
+bbxlang.workspace = true
+memchr.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+bbxlang = { workspace = true, features = ["check", "lint", "fmt"] }
+criterion.workspace = true
+proptest.workspace = true
+
+[[bench]]
+name = "html"
+harness = false
+
+[lints]
+workspace = true

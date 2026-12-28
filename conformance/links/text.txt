@@ -1,0 +1,10 @@
+own (https://site.com/es/a?b=1#c) home (https://site.com) https://site.com/a path (/already)
+longer host (https://site.com.evil.com/a) user (https://site.com@evil.com/a) port (https://site.com:8080/a)
+scheme (http://site.com/a) two slashes (https://site.com//evil.com) no scheme (//site.com/a)
+Start (https://site.com/start)Ada
+Map
+A – B
+
+1.  Ada
+2.  Eve
+x

@@ -1,0 +1,54 @@
+name: Pages
+
+# Builds the website (web/) and publishes it to GitHub Pages:
+# https://lehenna.github.io/bbxlang/
+# One-time setup: Settings → Pages → Source: "GitHub Actions".
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: wasm-bindgen-cli@0.2.130
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # The site uses the packages of this repository, built from this commit.
+      - name: Build the packages and the website
+        run: |
+          npm ci --workspace=bbxlang --workspace=@bbxlang/html --workspace=@bbxlang/react --workspace=@bbxlang/astro --workspace=bbxlang-web --include-workspace-root
+          npm run build
+          npm run build -w web
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

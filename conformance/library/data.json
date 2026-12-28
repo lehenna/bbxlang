@@ -1,0 +1,12 @@
+{
+  "cup": { "name": "Winter <Cup>", "lead": "", "image": "/cup.png" },
+  "teams": [
+    { "id": 1, "name": "Red", "sub": "Captain: Ana", "logo": "/red.png", "badge": "Seed 1", "points": 9, "flag": "MX" },
+    { "id": 2, "name": "Blue", "points": 6 },
+    { "id": 3, "name": "Green", "logo": "javascript:x", "points": 3 }
+  ],
+  "regions": [{ "value": "mx", "label": "Mexico" }, { "value": "es", "label": "Spain" }],
+  "region": "es",
+  "mods": ["hd", "dt"],
+  "points": [{ "label": "Ana", "value": 10 }, { "label": "Bo", "value": 4 }]
+}

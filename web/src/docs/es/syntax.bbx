@@ -1,0 +1,66 @@
+[p]Un documento bbxlang es texto con etiquetas entre corchetes. Si has escrito BBCode, ya sabes todo lo de esta página salvo algunas pequeñas adiciones, marcadas como [badge type=info]Nuevo[/badge].[/p]
+
+[h2]Etiquetas[/h2]
+[p]Una etiqueta se abre con [icode][nombre][/icode] y se cierra con [icode][/nombre][/icode]. Se pueden anidar. Todas las etiquetas clásicas de BBCode funcionan y significan lo mismo.[/p]
+[code=bbx-live][b]negrita[/b], [i]cursiva[/i], [u]subrayado[/u], [s]tachado[/s]
+[url=https://example.com]un enlace[/url] y [email]ada@example.com[/email]
+[quote=Ada]La máquina podría componer música.[/quote]
+[icode]fn main() {}[/icode]
+[list]
+[*] uno
+[*] dos
+[/list][/code]
+[list]
+  [*] Los nombres no distinguen mayúsculas: [icode][B][/icode] es [icode][b][/icode]. El formateador los escribe en minúsculas.
+  [*] Las etiquetas que nunca tienen contenido, como [icode][hr][/icode], [icode][br][/icode], [icode][divider][/icode] y [icode][field][/icode], no necesitan cierre. También se admite un [icode]/][/icode] final.
+  [*] Los elementos [icode][*][/icode] de una lista se cierran solos en el siguiente [icode][*][/icode].
+  [*] Una etiqueta que bbxlang no conoce se muestra como texto, y el validador avisa con una sugerencia.
+[/list]
+
+[h2]Texto y saltos de línea[/h2]
+[p]El texto se escribe tal cual y siempre se escapa: un [icode]<script>[/icode] en un post se muestra como texto, nunca se ejecuta. Un salto de línea en el texto se convierte en [icode]<br>[/icode]. Los saltos entre etiquetas de bloque, como dos párrafos o una lista después de un título, se ignoran, así que puedes ordenar tu código con libertad.[/p]
+[code=bbx-live]Primera línea
+segunda línea, mismo párrafo.
+
+[p]Un párrafo.[/p]
+[p]Otro párrafo.[/p][/code]
+
+[h2]Atributos [badge type=info]Nuevo[/badge][/h2]
+[p]La forma clásica [icode][tag=valor][/icode] sigue funcionando. Las etiquetas también aceptan atributos con nombre, separados por espacios:[/p]
+[code=bbx-live][url=https://example.com newtab]se abre en otra pestaña[/url]
+[alert type=warning title="Atención"]Atributos con nombre.[/alert]
+[badge=success]Atajo de type=success[/badge][/code]
+[table]
+  [tr][th]Forma[/th][th]Ejemplo[/th][th]Significado[/th][/tr]
+  [tr][td]Valor por defecto[/td][td][icode][quote=Ada][/icode][/td][td]Define el atributo principal de la etiqueta (aquí, [icode]author[/icode]).[/td][/tr]
+  [tr][td]Palabra[/td][td][icode]type=warning[/icode][/td][td]Una sola palabra, sin comillas.[/td][/tr]
+  [tr][td]Entre comillas[/td][td][icode]title="Atención"[/icode][/td][td]Cualquier texto, con espacios.[/td][/tr]
+  [tr][td]Bandera[/td][td][icode]required[/icode][/td][td]Un nombre solo significa [icode]true[/icode].[/td][/tr]
+  [tr][td]Valor[/td][td][icode]title={{p.name}}[/icode][/td][td]Un valor de tus datos. Consulta [url=/es/docs/values/]Valores[/url].[/td][/tr]
+[/table]
+[p]Toda etiqueta acepta además cuatro atributos globales: [icode]id[/icode], [icode]class[/icode], [icode]color[/icode] (color del texto) y [icode]bg[/icode] (fondo).[/p]
+[code=bbx-live][box pad=md bg=#ecfccb color=#1a2e05]Una caja con colores propios.[/box][/code]
+
+[h2]Comentarios [badge type=info]Nuevo[/badge][/h2]
+[p]Los comentarios empiezan con [icode][!--[/icode] y terminan con [icode]--][/icode]. Pueden ocupar varias líneas y nunca llegan a la salida.[/p]
+[code=bbx][!-- Solo para autores y revisores. --]
+Texto visible.[/code]
+
+[h2]Escapes[/h2]
+[p]Para escribir un corchete literal, duplícalo: [icode][[[/icode] escribe [icode][[/icode] y [icode]]][/icode] escribe [icode]][/icode]. Para mostrar un fragmento exactamente como está escrito, usa [icode][raw][/icode] (o el clásico [icode][noparse][/icode]). El contenido de [icode][code][/icode] e [icode][icode][/icode] tampoco se interpreta nunca.[/p]
+[code=bbx-live]Escribe [[b]] para negrita.
+[raw][b]Sin negrita[/b] y {{no es un valor}}[/raw][/code]
+
+[h2]Los errores nunca son fatales[/h2]
+[p]Un documento roto se renderiza igual: una etiqueta sin cerrar se cierra por ti y un cierre suelto se muestra como texto. El [url=/es/docs/tooling/]validador[/url] informa cada problema con su posición, para que quien escribe pueda corregirlo.[/p]
+[code=bbx-live][b]Negrita que nunca termina
+[/i] cierre suelto
+[crad]error de tipeo en una etiqueta[/crad][/code]
+
+[h2]Gramática de un vistazo[/h2]
+[code=txt]document  := (text | value | tag | comment | escape)*
+value     := "{{" expr "}}"
+tag       := "[" name ("=" default)? attr* "/"? "]" content "[/" name "]"
+attr      := name ("=" (word | "quoted text" | value))?
+comment   := "[!--" … "--]"
+escape    := "[[" | "]]"[/code]

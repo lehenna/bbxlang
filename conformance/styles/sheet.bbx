@@ -1,0 +1,27 @@
+[style]
+/* One line of a list of matches. */
+match-row {
+  display: flex;
+  align-items: center;
+  gap: md;
+  padding: sm md;
+  background: surface;
+  border: 1px solid border;
+  border-radius: md;
+  transition: border-color 150ms ease;
+}
+match-row:hover { border-color: primary; }
+live { background: error / 10%; }
+name { flex: 1; color: secondary; }
+
+@media (max-width: sm) {
+  match-row { flex-direction: column; align-items: stretch; }
+}
+[/style]
+[each {{matches}} as=m]
+  [box style="match-row {{m.state}}"]
+    [box style=name][b]{{m.name}}[/b][/box]
+    [score-chip value={{m.score}} /]
+  [/box]
+[/each]
+[grid style="nothing name" cols=2]a[/grid]

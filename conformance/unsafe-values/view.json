@@ -1,0 +1,4 @@
+{
+  "version": 1,
+  "html": "<a rel=\"nofollow noopener noreferrer\">link</a> <img alt=\"&lt;script&gt;&quot;x&quot;&amp;&#39;y&#39;&lt;/script&gt;\" loading=\"lazy\"> <span>text</span><br>\n<button class=\"bbx-button bbx-button--primary\" type=\"button\" data-bbx-action=\"save\" data-bbx-value=\"{&quot;a&quot;:&quot;\\&quot;&gt;&lt;b&gt;&quot;}\">&lt;script&gt;&quot;x&quot;&amp;&#39;y&#39;&lt;/script&gt;</button> <article class=\"bbx-card\"><header class=\"bbx-card__header\"><h3 class=\"bbx-card__title\">&lt;script&gt;&quot;x&quot;&amp;&#39;y&#39;&lt;/script&gt;</h3></header><div class=\"bbx-card__body\">&lt;script&gt;&quot;x&quot;&amp;&#39;y&#39;&lt;/script&gt;</div></article> [unknown a={{js}}]&lt;script&gt;&quot;x&quot;&amp;&#39;y&#39;&lt;/script&gt;[/unknown]"
+}

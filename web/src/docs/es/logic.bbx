@@ -1,0 +1,65 @@
+[p]Dos etiquetas dan lógica a las plantillas: [icode][if][/icode] muestra contenido cuando una condición es verdadera, y [icode][each][/icode] repite contenido por cada elemento de una lista. Ambas reciben un [url=/es/docs/values/]valor o expresión[/url] entre [icode]{{…}}[/icode].[/p]
+
+[h2]Condiciones: [icode][if][/icode][/h2]
+[code=bbx-live][if {{user.isAdmin}}]
+  [badge type=warning]Admin[/badge]
+[elseif {{user.isMember}}]
+  [badge type=info]Miembro[/badge]
+[else]
+  [badge]Invitado[/badge]
+[/if][/code]
+[list]
+  [*] [icode][elseif][/icode] y [icode][else][/icode] son opcionales. Puedes encadenar tantos [icode][elseif][/icode] como necesites.
+  [*] [icode][if][/icode] necesita un valor: [icode][if {{x}}][/icode]. Escribir [icode][if x][/icode] es un error ([icode]BBX109[/icode]).
+[/list]
+
+[h3]Qué cuenta como verdadero[/h3]
+[p]Las condiciones siguen a JavaScript, con una excepción que hace las plantillas más agradables: [b]una lista vacía es falsa[/b]. Así, [icode][if {{items}}][/icode] significa “si hay elementos”.[/p]
+[table]
+  [tr][th]Falso[/th][th]Verdadero[/th][/tr]
+  [tr][td][icode]false[/icode], [icode]null[/icode], valores inexistentes[/td][td][icode]true[/icode][/td][/tr]
+  [tr][td][icode]0[/icode] y [icode]""[/icode] (texto vacío)[/td][td]Cualquier otro número o texto[/td][/tr]
+  [tr][td][icode][][/icode] (lista vacía)[/td][td]Listas con elementos y cualquier objeto[/td][/tr]
+[/table]
+[code=bbx-live][if {{empty}}]Nunca se muestra.[else]La lista está vacía.[/if]
+[if {{cart.total >= 50}}]
+  [alert type=success]Tienes envío gratis.[/alert]
+[/if][/code]
+
+[h2]Bucles: [icode][each][/icode][/h2]
+[code=bbx-live][list=1]
+  [each {{products}} as=p]
+    [*] [b]{{p.name}}[/b], {{p.price}} €
+  [/each]
+[/list][/code]
+[list]
+  [*] [icode]as=[/icode] da nombre a cada elemento. Sin él, el elemento es [icode]{{item}}[/icode].
+  [*] [icode]key=[/icode] es el campo que identifica cada elemento, para las plataformas que actualizan la vista cuando cambia la lista: [icode][each {{maps}} as=map key=code][/icode]. Por defecto, su [icode]id[/icode]. No cambia lo que se muestra.
+  [*] [icode]{{index}}[/icode] es la posición del elemento, empezando en 0.
+  [*] [icode]{{first}}[/icode] y [icode]{{last}}[/icode] son verdaderos para el primer y el último elemento: [icode][if {{last}}][/icode] evita un separador al final. Dentro de un bucle ocultan los datos con el mismo nombre; los componentes no los ven.
+  [*] Los bucles se pueden anidar. Un nombre [icode]as=[/icode] interior oculta a uno exterior.
+  [*] Se renderizan como máximo 10 000 elementos, para mantener la salida acotada.
+[/list]
+
+[h3]Listas vacías: [icode][empty][/icode][/h3]
+[p][icode][empty][/icode] se muestra cuando la lista está vacía o no existe. Es opcional, pero la regla [icode]each-empty[/icode] del linter puede exigirlo, para que nadie se encuentre con un hueco en blanco.[/p]
+[code=bbx-live][each {{empty}} as=x]
+  {{x}}
+[empty]
+  [alert]Aún no hay nada aquí.[/alert]
+[/each][/code]
+
+[h2]Todo junto[/h2]
+[code=bbx-live][grid cols=3 gap=sm]
+  [each {{products}} as=p]
+    [card title={{p.name}} image={{p.image}}]
+      [if {{p.stock == 0}}]
+        [badge type=error]Agotado[/badge]
+      [elseif {{p.stock < 5}}]
+        [badge type=warning]Quedan {{p.stock}}[/badge]
+      [else]
+        [badge type=success]Disponible[/badge]
+      [/if]
+    [/card]
+  [/each]
+[/grid][/code]

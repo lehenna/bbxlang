@@ -1,0 +1,18 @@
+{
+  "filters": {
+    "open": true
+  },
+  "q": "ada",
+  "song": "/a.mp3",
+  "evil": "javascript:alert(1)",
+  "songs": [
+    {
+      "id": "s1",
+      "src": "/1.mp3"
+    },
+    {
+      "id": "s2",
+      "src": "/2.mp3"
+    }
+  ]
+}

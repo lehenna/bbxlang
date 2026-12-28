@@ -1,0 +1,178 @@
+---
+import Icon from "./Icon.astro";
+import { highlightCode } from "../lib/highlight";
+import { t, type Lang } from "../i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+const s = t(Astro.props.lang).hero;
+
+const tabs = [
+  {
+    id: "js",
+    label: "JavaScript",
+    icon: "npm",
+    install: "npm install @bbxlang/html",
+    lang: "ts",
+    code: `import { compile } from "@bbxlang/html";
+import { hydrate } from "@bbxlang/html/runtime";
+import "@bbxlang/html/bbxlang.css"; // optional theme
+
+const template = compile(source); // throws BbxError with diagnostics
+el.innerHTML = template.render({ user: { name: "Ada" } });
+
+hydrate(el, { actions: { "cart.add": (id) => cart.add(id) } });`,
+  },
+  {
+    id: "rust",
+    label: "Rust",
+    icon: "crate",
+    install: "cargo add bbxlang bbxlang-html",
+    lang: "rust",
+    code: `let template = bbxlang_html::compile(source)?;
+let html = template.render(&json!({ "user": { "name": "Ada" } }));
+
+let problems = bbxlang::lint(source, &bbxlang::LintOptions::default());
+let pretty = bbxlang::format(source)?;`,
+  },
+  {
+    id: "cli",
+    label: "CLI",
+    icon: "terminal",
+    install: "npx bbxlang --help",
+    lang: "sh",
+    code: `npx bbxlang check posts/          # errors and warnings
+npx bbxlang lint posts/ --fix     # lint rules, with autofix
+npx bbxlang fmt posts/            # format in place (--check for CI)
+npx bbxlang render post.bbx --data data.json --text`,
+  },
+] as const;
+---
+
+<div class="codetabs" data-tabs>
+  <div class="tablist" role="tablist">
+    {
+      tabs.map((tab, i) => (
+        <button role="tab" type="button" aria-selected={i === 0 ? "true" : "false"} data-tab={tab.id}>
+          <Icon name={tab.icon} />
+          {tab.label}
+        </button>
+      ))
+    }
+  </div>
+  {
+    tabs.map((tab, i) => (
+      <div class="tabpanel" role="tabpanel" data-panel={tab.id} hidden={i !== 0}>
+        <div class="install">
+          <code>
+            <span class="prompt">$</span> {tab.install}
+          </code>
+          <button class="copy" type="button" data-copy={tab.install} aria-label={s.copy}>
+            <Icon name="copy" />
+            <span data-copy-label={s.copied}>{s.copy}</span>
+          </button>
+        </div>
+        <pre><code set:html={highlightCode(tab.code, tab.lang)} /></pre>
+      </div>
+    ))
+  }
+</div>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>("[data-tabs]")) {
+    const tabs = root.querySelectorAll<HTMLButtonElement>("[data-tab]");
+    tabs.forEach((tab) =>
+      tab.addEventListener("click", () => {
+        tabs.forEach((x) => x.setAttribute("aria-selected", String(x === tab)));
+        root.querySelectorAll<HTMLElement>("[data-panel]").forEach((p) => (p.hidden = p.dataset.panel !== tab.dataset.tab));
+      }),
+    );
+  }
+</script>
+
+<style>
+  .codetabs {
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    background: var(--code-bg);
+    color: var(--code-fg);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .tablist {
+    display: flex;
+    gap: 4px;
+    padding: 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  [role="tab"] {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 0;
+    background: transparent;
+    color: #94a3b8;
+    font: 600 13px var(--sans);
+    padding: 8px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition:
+      background-color 0.2s,
+      color 0.2s;
+  }
+  [role="tab"] :global(.ic) {
+    width: 15px;
+    height: 15px;
+  }
+  [role="tab"]:hover {
+    color: #fff;
+  }
+  [role="tab"][aria-selected="true"] {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+  }
+  .install {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 14px;
+  }
+  .prompt {
+    color: var(--tk-expr);
+    user-select: none;
+  }
+  .copy {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: transparent;
+    color: #94a3b8;
+    font: 600 12px var(--sans);
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .copy :global(.ic) {
+    width: 14px;
+    height: 14px;
+  }
+  .copy:hover,
+  .copy[data-done] {
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.3);
+  }
+  pre {
+    margin: 0;
+    padding: 20px;
+    overflow-x: auto;
+    font-size: 13.5px;
+    line-height: 1.75;
+  }
+</style>

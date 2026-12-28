@@ -1,0 +1,172 @@
+{
+  "version": 2,
+  "children": [
+    {
+      "type": "element",
+      "name": "p",
+      "children": [
+        {
+          "type": "text",
+          "value": "A "
+        },
+        {
+          "type": "element",
+          "name": "b",
+          "children": [
+            {
+              "type": "text",
+              "value": "paragraph"
+            },
+            {
+              "type": "element",
+              "name": "box",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "with a box"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "element",
+      "name": "p",
+      "children": [
+        {
+          "type": "text",
+          "value": "A "
+        },
+        {
+          "type": "element",
+          "name": "b",
+          "children": [
+            {
+              "type": "text",
+              "value": "good"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": " one "
+        },
+        {
+          "type": "element",
+          "name": "field",
+          "props": {
+            "name": "q",
+            "type": "text"
+          }
+        }
+      ]
+    },
+    {
+      "type": "element",
+      "name": "url",
+      "props": {
+        "href": "/a"
+      },
+      "children": [
+        {
+          "type": "text",
+          "value": "link "
+        },
+        {
+          "type": "element",
+          "name": "url",
+          "props": {
+            "href": "/b"
+          },
+          "children": [
+            {
+              "type": "text",
+              "value": "in link"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "element",
+      "name": "table",
+      "children": [
+        {
+          "type": "text",
+          "value": "text"
+        },
+        {
+          "type": "element",
+          "name": "tr",
+          "key": "1",
+          "children": [
+            {
+              "type": "element",
+              "name": "td",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "a"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "element",
+          "name": "tr",
+          "key": "3:1.0",
+          "children": [
+            {
+              "type": "element",
+              "name": "td",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "A"
+                },
+                {
+                  "type": "element",
+                  "name": "field",
+                  "props": {
+                    "name": "n",
+                    "value": "A",
+                    "type": "text"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "element",
+          "name": "tr",
+          "key": "3:2.0",
+          "children": [
+            {
+              "type": "element",
+              "name": "td",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "<B>"
+                },
+                {
+                  "type": "element",
+                  "name": "field",
+                  "props": {
+                    "name": "n",
+                    "value": "<B>",
+                    "type": "text"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

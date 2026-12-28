@@ -1,0 +1,38 @@
+[p][icode][standings][/icode] convierte una lista en una tabla de clasificación: una posición, un nombre con su imagen y su enlace, y las columnas que elijas. Las primeras filas pueden marcarse como clasificadas y una fila, normalmente la del propio lector, resaltarse.[/p]
+[code=bbx-live][standings rows={{teams}} columns="played: PJ, wins: G, points: Pts" top=2 highlight={{me.teamId}} name-label=Equipo][/code]
+
+[h2]Filas[/h2]
+[p]Cada fila es un objeto. Estas claves tienen un significado; cualquier otra clave puede ser una columna:[/p]
+[table]
+  [tr][th]Clave[/th][th]Significado[/th][/tr]
+  [tr][td][icode]name[/icode][/td][td]Se muestra en la columna del nombre.[/td][/tr]
+  [tr][td][icode]rank[/icode][/td][td]Se muestra en la primera columna; si falta, la posición en la lista (1, 2, 3…).[/td][/tr]
+  [tr][td][icode]image[/icode][/td][td]Una imagen pequeña antes del nombre. Las URL inseguras se descartan.[/td][/tr]
+  [tr][td][icode]href[/icode][/td][td]Convierte el nombre en un enlace. Las URL inseguras se descartan.[/td][/tr]
+  [tr][td][icode]id[/icode][/td][td]Se compara con [icode]highlight[/icode].[/td][/tr]
+  [tr][td][icode]sub[/icode][/td][td]Una segunda línea bajo el nombre.[/td][/tr]
+  [tr][td][icode]flag[/icode][/td][td]El código de un país, que se muestra como su bandera.[/td][/tr]
+  [tr][td][icode]badge[/icode][/td][td]Una insignia junto al nombre; [icode]badge-type[/icode] es su color.[/td][/tr]
+[/table]
+
+[h2]Columnas[/h2]
+[p][icode]columns[/icode] enumera las columnas de valores como [icode]clave: Etiqueta[/icode], separadas por comas. Una clave puede leer dentro de un objeto: [icode]stats.wins: G[/icode]. Desde los datos, pasa una lista de [icode]{ value, label }[/icode], con la clave como [icode]value[/icode].[/p]
+[code=bbx][standings rows={{grupoA}} columns={{columnas}}]
+[!-- con columnas = [{ "value": "points", "label": "Pts" }] --][/code]
+
+[h2]Clasificados, tu fila y sin filas[/h2]
+[list]
+  [*] [icode]top=4[/icode] marca las cuatro primeras filas ([icode]bbx-standings__row--top[/icode]).
+  [*] [icode]highlight={{me.teamId}}[/icode] resalta la fila cuyo [icode]id[/icode] coincide y le da [icode]aria-current[/icode].
+  [*] [icode]empty[/icode] se muestra en lugar de las filas cuando la lista está vacía.
+  [*] [icode]caption[/icode] titula la tabla; [icode]rank-label[/icode] y [icode]name-label[/icode] son las dos primeras cabeceras.
+[/list]
+[code=bbx-live][standings rows={{empty}} empty="Aún no hay resultados." caption="Grupo B" name-label=Equipo][/code]
+
+[h2]Zonas[/h2]
+[p][icode]zones[/icode] marca grupos de filas, cada uno con un color y una etiqueta en su primera fila. Las posiciones son las de la tabla, desde 1.[/p]
+[code=bbx-live][standings rows={{teams}} columns="points: Pts" zones="1-2: Al cuadro de ganadores, 3: Al cuadro de perdedores"][/code]
+
+[h2]Referencia[/h2]
+[!-- props: standings --]
+[p][icode]deps()[/icode] sabe qué lee una clasificación: con [icode]rows={{teams}}[/icode] y [icode]columns="points: Pts"[/icode] enumera las rutas [icode]teams[][/icode] de [icode]id[/icode], [icode]rank[/icode], [icode]name[/icode], [icode]image[/icode], [icode]href[/icode] y [icode]points[/icode]. Consulta [url=/es/docs/api/]la API[/url].[/p]

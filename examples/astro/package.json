@@ -1,0 +1,19 @@
+{
+  "name": "bbxlang-example-astro",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "bbxlang check src/sheets"
+  },
+  "dependencies": {
+    "@bbxlang/astro": "0.8.0",
+    "@bbxlang/html": "0.8.0",
+    "astro": "^7.5.2"
+  },
+  "devDependencies": {
+    "bbxlang": "0.8.0"
+  }
+}

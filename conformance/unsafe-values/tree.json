@@ -1,0 +1,82 @@
+{
+  "version": 2,
+  "children": [
+    {
+      "type": "element",
+      "name": "url",
+      "children": [
+        {
+          "type": "text",
+          "value": "link"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "value": " "
+    },
+    {
+      "type": "element",
+      "name": "img",
+      "props": {
+        "alt": "<script>\"x\"&'y'</script>"
+      }
+    },
+    {
+      "type": "text",
+      "value": " "
+    },
+    {
+      "type": "element",
+      "name": "color",
+      "children": [
+        {
+          "type": "text",
+          "value": "text"
+        }
+      ]
+    },
+    {
+      "type": "break"
+    },
+    {
+      "type": "element",
+      "name": "button",
+      "props": {
+        "action": "save",
+        "value": {
+          "a": "\"><b>"
+        },
+        "variant": "primary",
+        "type": "button"
+      },
+      "children": [
+        {
+          "type": "text",
+          "value": "<script>\"x\"&'y'</script>"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "value": " "
+    },
+    {
+      "type": "element",
+      "name": "card",
+      "props": {
+        "title": "<script>\"x\"&'y'</script>"
+      },
+      "children": [
+        {
+          "type": "text",
+          "value": "<script>\"x\"&'y'</script>"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "value": " [unknown a={{js}}]<script>\"x\"&'y'</script>[/unknown]"
+    }
+  ]
+}

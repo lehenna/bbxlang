@@ -1,0 +1,4 @@
+Hello [b]{{user.name}}[/b], you have {{cart.length}} items.
+[if {{user.admin}}][alert type=warning]Admin[/alert][else][i]Guest[/i][/if]
+[each {{cart}} as=p][badge]{{index}}: {{p.name || 'unnamed'}}[/badge][empty]Nothing[/each]
+[each {{missing}}]x[empty]No more.[/each]

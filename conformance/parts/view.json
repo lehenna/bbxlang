@@ -1,0 +1,247 @@
+{
+  "version": 1,
+  "children": [
+    [
+      "div",
+      {
+        "class": "bbx-tabs",
+        "data-bbx-tabs": true
+      },
+      [
+        "div",
+        {
+          "class": "bbx-tabs__list",
+          "role": "tablist"
+        },
+        [
+          "button",
+          {
+            "type": "button",
+            "role": "tab",
+            "class": "bbx-tabs__tab",
+            "aria-selected": "true",
+            "data-bbx-tab": "0"
+          },
+          "First"
+        ],
+        [
+          "button",
+          {
+            "type": "button",
+            "role": "tab",
+            "class": "bbx-tabs__tab",
+            "aria-selected": "false",
+            "data-bbx-tab": "1"
+          },
+          "Monday"
+        ],
+        [
+          "button",
+          {
+            "type": "button",
+            "role": "tab",
+            "class": "bbx-tabs__tab",
+            "aria-selected": "false",
+            "data-bbx-tab": "2"
+          },
+          "Wednesday"
+        ],
+        [
+          "button",
+          {
+            "type": "button",
+            "role": "tab",
+            "class": "bbx-tabs__tab",
+            "aria-selected": "false",
+            "data-bbx-tab": "3"
+          },
+          "Rules"
+        ],
+        [
+          "button",
+          {
+            "type": "button",
+            "role": "tab",
+            "class": "bbx-tabs__tab",
+            "aria-selected": "false",
+            "data-bbx-tab": "4"
+          },
+          "Last"
+        ]
+      ],
+      [
+        "div",
+        {
+          "key": "1.0.0",
+          "class": "bbx-tabs__panel",
+          "role": "tabpanel",
+          "data-bbx-panel": "0"
+        },
+        "one"
+      ],
+      [
+        "div",
+        {
+          "key": "3:mon.1.0.0",
+          "class": "bbx-tabs__panel",
+          "role": "tabpanel",
+          "data-bbx-panel": "1",
+          "hidden": true
+        },
+        "2 games",
+        [
+          "div",
+          {
+            "class": "bbx-tabs",
+            "data-bbx-tabs": true
+          },
+          [
+            "div",
+            {
+              "class": "bbx-tabs__list",
+              "role": "tablist"
+            },
+            [
+              "button",
+              {
+                "type": "button",
+                "role": "tab",
+                "class": "bbx-tabs__tab",
+                "aria-selected": "true",
+                "data-bbx-tab": "0"
+              },
+              "Inner"
+            ]
+          ],
+          [
+            "div",
+            {
+              "class": "bbx-tabs__panel",
+              "role": "tabpanel",
+              "data-bbx-panel": "0"
+            },
+            "in Monday"
+          ]
+        ]
+      ],
+      [
+        "div",
+        {
+          "key": "3:wed.1.0.0",
+          "class": "bbx-tabs__panel",
+          "role": "tabpanel",
+          "data-bbx-panel": "2",
+          "hidden": true
+        },
+        "5 games",
+        [
+          "div",
+          {
+            "class": "bbx-tabs",
+            "data-bbx-tabs": true
+          },
+          [
+            "div",
+            {
+              "class": "bbx-tabs__list",
+              "role": "tablist"
+            },
+            [
+              "button",
+              {
+                "type": "button",
+                "role": "tab",
+                "class": "bbx-tabs__tab",
+                "aria-selected": "true",
+                "data-bbx-tab": "0"
+              },
+              "Inner"
+            ]
+          ],
+          [
+            "div",
+            {
+              "class": "bbx-tabs__panel",
+              "role": "tabpanel",
+              "data-bbx-panel": "0"
+            },
+            "in Wednesday"
+          ]
+        ]
+      ],
+      [
+        "div",
+        {
+          "key": "5.1",
+          "class": "bbx-tabs__panel",
+          "role": "tabpanel",
+          "data-bbx-panel": "3",
+          "hidden": true
+        },
+        "rules"
+      ],
+      [
+        "div",
+        {
+          "key": "7",
+          "class": "bbx-tabs__panel",
+          "role": "tabpanel",
+          "data-bbx-panel": "4",
+          "hidden": true
+        },
+        "last"
+      ]
+    ],
+    {
+      "tag": "ol",
+      "attrs": {
+        "class": "bbx-steps bbx-steps--horizontal"
+      },
+      "html": "<li class=\"bbx-step bbx-step--todo\"><span class=\"bbx-step__marker\" aria-hidden=\"true\"></span><div class=\"bbx-step__body\"><span class=\"bbx-step__title\">Open</span><div class=\"bbx-step__content\">a</div></div></li><li class=\"bbx-step bbx-step--todo\"><span class=\"bbx-step__marker\" aria-hidden=\"true\"></span><div class=\"bbx-step__body\"><span class=\"bbx-step__title\">Monday</span><div class=\"bbx-step__content\"></div></div></li><li class=\"bbx-step bbx-step--todo\"><span class=\"bbx-step__marker\" aria-hidden=\"true\"></span><div class=\"bbx-step__body\"><span class=\"bbx-step__title\">Tuesday</span><div class=\"bbx-step__content\"></div></div></li><li class=\"bbx-step bbx-step--todo\"><span class=\"bbx-step__marker\" aria-hidden=\"true\"></span><div class=\"bbx-step__body\"><span class=\"bbx-step__title\">Wednesday</span><div class=\"bbx-step__content\"></div></div></li>"
+    },
+    {
+      "tag": "div",
+      "attrs": {
+        "class": "bbx-bracket",
+        "style": "--bbx-cols:3;--bbx-rows:1.4"
+      },
+      "html": "<div class=\"bbx-bracket__board\"><svg class=\"bbx-bracket__lines\" viewBox=\"0 0 284 140\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path d=\"M84 90H92V90H100M184 90H192V90H200\"/></svg><section class=\"bbx-bracket__round\"><h4 class=\"bbx-bracket__title\" style=\"--bbx-x:0;--bbx-y:0.2\">Monday</h4><div class=\"bbx-bracket__match\" style=\"--bbx-x:0;--bbx-y:0.9\"><div class=\"bbx-matchup\"><div class=\"bbx-matchup__sides\"><div class=\"bbx-matchup__side bbx-matchup__side--a\"><span class=\"bbx-matchup__name\">A</span><span class=\"bbx-matchup__score\"></span></div><div class=\"bbx-matchup__side bbx-matchup__side--b\"><span class=\"bbx-matchup__name\">B</span><span class=\"bbx-matchup__score\"></span></div></div></div></div></section><section class=\"bbx-bracket__round\"><h4 class=\"bbx-bracket__title\" style=\"--bbx-x:1;--bbx-y:0.2\">Tuesday</h4><div class=\"bbx-bracket__match\" style=\"--bbx-x:1;--bbx-y:0.9\"><div class=\"bbx-matchup\"><div class=\"bbx-matchup__sides\"><div class=\"bbx-matchup__side bbx-matchup__side--a\"><span class=\"bbx-matchup__name\">A</span><span class=\"bbx-matchup__score\"></span></div><div class=\"bbx-matchup__side bbx-matchup__side--b\"><span class=\"bbx-matchup__name\">B</span><span class=\"bbx-matchup__score\"></span></div></div></div></div></section><section class=\"bbx-bracket__round\"><h4 class=\"bbx-bracket__title\" style=\"--bbx-x:2;--bbx-y:0.2\">Wednesday</h4><div class=\"bbx-bracket__match\" style=\"--bbx-x:2;--bbx-y:0.9\"><div class=\"bbx-matchup\"><div class=\"bbx-matchup__sides\"><div class=\"bbx-matchup__side bbx-matchup__side--a\"><span class=\"bbx-matchup__name\">A</span><span class=\"bbx-matchup__score\"></span></div><div class=\"bbx-matchup__side bbx-matchup__side--b\"><span class=\"bbx-matchup__name\">B</span><span class=\"bbx-matchup__score\"></span></div></div></div></div></section></div>"
+    },
+    {
+      "tag": "section",
+      "attrs": {
+        "class": "bbx-scoreboard"
+      },
+      "html": "<div class=\"bbx-scoreboard__header\"><div class=\"bbx-scoreboard__team bbx-scoreboard__team--a\"><span class=\"bbx-scoreboard__name\">A</span></div><div class=\"bbx-scoreboard__total\"><span class=\"bbx-scoreboard__score\"></span><span class=\"bbx-scoreboard__sep\" aria-hidden=\"true\">–</span><span class=\"bbx-scoreboard__score\"></span></div><div class=\"bbx-scoreboard__team bbx-scoreboard__team--b\"><span class=\"bbx-scoreboard__name\">B</span></div></div><ol class=\"bbx-scoreboard__rows\"><li class=\"bbx-score\"><span class=\"bbx-score__value\">1</span><span class=\"bbx-score__label\">Monday</span><span class=\"bbx-score__value\">2</span></li><li class=\"bbx-score\"><span class=\"bbx-score__value\">1</span><span class=\"bbx-score__label\">Tuesday</span><span class=\"bbx-score__value\">2</span></li><li class=\"bbx-score\"><span class=\"bbx-score__value\">1</span><span class=\"bbx-score__label\">Wednesday</span><span class=\"bbx-score__value\">2</span></li></ol>"
+    },
+    {
+      "tag": "span",
+      "attrs": {
+        "class": "bbx-avatar-group"
+      },
+      "html": "<span class=\"bbx-avatar bbx-avatar--md bbx-avatar--circle\" role=\"img\" aria-label=\"Monday\" title=\"Monday\"><span class=\"bbx-avatar__initials\" aria-hidden=\"true\">M</span></span><span class=\"bbx-avatar bbx-avatar--md bbx-avatar--circle\" role=\"img\" aria-label=\"Tuesday\" title=\"Tuesday\"><span class=\"bbx-avatar__initials\" aria-hidden=\"true\">T</span></span><span class=\"bbx-avatar bbx-avatar--md bbx-avatar--circle\" role=\"img\" aria-label=\"Wednesday\" title=\"Wednesday\"><span class=\"bbx-avatar__initials\" aria-hidden=\"true\">W</span></span><span class=\"bbx-avatar bbx-avatar--md bbx-avatar-group__more\">+2</span>"
+    },
+    {
+      "tag": "ul",
+      "attrs": {
+        "class": "bbx-list"
+      },
+      "html": "<li>open</li><li>Monday</li><li>Tuesday</li><li>Wednesday</li>"
+    },
+    {
+      "tag": "div",
+      "attrs": {
+        "class": "bbx-table-wrap"
+      },
+      "html": "<table class=\"bbx-table\"><tr><td>Monday</td><td>x</td></tr><tr><td>Tuesday</td><td>x</td></tr><tr><td>Wednesday</td><td>x</td></tr></table>"
+    },
+    {
+      "tag": "div",
+      "attrs": {
+        "class": "bbx-tabs",
+        "data-bbx-tabs": true
+      },
+      "html": "<div class=\"bbx-tabs__list\" role=\"tablist\"></div>"
+    }
+  ]
+}

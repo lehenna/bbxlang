@@ -1,0 +1,76 @@
+{
+  "name": "@bbxlang/astro",
+  "version": "0.8.0",
+  "description": "Imports bbxlang (BBCode on steroids) documents in Astro as components, with your own components in them.",
+  "license": "MIT",
+  "author": "Lehenna",
+  "contributors": [
+    "bbxlang contributors (https://github.com/Lehenna/bbxlang/graphs/contributors)"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Lehenna/bbxlang.git",
+    "directory": "packages/astro"
+  },
+  "homepage": "https://lehenna.github.io/bbxlang/",
+  "bugs": {
+    "url": "https://github.com/Lehenna/bbxlang/issues"
+  },
+  "type": "module",
+  "keywords": [
+    "bbcode",
+    "bbxlang",
+    "astro",
+    "astro-integration",
+    "withastro",
+    "markup",
+    "template",
+    "renderer"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./sheet": {
+      "types": "./dist/sheet.d.ts",
+      "default": "./dist/sheet.js"
+    },
+    "./Runtime.astro": "./Runtime.astro",
+    "./bbx": {
+      "types": "./bbx.d.ts"
+    },
+    "./package.json": "./package.json"
+  },
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "Runtime.astro",
+    "bbx.d.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "node ../../scripts/build-package.mjs",
+    "build:ts": "npm run build",
+    "test": "node --test test/*.test.mjs",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "dependencies": {
+    "bbxlang": "0.8.0"
+  },
+  "peerDependencies": {
+    "@bbxlang/html": "~0.8.0",
+    "astro": "^7.0.0"
+  },
+  "devDependencies": {
+    "astro": "^7.5.2"
+  }
+}

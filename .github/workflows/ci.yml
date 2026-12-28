@@ -1,0 +1,65 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  rust:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo fmt --check
+      - name: Theme variables match theme/tokens.json
+        run: node scripts/gen-theme.mjs --check
+      - run: cargo clippy --workspace --all-targets -- -D warnings
+      - name: WebAssembly modules
+        run: |
+          cargo clippy -p bbxlang-wasm --target wasm32-unknown-unknown --features language -- -D warnings
+          cargo clippy -p bbxlang-wasm --target wasm32-unknown-unknown --features html -- -D warnings
+      - run: cargo test --workspace
+      - name: Every package has the same version
+        run: node scripts/version.mjs --check
+      - name: Without default features
+        run: |
+          cargo test -p bbxlang --no-default-features
+          cargo clippy -p bbxlang --all-targets --no-default-features -- -D warnings
+          cargo clippy -p bbxlang-html --no-default-features -- -D warnings
+
+  npm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: wasm-bindgen-cli@0.2.130
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          npm ci --workspace=bbxlang --workspace=@bbxlang/html --workspace=@bbxlang/react --workspace=@bbxlang/astro --workspace=react-18 --workspace=bbxlang-example-next --workspace=bbxlang-example-astro --include-workspace-root
+          npm run build
+          npm test
+          node packages/react/test/size.mjs
+      - name: docs/components.md matches the catalog
+        run: node scripts/gen-components.mjs --check
+      - name: The props of @bbxlang/react match the catalog
+        run: node scripts/gen-react-types.mjs --check
+      - name: Next.js example
+        run: |
+          npm run check -w bbxlang-example-next
+          npm run build -w bbxlang-example-next
+      - name: Astro example
+        run: |
+          npm run check -w bbxlang-example-astro
+          npm run build -w bbxlang-example-astro

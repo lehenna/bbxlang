@@ -1,0 +1,18 @@
+[p][icode][datagrid][/icode] convierte una lista de objetos en una tabla, con una sola línea. Úsalo cuando los datos ya lo dicen todo; cuando las celdas necesitan enlaces, insignias o imágenes, escribe una [url=/es/docs/components/][icode][table][/icode][/url] con [icode][each][/icode].[/p]
+[code=bbx-live][datagrid rows={{teams}} columns="name: Equipo, country: País, wins: Victorias, points: Puntos" striped][/code]
+
+[h2]Columnas[/h2]
+[list]
+  [*] [icode]columns[/icode] las enumera como [icode]clave: Etiqueta[/icode], separadas por comas. Sin etiqueta, la clave es la cabecera.
+  [*] Una clave puede leer dentro de un objeto: [icode]stats.wins: G[/icode].
+  [*] Sin [icode]columns[/icode], cada clave de la primera fila es una columna, en orden alfabético.
+  [*] Desde los datos, pasa una lista de [icode]{ value, label }[/icode] con la clave como [icode]value[/icode]; por ejemplo, otras columnas según la vista.
+[/list]
+[p]Los números se alinean a la derecha ([icode]bbx-datagrid__number[/icode]); todo lo demás es texto. Las listas se escriben como [icode]a, b, c[/icode], y los objetos y [icode]null[/icode] no escriben nada.[/p]
+[code=bbx-live][datagrid rows={{products}} columns="name: Nombre, price: Precio (€), stock: En stock"][/code]
+
+[h2]Listas vacías[/h2]
+[code=bbx-live][datagrid rows={{empty}} columns="name: Nombre" empty="No hay nada que mostrar."][/code]
+
+[h2]Referencia[/h2]
+[!-- props: datagrid --]

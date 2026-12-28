@@ -1,0 +1,27 @@
+{
+  "name": "bbxlang-repository",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/bbxlang",
+    "packages/html",
+    "packages/react",
+    "packages/astro",
+    "tests/react-18",
+    "examples/next",
+    "examples/astro",
+    "web"
+  ],
+  "scripts": {
+    "build": "npm run build -w bbxlang -w @bbxlang/html -w @bbxlang/react -w @bbxlang/astro && npm rebuild bbxlang",
+    "test": "npm test -w bbxlang -w @bbxlang/html -w @bbxlang/react -w @bbxlang/astro",
+    "web": "npm run dev -w web"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

@@ -1,0 +1,16 @@
+---
+import Site from "../layouts/Site.astro";
+import Landing from "../sheets/landing.bbx";
+
+const links = [
+  { name: "Features", href: "/features" },
+  { name: "Prices", href: "/prices" },
+];
+const plans = [
+  { name: "Solo", price: 0, features: ["1 calendar", "Shortcuts"] },
+  { name: "Team", price: 8, features: ["10 calendars", "Shared week", "Comments"], kind: "best" },
+  { name: "Company", price: 20, features: ["No limits", "Single sign-on"] },
+];
+---
+
+<Site title="Tempo"><Landing links={links} plans={plans} /></Site>

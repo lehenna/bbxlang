@@ -1,0 +1,57 @@
+[!-- Esta página está escrita en bbxlang y la renderiza bbxlang. --]
+[p][b]bbxlang[/b] es un lenguaje de marcado para el contenido que escriben las personas y renderizan las aplicaciones: posts de foros, comentarios, páginas de producto, bloques de un CMS, correos y mensajes de chat. Parte de BBCode, la sintaxis de corchetes que millones de personas ya conocen, y añade lo que necesitan las apps modernas: datos, condiciones, bucles, componentes y acciones. Siempre produce HTML seguro y semántico.[/p]
+
+[p]Si BBCode fuera JavaScript, bbxlang sería TypeScript: todo post BBCode ya es un archivo [icode].bbx[/icode] válido, y lo nuevo se ve y se siente como BBCode.[/p]
+
+[code=bbx-live][!-- El BBCode clásico funciona tal cual --]
+[b]Hola[/b], [i]{{user.name}}[/i]. Tienes {{cart.count}} productos.
+
+[if {{user.isAdmin}}]
+  [alert type=warning]Modo administrador[/alert]
+[/if]
+
+[card title={{products.0.name}} footer="{{products.0.price}} €"]
+  {{products.0.description}}
+  [button action=cart.add value={{products.0.id}}]Añadir al carrito[/button]
+[/card][/code]
+
+[h2]Qué obtienes[/h2]
+[list]
+  [*] [b]Un lenguaje familiar.[/b] Etiquetas clásicas, [icode][tag=valor][/icode] y atributos [icode]nombre=valor[/icode]. Una sola idea nueva: [icode]{{valores}}[/icode].
+  [*] [b]Un renderizador seguro.[/b] Sin HTML crudo. Los valores se escapan; las URL, colores y tamaños pasan por listas permitidas. Consulta [url=/es/docs/security/]Seguridad[/url].
+  [*] [b]Componentes reales.[/b] Tarjetas, alertas, pestañas, tablas, formularios, multimedia y maquetación, con HTML accesible y clases [icode]bbx-*[/icode].
+  [*] [b]Interactividad explícita.[/b] Los botones y formularios llaman [url=/es/docs/actions/]acciones[/url] por nombre; tu código decide qué hacen.
+  [*] [b]Herramientas completas.[/b] Validador, linter con autocorrección, formateador y CLI, del mismo motor. Consulta [url=/es/docs/tooling/]Herramientas[/url].
+  [*] [b]Un núcleo, muchas plataformas.[/b] Un crate de Rust, un paquete de npm en WebAssembly y una herramienta de línea de comandos.
+[/list]
+
+[h2]Cómo funciona[/h2]
+[p]Una plantilla de bbxlang pasa por cuatro pasos. Cada uno está disponible por separado, así que usas solo lo que necesitas.[/p]
+[table]
+  [tr][th]Paso[/th][th]Qué hace[/th][th]Funciones[/th][/tr]
+  [tr][td]Analizar[/td][td]Convierte el código en un árbol sintáctico. Nunca falla: el marcado roto se vuelve texto.[/td][td][icode]parse[/icode][/td][/tr]
+  [tr][td]Validar[/td][td]Encuentra etiquetas desconocidas, valores inválidos, URL inseguras y acciones desconocidas.[/td][td][icode]check[/icode], [icode]lint[/icode], [icode]fix[/icode][/td][/tr]
+  [tr][td]Compilar[/td][td]Prepara una plantilla una vez para renderizarla muchas veces muy rápido.[/td][td][icode]compile[/icode][/td][/tr]
+  [tr][td]Renderizar[/td][td]Produce HTML (o texto plano) a partir de la plantilla y tus datos.[/td][td][icode]render[/icode], [icode]renderText[/icode][/td][/tr]
+[/table]
+
+[h2]Cuándo usarlo[/h2]
+[p]bbxlang encaja allí donde personas que no son desarrolladoras escriben contenido que tu app muestra:[/p]
+[list]
+  [*] Foros, comunidades y secciones de comentarios que ya hablan BBCode.
+  [*] Perfiles, firmas y biografías con formato seguro.
+  [*] Bloques de CMS y landing pages editadas por personas sin perfil técnico.
+  [*] Correos transaccionales y notificaciones construidos con plantillas y datos.
+  [*] Launchers de juegos, páginas de mods y notas de parche.
+[/list]
+[alert type=info title="No es un motor de plantillas de propósito general"]bbxlang es pequeño a propósito. No tiene aritmética, funciones ni HTML crudo, para que el contenido sea seguro y fácil de revisar. Si necesitas un lenguaje de programación completo en tus plantillas, bbxlang no es la herramienta adecuada, y es intencional. Lee la [url=/es/docs/philosophy/]Filosofía[/url] para entender por qué.[/alert]
+
+[h2]Siguientes pasos[/h2]
+[grid cols=3 gap=md]
+  [card title="Instalar"]Añade bbxlang a un proyecto de JavaScript, TypeScript o Rust en un minuto.
+[url=/es/docs/installation/]Instalación →[/url][/card]
+  [card title="Aprender el lenguaje"]Etiquetas, atributos, valores, condiciones y bucles, paso a paso.
+[url=/es/docs/syntax/]Sintaxis →[/url][/card]
+  [card title="Probar en vivo"]Edita un ejemplo completo y mira el resultado mientras escribes.
+[url=/es/playground/]Playground →[/url][/card]
+[/grid]

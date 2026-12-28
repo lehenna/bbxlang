@@ -1,0 +1,8 @@
+---
+import Site from "../layouts/Site.astro";
+import Songs from "../sheets/songs.bbx";
+
+const songs = ["Aurora", "Bassline", "Comet"].map((name, i) => ({ id: name.toLowerCase(), name, artist: `Artist ${i + 1}`, src: `/audio/${name.toLowerCase()}.mp3` }));
+---
+
+<Site title="Songs"><Songs songs={songs} /></Site>

@@ -1,0 +1,245 @@
+{
+  "version": 2,
+  "children": [
+    {
+      "type": "element",
+      "name": "bracket",
+      "props": {
+        "round-label": "Round {number}",
+        "winner-label": "Winner of #{number}",
+        "loser-label": "Loser of #{number}"
+      },
+      "children": [
+        {
+          "type": "element",
+          "name": "round",
+          "props": {
+            "title": "Semifinals"
+          },
+          "children": [
+            {
+              "type": "element",
+              "name": "matchup",
+              "props": {
+                "number": "1",
+                "a": "A",
+                "b": "B",
+                "a-score": "2",
+                "b-score": "0",
+                "winner": "a"
+              }
+            },
+            {
+              "type": "element",
+              "name": "matchup",
+              "props": {
+                "number": "2",
+                "a": "C",
+                "b": "D"
+              }
+            }
+          ]
+        },
+        {
+          "type": "element",
+          "name": "round",
+          "props": {
+            "title": "Final"
+          },
+          "children": [
+            {
+              "type": "element",
+              "name": "matchup",
+              "props": {
+                "number": "3",
+                "a": "A"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "element",
+      "name": "bracket",
+      "props": {
+        "round-label": "Round {number}",
+        "winner-label": "Winner of #{number}",
+        "loser-label": "Loser of #{number}"
+      },
+      "children": [
+        {
+          "type": "element",
+          "name": "round",
+          "props": {
+            "title": "Upper",
+            "side": "upper"
+          },
+          "children": [
+            {
+              "type": "element",
+              "name": "matchup",
+              "props": {
+                "number": "1",
+                "a": "A",
+                "b": "B",
+                "winner-to": "3",
+                "loser-to": "4"
+              }
+            },
+            {
+              "type": "element",
+              "name": "matchup",
+              "props": {
+                "number": "2",
+                "a": "C",
+                "b": "D",
+                "winner-to": "3",
+                "loser-to": "4"
+              }
+            }
+          ]
+        },
+        {
+          "type": "element",
+          "name": "round",
+          "props": {
+            "title": "Upper final",
+            "side": "upper"
+          },
+          "children": [
+            {
+              "type": "element",
+              "name": "matchup",
+              "props": {
+                "number": "3",
+                "winner-to": "6",
+                "loser-to": "5",
+                "a-from": "Winner of #1",
+                "b-from": "Winner of #2"
+              }
+            }
+          ]
+        },
+        {
+          "type": "element",
+          "name": "round",
+          "props": {
+            "title": "Lower",
+            "side": "lower"
+          },
+          "children": [
+            {
+              "type": "element",
+              "name": "matchup",
+              "props": {
+                "number": "4",
+                "winner-to": "5",
+                "a-from": "Loser of #1",
+                "b-from": "Loser of #2"
+              }
+            }
+          ]
+        },
+        {
+          "type": "element",
+          "name": "round",
+          "props": {
+            "title": "Lower final",
+            "side": "lower"
+          },
+          "children": [
+            {
+              "type": "element",
+              "name": "matchup",
+              "props": {
+                "number": "5",
+                "winner-to": "6",
+                "a-from": "Loser of #3",
+                "b-from": "Winner of #4"
+              }
+            }
+          ]
+        },
+        {
+          "type": "element",
+          "name": "round",
+          "props": {
+            "title": "Final",
+            "side": "final"
+          },
+          "children": [
+            {
+              "type": "element",
+              "name": "matchup",
+              "props": {
+                "number": "6",
+                "a-from": "Winner of #3",
+                "b-from": "Winner of #5"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "element",
+      "name": "bracket",
+      "props": {
+        "winner-label": "Ganador de #{number}",
+        "round-label": "Ronda {number}",
+        "loser-label": "Loser of #{number}"
+      },
+      "children": [
+        {
+          "type": "element",
+          "name": "round",
+          "props": {
+            "title": "Ronda 1"
+          },
+          "children": [
+            {
+              "type": "element",
+              "name": "matchup",
+              "props": {
+                "a": "A",
+                "b": "B",
+                "number": "1",
+                "winner-to": "3"
+              }
+            },
+            {
+              "type": "element",
+              "name": "matchup",
+              "props": {
+                "a": "C",
+                "b": "D",
+                "number": "2",
+                "winner-to": "3"
+              }
+            }
+          ]
+        },
+        {
+          "type": "element",
+          "name": "round",
+          "props": {
+            "title": "Ronda 2"
+          },
+          "children": [
+            {
+              "type": "element",
+              "name": "matchup",
+              "props": {
+                "href": "/m/3",
+                "number": "3",
+                "a-from": "Ganador de #1",
+                "b-from": "Ganador de #2"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

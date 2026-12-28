@@ -1,0 +1,147 @@
+[p]El lenguaje está en [icode]bbxlang[/icode] y el HTML en [icode]@bbxlang/html[/icode] ([icode]bbxlang[/icode] y [icode]bbxlang-html[/icode] en Rust), con las mismas funciones en ambos lenguajes. En JavaScript todo es síncrono: el módulo WebAssembly viene incluido y está listo al importarlo, en Node, Deno, Bun, navegadores y bundlers por igual.[/p]
+
+[h2]Renderizado[/h2]
+[p]De [icode]@bbxlang/html[/icode]. [icode]compile[/icode], [icode]renderText[/icode], [icode]renderTree[/icode] y [icode]deps[/icode] también están en [icode]bbxlang[/icode], para programas que no necesitan HTML.[/p]
+[h3][icode]compile(source, options?)[/icode][/h3]
+[p]Analiza un documento una vez y devuelve un [icode]Template[/icode] que puedes renderizar tantas veces como quieras. Lanza un [icode]BbxError[/icode] si el documento tiene errores de sintaxis; su propiedad [icode]diagnostics[/icode] los lista. Úsalo para plantillas que controlas tú, después de que [icode]check[/icode] (en [icode]bbxlang[/icode]) no encuentre etiquetas, valores ni acciones desconocidas: al guardarlas, o en tus tests.[/p]
+[code=ts]import { compile, BbxError } from "@bbxlang/html";
+
+try {
+  const template = compile(source);
+  for (const user of users) send(template.render({ user })); // rápido: aquí no se analiza nada
+} catch (e) {
+  if (e instanceof BbxError) console.error(e.diagnostics);
+}[/code]
+[p][icode]Template[/icode] tiene [icode]render(data)[/icode], [icode]renderText(data)[/icode], [icode]renderTree(data)[/icode], [icode]components()[/icode] (los componentes propios que puede usar, con sus props) y [icode]deps()[/icode]. El de [icode]bbxlang[/icode] no tiene [icode]render[/icode], y sí una propiedad [icode]ast[/icode] con el árbol sintáctico; su [icode]compile[/icode] también lanza errores semánticos.[/p]
+
+[h3][icode]render(source, data?, options?)[/icode][/h3]
+[p]Renderiza HTML pase lo que pase: el marcado roto se recupera y los valores inseguros se descartan. Úsalo para contenido de usuarios que siempre debe mostrarse, como un post de un foro. Sus opciones, [icode]classes[/icode], [icode]origin[/icode] y [icode]components[/icode], son también las de [icode]compile[/icode]: ver [url=#opciones]Opciones[/url].[/p]
+[code=ts]const html = render("[b]Hola[/b] {{name}}", { name: "Ada" }); // "<strong>Hola</strong> Ada"[/code]
+
+[h3][icode]css(source, options?)[/icode][/h3]
+[p]El CSS de los [url=/es/docs/styles/]estilos[/url] de un documento y de los [icode]components[/icode] que usa. Es el mismo con cualquier dato. [icode]Template[/icode] también tiene [icode]css()[/icode]. De [icode]@bbxlang/html[/icode].[/p]
+
+[h3][icode]renderText(source, data?, options?)[/icode][/h3]
+[p]Texto plano sin etiquetas, para vistas previas, notificaciones, índices de búsqueda o la parte de texto de un correo. [icode]options.components[/icode] le da bibliotecas de componentes, como a [icode]render[/icode].[/p]
+
+[h3][icode]renderTree(source, data?, options?)[/icode][/h3]
+[p]El [b]árbol de vista[/b]: el documento evaluado con los datos, antes de cualquier formato de salida. El HTML y el texto plano se construyen a partir de él, y puedes construir cualquier otra cosa: vistas nativas (iOS, Android, escritorio), PDF, correo o tus propios componentes. Nunca lanza errores; [icode]Template[/icode] también tiene [icode]renderTree(data)[/icode].[/p]
+[list]
+  [*] [icode][if][/icode] y [icode][each][/icode] ya están resueltos, y los [icode]{{valores}}[/icode] son texto.
+  [*] Los alias apuntan a su componente: [icode][link][/icode] es [icode]url[/icode].
+  [*] Cada prop está validada según su tipo y trae su valor por defecto: las URLs inseguras, las opciones desconocidas y los colores o tamaños inválidos simplemente no aparecen.
+  [*] El texto [b]no[/b] está escapado: escapar es tarea de cada formato de salida.
+[/list]
+[code=ts]renderTree("[alert]Hola {{name}}[/alert]", { name: "Ada" });
+// {
+//   version: 2,
+//   children: [{
+//     type: "element", name: "alert", props: { type: "info" },
+//     children: [{ type: "text", value: "Hola Ada" }]
+//   }]
+// }[/code]
+[p]Los nodos son [icode]{ type: "text", value }[/icode], [icode]{ type: "break" }[/icode] (un salto de línea escrito en el texto), [icode]{ type: "element", name, key?, props?, children? }[/icode] y [icode]{ type: "host", name, key?, props?, children? }[/icode], un [url=/es/docs/user-components/]componente host[/url] que dibuja tu plataforma. Si no conoces un nodo, muestra sus hijos. [icode]key[/icode] identifica un nodo entre sus hermanos cuando cambian los datos; [icode][each][/icode] la toma del campo indicado con [icode]key=[/icode] o, si no, de [icode]id[/icode]. [icode]version[/icode] solo cambia si cambia la forma o el significado de una prop. Las props de cada componente están en [icode]components[/icode].[/p]
+
+[h3][icode]renderView(source, data?, options?)[/icode][/h3]
+[p]El documento para un framework web, de [icode]@bbxlang/html[/icode]: nodos para lo que dibuja tu app o tiene estado, y HTML para el resto. Tiene el mismo marcado que [icode]render[/icode] y es JSON. [icode]Template[/icode] también tiene [icode]renderView(data, { keep, links })[/icode].[/p]
+[code=ts]renderView(source, data, { components, keep: ["site-filters", "audio"] });
+// {
+//   version: 1,
+//   children: [["div", { class: "bbx-row" },
+//     { tag: "div", attrs: { class: "bbx-box" }, html: "<strong>Final</strong>…" },
+//     { use: "audio", props: { src: "/song.mp3" }, attrs: { … } },
+//   ]]
+// }[/code]
+[list]
+  [*] [icode]keep[/icode]: lo que dibuja tu app, [url=/es/docs/user-components/]componentes host[/url] y oficiales. Son [icode]{ use, props, attrs?, key?, children? }[/icode]. Un host que no esté ahí muestra su respaldo.
+  [*] Un elemento es [icode][tag, attrs, ...children][/icode], o [icode]{ tag, attrs?, key?, html }[/icode] si nada en su interior necesita un nodo. Si nada en todo el documento lo necesita, la vista es [icode]{ version, html }[/icode].
+  [*] Los campos, formularios, pestañas, desplegables, modales, multimedia y fechas localizadas son siempre nodos, porque tienen estado.
+  [*] [icode]links: "component"[/icode] convierte cada enlace en un nodo, para usar el enlace de un router.
+  [*] El marcado que los navegadores moverían, como un bloque en un [icode][p][/icode], se corrige para que la hidratación funcione. La regla [icode]html-nesting[/icode] del linter lo encuentra.
+[/list]
+
+[h2]Herramientas[/h2]
+[p]De [icode]bbxlang[/icode]. Un editor con vista previa necesita los dos paquetes: [icode]@bbxlang/html/editor[/icode] los tiene en un solo módulo WebAssembly, un 40 % más pequeño que los dos.[/p]
+[table]
+  [tr][th]Función[/th][th]Devuelve[/th][/tr]
+  [tr][td][icode]check(source, options?)[/icode][/td][td]Diagnósticos sintácticos y semánticos, ordenados por posición.[/td][/tr]
+  [tr][td][icode]lint(source, options?)[/icode][/td][td][icode]check[/icode] más las reglas del linter.[/td][/tr]
+  [tr][td][icode]fix(source, options?)[/icode][/td][td]El código con todas las correcciones automáticas aplicadas.[/td][/tr]
+  [tr][td][icode]format(source)[/icode][/td][td]El código formateado. Lanza [icode]BbxError[/icode] si hay errores de sintaxis.[/td][/tr]
+  [tr][td][icode]parse(source)[/icode][/td][td][icode]{ ast, diagnostics }[/icode]. Nunca lanza. Para renderizadores y herramientas propias.[/td][/tr]
+  [tr][td][icode]highlight(source, options?)[/icode][/td][td]HTML resaltado (clases [icode]bbx-hl-*[/icode], o [icode]colors[/icode] en línea). En [icode]@bbxlang/html[/icode]. Mira [url=/es/docs/tooling/#resaltado-de-sintaxis]Resaltado de sintaxis[/url].[/td][/tr]
+  [tr][td][icode]deps(source, options?)[/icode][/td][td]Las rutas de datos, raíces y acciones que necesita una plantilla. Consulta [url=#dependencias-de-datos]Dependencias de datos[/url].[/td][/tr]
+  [tr][td][icode]hostTypes(libraries)[/icode][/td][td]TypeScript con las props de los componentes host de unas bibliotecas, como lo escribe [icode]bbxlang types[/icode].[/td][/tr]
+  [tr][td][icode]tokens(source)[/icode][/td][td]Piezas [icode]{ kind, start, end }[/icode] para editores. Nunca lanza errores.[/td][/tr]
+  [tr][td][icode]components[/icode][/td][td]Todos los componentes oficiales, con sus atributos y documentación. Ideal para autocompletar.[/td][/tr]
+  [tr][td][icode]lintRules[/icode][/td][td]Todas las reglas del linter con su nivel por defecto.[/td][/tr]
+  [tr][td][icode]version[/icode][/td][td]La versión del motor.[/td][/tr]
+[/table]
+
+[h3]Opciones[/h3]
+[table]
+  [tr][th]Opción[/th][th]La usan[/th][th]Efecto[/th][/tr]
+  [tr][td][icode]actions: string[][/icode][/td][td][icode]check[/icode], [icode]lint[/icode], [icode]fix[/icode], [icode]compile[/icode] de [icode]bbxlang[/icode][/td][td]Las acciones desconocidas son errores ([icode]BBX207[/icode]).[/td][/tr]
+  [tr][td][icode]data: unknown[/icode][/td][td]las mismas[/td][td]Las [icode]{{rutas}}[/icode] desconocidas son avisos ([icode]BBX209[/icode]).[/td][/tr]
+  [tr][td][icode]components: Record<string, string>[/icode][/td][td][icode]compile[/icode], [icode]render[/icode], [icode]check[/icode], [icode]lint[/icode][/td][td]Bibliotecas de componentes: un nombre → un código con definiciones [icode][component][/icode]. Ver [url=/es/docs/user-components/]Componentes propios[/url].[/td][/tr]
+  [tr][td][icode]classes: Record<string, string>[/icode][/td][td][icode]compile[/icode], [icode]render[/icode] de [icode]@bbxlang/html[/icode][/td][td]Tus clases para cada slot [icode]bbx-*[/icode]. Ver [url=/es/docs/theme/]Tema y clases[/url].[/td][/tr]
+  [tr][td][icode]origin: string[/icode][/td][td]las mismas, y [icode]renderView[/icode][/td][td]La dirección de tu sitio, como [icode]https://site.com[/icode]. Los enlaces con exactamente ese origen se escriben como rutas, sin el [icode]rel[/icode] de los enlaces externos.[/td][/tr]
+  [tr][td][icode]rules: Record<string, Level>[/icode][/td][td][icode]lint[/icode], [icode]fix[/icode][/td][td]Pone cada regla en [icode]off[/icode], [icode]info[/icode], [icode]warn[/icode] o [icode]error[/icode].[/td][/tr]
+[/table]
+
+[h3]Diagnostic[/h3]
+[code=ts]interface Diagnostic {
+  code: string;                    // "BBX201" o una regla, como "img-alt"
+  severity: "error" | "warning" | "info" | "hint";
+  message: string;
+  hint?: string;
+  range: { start: Position; end: Position }; // línea y columna desde 1
+  span: { start: number; end: number };      // offsets en bytes UTF-8
+  fix?: { message: string; edits: { span: { start: number; end: number }; text: string }[] };
+  file?: string;                   // la biblioteca de componentes donde está, si no es el documento
+}[/code]
+
+[h2]Dependencias de datos[/h2]
+[p][icode]deps(source, options?)[/icode] (también [icode]template.deps()[/icode], y en [icode]@bbxlang/html[/icode]) dice qué necesita una plantilla antes de renderizarla, para que el servidor cargue solo eso:[/p]
+[code=ts]import { deps } from "bbxlang";
+
+deps(`[each {{teams}} as=t][user name={{t.name}} flag={{t.country}}][/each]
+[form action=team.join][field name=code required][button]Unirse[/button][/form]`);
+// {
+//   values: ["teams", "teams[].country", "teams[].name"],
+//   roots: ["teams"],
+//   actions: [{ name: "team.join", type: "form", fields: [{ name: "code", type: "text", required: true }] }]
+// }[/code]
+[list]
+  [*] [icode]values[/icode]: todas las rutas de datos leídas, ordenadas, con los índices de lista escritos [icode][][/icode]. Los alias de los bucles y las props de tus propios componentes se siguen hasta los datos.
+  [*] [icode]roots[/icode]: sus claves de primer nivel.
+  [*] [icode]actions[/icode]: cada [icode]action=[/icode] estática, con el componente que la llama como [icode]type[/icode] y, en los formularios, sus campos.
+[/list]
+[p]Las rutas que solo se conocen al renderizar, como [icode]{{list[i]}}[/icode] con una variable, se informan hasta la parte dinámica. Las [icode]options[/icode] son las de [icode]check[/icode]; la que importa es [icode]components[/icode]. Desde la línea de comandos: [icode]bbxlang deps <archivo>[/icode].[/p]
+
+[h2]Runtime del navegador[/h2]
+[p][icode]@bbxlang/html/runtime[/icode] es una entrada aparte, sin dependencias y de menos de 3 KB. Nunca carga WebAssembly.[/p]
+[table]
+  [tr][th]Función[/th][th]Descripción[/th][/tr]
+  [tr][td][icode]hydrate(root?, options?)[/icode][/td][td]Conecta acciones y pestañas bajo [icode]root[/icode] (el documento por defecto). Devuelve una función que lo deshace.[/td][/tr]
+  [tr][td][icode]formValues(form)[/icode][/td][td][icode]{ nombre: valor }[/icode] de un formulario: los checkbox son booleanos y los números, números.[/td][/tr]
+[/table]
+[p]Opciones de [icode]hydrate[/icode]: [icode]actions[/icode], un mapa de nombres de acción a [icode](value, event) => unknown[/icode], y [icode]onError(error, action)[/icode], que se llama cuando una acción no existe o lanza un error (por defecto, [icode]console.error[/icode]). [icode]locale[/icode] es el idioma de las fechas. Con [icode]onNavigate(href, event, element)[/icode], un clic normal en un enlace de tu sitio, o un formulario de búsqueda ([icode][form][/icode] sin [icode]action[/icode]), te llama en vez de cargar la página. Si devuelves una promesa, el enlace o el formulario tiene [icode]aria-busy[/icode] hasta que termina. [icode]onPrefetch(href)[/icode] se llama cuando el puntero o el foco se quedan un momento en un enlace.[/p]
+
+[h2]Rust[/h2]
+[code=rust]use bbxlang::{LintOptions, format, lint};
+use bbxlang_html::{compile, render, render_with};
+use serde_json::json;
+
+let template = compile(source)?;              // Result<Template, Error>
+let html = template.render(&json!({ "user": { "name": "Ada" } }));
+let text = template.render_text(&json!({}));
+
+let html = render(user_post, &json!({}));     // nunca falla
+let html = render_with(user_post, &json!({}), &options); // con `classes`
+let problems = lint(source, &LintOptions::default());
+let pretty = format(source)?;[/code]
+[p]El catálogo está en [icode]bbxlang::catalog::COMPONENTS[/icode] y las reglas en [icode]bbxlang::lint::RULES[/icode]. Un [icode]bbxlang_html::Template[/icode] también es un [icode]bbxlang::Template[/icode], con [icode]render_text[/icode], [icode]render_tree[/icode] y [icode]deps[/icode]. El validador, el linter y el formateador son features opcionales; consulta [url=/es/docs/installation/]Instalación[/url].[/p]
+
+[h2]Rendimiento[/h2]
+[p]Un post de 14 KB se analiza a unos 50 MB/s, y una plantilla compilada con 100 productos se renderiza en unos 30 µs. Compila las plantillas una vez y reutilízalas; usa [icode]render[/icode] directamente para contenido de usuarios puntual.[/p]

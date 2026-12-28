@@ -1,0 +1,24 @@
+[p]bbxlang renders on the server, and everything it renders works without JavaScript, except where the browser cannot help: copying to the clipboard, calling your actions, and showing dates in the reader's time zone. For those there is [icode]@bbxlang/html/runtime[/icode]: a few hundred lines, under 3 KB compressed, no WebAssembly, that read [icode]data-bbx-*[/icode] attributes.[/p]
+[code=ts]import { hydrate } from "@bbxlang/html/runtime";
+
+const stop = hydrate(document.body, { actions: { "team.join": (form) => api.join(form) } });[/code]
+[table]
+  [tr][th]Component[/th][th]Without the runtime[/th][th]With it[/th][/tr]
+  [tr][td][icode][button action][/icode], [icode][form action][/icode], [icode][field action][/icode][/td][td]Buttons and forms do nothing.[/td][td]Call your actions.[/td][/tr]
+  [tr][td][icode][tabs][/icode][/td][td]The first tab shows.[/td][td]Tabs switch.[/td][/tr]
+  [tr][td][url=/docs/modal/][icode][modal][/icode][/url][/td][td]Opens and closes in current browsers.[/td][td]Also opens in older ones.[/td][/tr]
+  [tr][td][icode][copy][/icode][/td][td]Shows the text, to select by hand.[/td][td]Copies on click.[/td][/tr]
+  [tr][td][url=/docs/data/][icode][time format][/icode][/url][/td][td]Your text.[/td][td]The reader's language and time zone.[/td][/tr]
+  [tr][td][icode][pagination action][/icode][/td][td]Nothing (use [icode]href[/icode] instead).[/td][td]Calls your action with the page.[/td][/tr]
+  [tr][td][icode][countdown][/icode][/td][td]The date.[/td][td]How much is left, each second.[/td][/tr]
+[/table]
+
+[h2]Copy[/h2]
+[p][icode][copy][/icode] is a button that copies a text: an invite command, a code, a link. Its content is shown and copied; to copy something else, give [icode]value[/icode]. After copying it shows a check mark and [icode]done[/icode] as its tooltip for a moment.[/p]
+[code=bbx-live][copy]!mp invite Northwind[/copy] [copy value="https://example.com/r/42" label="Copy link" done="Link copied"]Invite link[/copy][/code]
+[!-- props: copy --]
+
+[h2]Tooltips[/h2]
+[p][icode][tooltip][/icode] explains a word when the pointer or the focus is on it. It is CSS: no runtime.[/p]
+[code=bbx-live]Seeded by [tooltip="Points per match"]PPP[/tooltip].[/code]
+[!-- props: tooltip --]

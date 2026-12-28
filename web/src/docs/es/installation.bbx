@@ -1,0 +1,63 @@
+[p]bbxlang es un lenguaje, y de pintarlo se encarga un renderizador. [icode]bbxlang[/icode] es el lenguaje: parser, validador, linter, formateador, línea de comandos y un árbol de vista que no depende de ninguna plataforma. [icode]@bbxlang/html[/icode] lo renderiza como HTML seguro. Los dos existen para JavaScript y TypeScript (compilados a WebAssembly) y como crates de Rust, con el mismo motor y el mismo resultado.[/p]
+
+[h2]JavaScript y TypeScript[/h2]
+[code=sh]npm install @bbxlang/html[/code]
+[p]Los paquetes funcionan en Node.js, Deno, Bun y navegadores modernos. Incluyen los tipos.[/p]
+[code=ts]import { compile } from "@bbxlang/html";
+import { hydrate } from "@bbxlang/html/runtime";
+import "@bbxlang/html/bbxlang.css"; // tema por defecto, opcional
+
+const template = compile(source); // lanza BbxError si hay errores de sintaxis
+el.innerHTML = template.render({ user: { name: "Ada" } });
+
+// Conecta botones, formularios y pestañas.
+hydrate(el, {
+  actions: {
+    "cart.add": (id) => cart.add(id),
+  },
+});[/code]
+
+[h3]Elige un paquete[/h3]
+[p]Importa solo lo que uses. Cada paquete tiene su propio módulo WebAssembly, y [icode]@bbxlang/html[/icode] incluye el lenguaje, así que renderizar carga uno solo. Únicamente un editor con vista previa necesita los dos.[/p]
+[table]
+  [tr][th]Import[/th][th]Qué incluye[/th][th align=right]Tamaño (gzip)[/th][/tr]
+  [tr][td][icode]bbxlang[/icode][/td][td]El lenguaje: [icode]check[/icode], [icode]lint[/icode], [icode]fix[/icode], [icode]format[/icode], [icode]parse[/icode], [icode]renderText[/icode], [icode]renderTree[/icode] y el catálogo de componentes.[/td][td align=right]~240 KB[/td][/tr]
+  [tr][td][icode]@bbxlang/html[/icode][/td][td][icode]compile[/icode], [icode]render[/icode], [icode]highlight[/icode], [icode]renderText[/icode] y [icode]renderTree[/icode].[/td][td align=right]~285 KB[/td][/tr]
+  [tr][td][icode]@bbxlang/html/runtime[/icode][/td][td]Solo [icode]hydrate[/icode], para acciones y pestañas. Sin WebAssembly.[/td][td align=right]< 3 KB[/td][/tr]
+  [tr][td][icode]@bbxlang/react[/icode][/td][td][url=/es/docs/react/]Componentes de React[/url] para la vista de [icode]@bbxlang/html[/icode]. Sin WebAssembly.[/td][td align=right]< 5 KB[/td][/tr]
+[/table]
+[alert type=info title="Renderiza en el servidor, hidrata en el navegador"]Si renderizas en el servidor, el navegador solo necesita [icode]@bbxlang/html/runtime[/icode]. Tus usuarios descargan menos de 3 KB de JavaScript.[/alert]
+
+[h2]Rust[/h2]
+[code=sh]cargo add bbxlang bbxlang-html[/code]
+[code=rust]let template = bbxlang_html::compile(source)?;
+let html = template.render(&serde_json::json!({ "user": { "name": "Ada" } }));
+
+let problems = bbxlang::lint(source, &bbxlang::LintOptions::default());
+let pretty = bbxlang::format(source)?;[/code]
+[p]El validador, el linter y el formateador son features de Cargo ([icode]check[/icode], [icode]lint[/icode] y [icode]fmt[/icode]), todas activas por defecto. Para solo renderizar:[/p]
+[code=toml]bbxlang-html = { version = "0.8", default-features = false }  # parse + render
+bbxlang-html = "0.8"                                          # + check
+bbxlang = "0.8"                                               # check, lint and format[/code]
+
+[h2]Línea de comandos[/h2]
+[p]No hace falta instalar nada: [icode]npx[/icode] la descarga la primera vez.[/p]
+[code=sh]npx bbxlang check posts/                    # errores y avisos
+npx bbxlang lint posts/ --fix               # reglas del linter, con autocorrección
+npx bbxlang fmt posts/                      # formatea en el sitio (--check para CI)
+npx bbxlang render post.bbx --data data.json --text[/code]
+[p]El HTML lo escribe [icode]@bbxlang/html[/icode]: con él instalado en tu proyecto, [icode]npx bbxlang render post.bbx[/icode] imprime el HTML.[/p]
+
+[h2]Tu primera plantilla[/h2]
+[p]Crea [icode]hola.bbx[/icode]:[/p]
+[code=bbx-live][h3]Hola, {{user.name}}[/h3]
+[if {{user.isAdmin}}]
+  [badge type=success]Admin[/badge]
+[/if]
+Tienes [b]{{cart.count}}[/b] productos en el carrito.[/code]
+[p]Y [icode]data.json[/icode]:[/p]
+[code=json]{ "user": { "name": "Ada", "isAdmin": true }, "cart": { "count": 3 } }[/code]
+[p]Renderízala con [icode]npx bbxlang render hola.bbx --data data.json[/icode], o abre el [url=/es/playground/]playground[/url] y pega ambos.[/p]
+
+[h2]Soporte para editores[/h2]
+[p]El repositorio incluye una extensión de VS Code con resaltado de sintaxis para archivos [icode].bbx[/icode] en [icode]editors/vscode[/icode]. Los editores web pueden usar [icode]parse[/icode], [icode]lint[/icode] y [icode]components[/icode] del paquete de npm para diagnósticos y autocompletado en vivo, que es justo lo que hace el playground.[/p]

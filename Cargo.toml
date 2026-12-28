@@ -1,0 +1,55 @@
+[workspace]
+resolver = "3"
+members = ["crates/bbxlang", "crates/bbxlang-html", "crates/wasm"]
+
+# Every crate and npm package shares one version (`node scripts/version.mjs`).
+[workspace.package]
+version = "0.8.0"
+edition = "2024"
+rust-version = "1.85"
+license = "MIT"
+authors = ["Lehenna", "bbxlang contributors"]
+repository = "https://github.com/Lehenna/bbxlang"
+homepage = "https://lehenna.github.io/bbxlang/"
+
+[workspace.dependencies]
+bbxlang = { path = "crates/bbxlang", version = "0.8.0", default-features = false }
+bbxlang-html = { path = "crates/bbxlang-html", version = "0.8.0", default-features = false }
+criterion = { version = "0.8.2", default-features = false }
+memchr = "2.8.4"
+proptest = "1.12.0"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+taffy = "0.17.0"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+module_name_repetitions = "allow"
+must_use_candidate = "allow"
+missing_errors_doc = "allow"
+missing_panics_doc = "allow"
+too_many_lines = "allow"
+cast_possible_truncation = "allow"
+cast_precision_loss = "allow"
+cast_sign_loss = "allow"
+cast_possible_wrap = "allow"
+struct_excessive_bools = "allow"
+match_same_arms = "allow"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
+
+# The npm packages: `cargo build -p bbxlang-wasm --profile wasm --target wasm32-unknown-unknown`
+[profile.wasm]
+inherits = "release"
+opt-level = "z"
+panic = "abort"
+# wasm-bindgen strips the module itself (`--remove-name-section`) and needs
+# the `target_features` section that `strip` would remove.
+strip = false

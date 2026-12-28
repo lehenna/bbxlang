@@ -1,0 +1,23 @@
+{
+  "cup": {
+    "name": "Winter Cup",
+    "lead": "Eight teams, four weekends and one trophy",
+    "image": "https://picsum.photos/seed/winter/1200/600",
+    "status": "Open",
+    "region": "",
+    "opens": "2026-12-01T18:00:00Z",
+    "closes": "2027-01-21T18:00:00Z"
+  },
+  "teams": [
+    { "id": 1, "name": "Red", "sub": "Captain: Ana", "image": "https://picsum.photos/seed/red/80", "flag": "MX", "badge": "Seed 1", "points": 9, "games": 3 },
+    { "id": 2, "name": "Blue", "sub": "Captain: Bo", "flag": "JP", "points": 6, "games": 3 },
+    { "id": 3, "name": "Green", "points": 3, "games": 3 },
+    { "id": 4, "name": "Pink", "points": 1, "games": 3 },
+    { "id": 5, "name": "Gold", "points": 0, "games": 3 }
+  ],
+  "points": [
+    { "label": "Red", "value": 9 },
+    { "label": "Blue", "value": 6 },
+    { "label": "Green", "value": 3 }
+  ]
+}

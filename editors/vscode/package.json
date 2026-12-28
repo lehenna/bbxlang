@@ -1,0 +1,164 @@
+{
+  "name": "bbxlang-vscode",
+  "displayName": "bbxlang",
+  "description": "bbxlang (BBCode on steroids) for VS Code: highlighting with your own colors, diagnostics, formatting, fix all and tag completion.",
+  "version": "0.3.0",
+  "publisher": "bbxlang",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Lehenna/bbxlang.git",
+    "directory": "editors/vscode"
+  },
+  "icon": "icon.png",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Formatters",
+    "Linters"
+  ],
+  "keywords": [
+    "bbcode",
+    "bbxlang",
+    "bbx",
+    "markup",
+    "template"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onLanguage:bbx"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "bbx",
+        "aliases": [
+          "bbxlang",
+          "bbx"
+        ],
+        "extensions": [
+          ".bbx"
+        ],
+        "configuration": "./language-configuration.json",
+        "icon": {
+          "light": "./file-icon.svg",
+          "dark": "./file-icon.svg"
+        }
+      }
+    ],
+    "grammars": [
+      {
+        "language": "bbx",
+        "scopeName": "text.bbx",
+        "path": "./syntaxes/bbx.tmLanguage.json"
+      }
+    ],
+    "configuration": {
+      "title": "bbxlang",
+      "properties": {
+        "bbxlang.palette": {
+          "type": "string",
+          "enum": [
+            "theme",
+            "bbxlang"
+          ],
+          "enumDescriptions": [
+            "Colors from your VS Code color theme.",
+            "The bbxlang palette (lime on dark, green on light)."
+          ],
+          "default": "theme",
+          "markdownDescription": "Where `.bbx` colors come from. `bbxlang.colors` overrides single kinds in either case."
+        },
+        "bbxlang.colors": {
+          "type": "object",
+          "default": {},
+          "additionalProperties": false,
+          "markdownDescription": "Your own colors per kind of token, e.g. `{ \"tag\": \"#c6ff3d\", \"comment\": \"#6b7280\" }`.",
+          "properties": {
+            "punctuation": {
+              "type": "string",
+              "format": "color",
+              "markdownDescription": "`[`, `]`, `[/`, `/]`, `=`"
+            },
+            "tag": {
+              "type": "string",
+              "format": "color",
+              "markdownDescription": "Tag names: `b`, `card`"
+            },
+            "keyword": {
+              "type": "string",
+              "format": "color",
+              "markdownDescription": "Control tags: `if`, `elseif`, `else`, `each`, `empty`"
+            },
+            "attribute": {
+              "type": "string",
+              "format": "color",
+              "markdownDescription": "Attribute names"
+            },
+            "string": {
+              "type": "string",
+              "format": "color",
+              "markdownDescription": "Attribute values"
+            },
+            "delimiter": {
+              "type": "string",
+              "format": "color",
+              "markdownDescription": "`{{` and `}}`"
+            },
+            "variable": {
+              "type": "string",
+              "format": "color",
+              "markdownDescription": "Paths in values: `user.name`"
+            },
+            "number": {
+              "type": "string",
+              "format": "color",
+              "markdownDescription": "Numbers in values"
+            },
+            "constant": {
+              "type": "string",
+              "format": "color",
+              "markdownDescription": "`true`, `false`, `null`"
+            },
+            "operator": {
+              "type": "string",
+              "format": "color",
+              "markdownDescription": "`!`, `&&`, `==`, `<`…"
+            },
+            "comment": {
+              "type": "string",
+              "format": "color",
+              "markdownDescription": "`[!-- … --]`"
+            },
+            "escape": {
+              "type": "string",
+              "format": "color",
+              "markdownDescription": "`[[` and `]]`"
+            }
+          }
+        },
+        "bbxlang.lint.enable": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show errors and lint warnings while you type. Rules and actions come from bbxlang.config.json, like the CLI."
+        }
+      }
+    },
+    "configurationDefaults": {
+      "[bbx]": {
+        "editor.defaultFormatter": "bbxlang.bbxlang-vscode",
+        "editor.wordWrap": "on"
+      }
+    }
+  },
+  "scripts": {
+    "vendor": "node vendor.mjs",
+    "vscode:prepublish": "node vendor.mjs",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^3.6.0"
+  }
+}

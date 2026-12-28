@@ -1,0 +1,97 @@
+[p]Actions connect a page to your code. There is [b]one attribute[/b], [icode]action[/icode], and an optional [icode]value[/icode]. bbxlang never runs code by itself: it only marks which action an element calls, and your app decides what happens.[/p]
+
+[h2]Buttons[/h2]
+[code=bbx-live][button action=cart.add value={{products.0.id}}]Add to cart[/button]
+[button action=post.delete value=42 variant=danger]Delete post[/button][/code]
+[p]A button with [icode]action[/icode] calls it on click, with its [icode]value[/icode]. Without [icode]action[/icode], a button submits its form. [icode]variant[/icode] sets the look ([icode]primary[/icode], [icode]secondary[/icode], [icode]danger[/icode], [icode]ghost[/icode], [icode]link[/icode]), and [icode]disabled[/icode] turns it off.[/p]
+
+[h2]Forms[/h2]
+[code=bbx-live][form action=profile.update]
+  [field name=name label="Name" value={{user.name}} required]
+  [field name=email type=email label="Email" placeholder="ada@example.com" required]
+  [field name=plan type=select label="Plan" options="Free, Pro, Team"]
+  [field name=bio type=textarea label="Bio" rows=3]
+  [field name=terms type=checkbox label="I accept the terms" required]
+  [button]Save[/button]
+[/form][/code]
+[p]On submit, the form's action receives its data as an object, using each field's [icode]name[/icode] as the key: [icode]{ name, email, plan, bio, terms }[/icode]. While the action runs, the submit button is marked [icode]aria-busy[/icode].[/p]
+
+[h3]Fields[/h3]
+[p][icode][field][/icode] has no closing tag. Its [icode]type[/icode] is one of [icode]text[/icode] (default), [icode]email[/icode], [icode]number[/icode], [icode]password[/icode], [icode]textarea[/icode], [icode]select[/icode], [icode]checkbox[/icode], [icode]switch[/icode], [icode]checkboxes[/icode], [icode]radio[/icode], [icode]file[/icode], [icode]date[/icode], [icode]time[/icode], [icode]url[/icode], [icode]tel[/icode], [icode]search[/icode], [icode]color[/icode], [icode]range[/icode] or [icode]hidden[/icode].[/p]
+[table]
+  [tr][th]Attribute[/th][th]Description[/th][/tr]
+  [tr][td][icode]name[/icode] *[/td][td]Key of the value in the form data.[/td][/tr]
+  [tr][td][icode]label[/icode], [icode]placeholder[/icode][/td][td]Visible label and hint. The [icode]field-label[/icode] lint rule asks for at least one.[/td][/tr]
+  [tr][td][icode]value[/icode][/td][td]Initial value. Can be a [icode]{{value}}[/icode].[/td][/tr]
+  [tr][td][icode]options[/icode][/td][td]Choices for [icode]select[/icode] and [icode]radio[/icode]: [icode]"a, b, c"[/icode] or a list from your data.[/td][/tr]
+  [tr][td][icode]required[/icode], [icode]disabled[/icode][/td][td]Validation and state.[/td][/tr]
+  [tr][td][icode]min[/icode], [icode]max[/icode], [icode]step[/icode], [icode]rows[/icode][/td][td]Limits for numbers, ranges and dates; lines for a textarea.[/td][/tr]
+  [tr][td][icode]action[/icode][/td][td]Called with the new value whenever the field changes.[/td][/tr]
+[/table]
+[code=bbx-live][field name=q type=search placeholder="Search products…" action=search]
+[field name=size type=radio label="Size" options="S, M, L"]
+[field name=volume type=range label="Volume" min=0 max=10 value=7][/code]
+
+[h3]Several options, files and help[/h3]
+[code=bbx-live][form action=demo]
+  [field name=roles type=checkboxes label="I can play" options="Aim, Speed, Reading" value="Aim, Reading" help="As many as you want."]
+  [field name=logo type=file label=Logo accept="image/*"]
+  [field name=news type=switch label="Send me news" value=true]
+  [field name=mail label=Mail value=ada@ error="It is not an address."]
+[/form][/code]
+[p]The value of [icode]checkboxes[/icode], and of a [icode]select[/icode] with [icode]multiple[/icode], is a list. The one of [icode]file[/icode] is a [icode]File[/icode], which only a function in the browser can read. [icode]error[/icode] takes the place of [icode]help[/icode].[/p]
+[!-- props: field --]
+
+[h2]Filters[/h2]
+[p][icode][filters][/icode] is a form without an action: it opens the same page, or [icode]href[/icode], with its fields in the address ([icode]?q=…&region=…[/icode]). It works without JavaScript, and with [icode]onNavigate[/icode] your router opens it. Read the address where you make the data, and give it back as [icode]value[/icode].[/p]
+[code=bbx-live][filters clear=Reset submit=Search]
+  [field name=q type=search placeholder="Team or player"]
+  [field name=region type=select options="Europe, America, Asia" placeholder=All value={{user.nickname}}]
+[/filters][/code]
+[p]The option for all of them is the [icode]placeholder[/icode] of the [icode]select[/icode]: its value is empty.[/p]
+[!-- props: filters --]
+
+[h2]Wiring actions[/h2]
+[p]In the HTML, actions become plain attributes: [icode]data-bbx-action[/icode] and [icode]data-bbx-value[/icode]. The tiny runtime (under 3 KB) connects them to your functions, and also switches [icode][tabs][/icode]:[/p]
+[code=ts]import { hydrate } from "@bbxlang/html/runtime";
+
+const stop = hydrate(element, {
+  actions: {
+    "cart.add": (id) => cart.add(id),
+    "profile.update": async (data) => api.save(data), // the button is aria-busy until it settles
+    search: (q) => runSearch(q),
+  },
+  onError: (error) => console.error(error),
+});
+
+stop(); // removes every listener[/code]
+[table]
+  [tr][th]Element[/th][th]Called on[/th][th]Your function receives[/th][/tr]
+  [tr][td][icode][button action=…][/icode][/td][td]click[/td][td]its [icode]value[/icode][/td][/tr]
+  [tr][td][icode][form action=…][/icode][/td][td]submit[/td][td]the form data as an object[/td][/tr]
+  [tr][td][icode][field action=…][/icode][/td][td]change[/td][td]the field's new value[/td][/tr]
+[/table]
+[h3]In the browser, on a server and beyond[/h3]
+[p]The [icode]value[/icode] is the same everywhere, and it is always JSON. What comes after it depends on where the function runs:[/p]
+[table]
+  [tr][th]Where[/th][th]Second argument[/th][/tr]
+  [tr][td]Browser[/td][td]The event[/td][/tr]
+  [tr][td]Server[/td][td]Nothing[/td][/tr]
+  [tr][td]Another platform[/td][td]What its renderer says, or nothing[/td][/tr]
+[/table]
+[p]So what an action needs goes in its [icode]value[/icode]. If a server needs something of the event, take it in the browser and send only that:[/p]
+[code=ts]hydrate(element, {
+  actions: {
+    // runs on the server
+    save: (id, event) => saveOnServer(id, { quick: (event as MouseEvent).shiftKey }),
+  },
+});[/code]
+[p]Another platform, such as a phone, works the same: its router or its vibration are where your app writes the function, and the document does not change.[/p]
+[p]Using React, Vue, Svelte, or no JavaScript at all? Read the [icode]data-bbx-*[/icode] attributes yourself. That is the whole contract.[/p]
+
+[h2]Action names are plain text[/h2]
+[p]An action is always written literally in the source, never as a [icode]{{value}}[/icode]. Writing [icode]action={{x}}[/icode] is an error ([icode]BBX208[/icode]). This guarantees that data can choose [i]what value[/i] is sent, but never [i]which function[/i] runs, and that reading a template tells you everything it can do.[/p]
+[p]Give the checker the list of actions your app supports, and any other name becomes an error, with a suggestion:[/p]
+[code=ts]check(source, { actions: ["cart.add", "profile.update", "search"] });
+// error: unknown action `cart.ad`, did you mean `cart.add`? [BBX207][/code]
+[alert type=warning title="Validate on the server"]bbxlang tells your code which action was triggered and with what value. Treat that value like any other user input, and validate it before acting on it.[/alert]

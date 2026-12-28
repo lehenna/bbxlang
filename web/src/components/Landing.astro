@@ -1,0 +1,872 @@
+---
+import { lint } from "bbxlang";
+import { render } from "@bbxlang/html";
+import "@bbxlang/html/bbxlang.css";
+import Base from "../layouts/Base.astro";
+import Logo from "./Logo.astro";
+import Nav from "./Nav.astro";
+import Footer from "./Footer.astro";
+import CodeTabs from "./CodeTabs.astro";
+import Icon from "./Icon.astro";
+import { highlight } from "../lib/highlight";
+import { localePath, t, type Lang } from "../i18n/ui";
+import { REPO, withBase } from "../site";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const s = t(lang);
+const es = lang === "es";
+const docs = (p = "") => localePath(lang, `/docs/${p}`);
+
+// ── Examples: rendered by the real engine at build time ────────────────
+const products = es
+  ? [
+      { id: 1, name: "Cuaderno", price: 12, image: "/demo/notebook.svg", description: "A5, hojas punteadas." },
+      { id: 2, name: "Auriculares", price: 59, image: "/demo/headphones.svg", description: "Inalámbricos, 30 h de batería." },
+    ]
+  : [
+      { id: 1, name: "Notebook", price: 12, image: "/demo/notebook.svg", description: "A5, dotted pages." },
+      { id: 2, name: "Headphones", price: 59, image: "/demo/headphones.svg", description: "Wireless, 30 hours of battery." },
+    ];
+const data = { user: { name: "Ada", isAdmin: true }, cart: { count: 3, total: 54 }, products, tasks: es ? ["Analizar", "Validar", "Renderizar"] : ["Parse", "Check", "Render"] };
+
+const heroCode = es
+  ? `[h3]Hola, {{user.name}}[/h3]
+Tienes [b]{{cart.count}}[/b] productos en el carrito.
+
+[if {{cart.total >= 50}}]
+  [alert type=success]¡Envío gratis desbloqueado![/alert]
+[/if]
+
+[grid cols=2 gap=sm]
+  [each {{products}} as=p]
+    [card title={{p.name}} image={{p.image}}]
+      {{p.description}}
+      [button action=cart.add value={{p.id}}]Añadir · {{p.price}} €[/button]
+    [/card]
+  [/each]
+[/grid]`
+  : `[h3]Hello, {{user.name}}[/h3]
+You have [b]{{cart.count}}[/b] items in your cart.
+
+[if {{cart.total >= 50}}]
+  [alert type=success]Free shipping unlocked![/alert]
+[/if]
+
+[grid cols=2 gap=sm]
+  [each {{products}} as=p]
+    [card title={{p.name}} image={{p.image}}]
+      {{p.description}}
+      [button action=cart.add value={{p.id}}]Add · {{p.price}} €[/button]
+    [/card]
+  [/each]
+[/grid]`;
+
+const tour = [
+  es
+    ? `[!-- El BBCode de siempre funciona tal cual --]
+[b]Negrita[/b], [i]cursiva[/i] y [url=https://example.com]enlaces[/url].
+
+[quote=Ada]La máquina podría componer música.[/quote]
+
+[list]
+[*] Sin nada que desaprender
+[*] Sin nada que migrar
+[/list]`
+    : `[!-- Classic BBCode works as is --]
+[b]Bold[/b], [i]italic[/i] and [url=https://example.com]links[/url].
+
+[quote=Ada]The engine might compose music.[/quote]
+
+[list]
+[*] Nothing to unlearn
+[*] Nothing to migrate
+[/list]`,
+  es
+    ? `Hola [b]{{user.name}}[/b], tienes {{cart.count}} productos.
+
+[!-- Los valores también funcionan en atributos --]
+[badge type=info]{{products.length}} en oferta[/badge]
+[badge]Primero: {{products.0.name}}[/badge]`
+    : `Hi [b]{{user.name}}[/b], you have {{cart.count}} items.
+
+[!-- Values work in attributes too --]
+[badge type=info]{{products.length}} on sale[/badge]
+[badge]First: {{products.0.name}}[/badge]`,
+  es
+    ? `[if {{user.isAdmin}}]
+  [alert type=warning title="Modo administrador"]Puedes editarlo todo.[/alert]
+[/if]
+
+[list=1]
+  [each {{tasks}} as=t]
+    [*] {{t}}
+  [empty]
+    [*] Nada pendiente
+  [/each]
+[/list]`
+    : `[if {{user.isAdmin}}]
+  [alert type=warning title="Admin mode"]You can edit everything.[/alert]
+[/if]
+
+[list=1]
+  [each {{tasks}} as=t]
+    [*] {{t}}
+  [empty]
+    [*] Nothing to do
+  [/each]
+[/list]`,
+  es
+    ? `[tabs]
+  [tab title="Producto"]
+    [card title={{products.0.name}}]
+      {{products.0.description}}
+      [button action=cart.add value=1]Añadir al carrito[/button]
+    [/card]
+  [/tab]
+  [tab title="Envío"]Gratis desde 50 €.[/tab]
+[/tabs]`
+    : `[tabs]
+  [tab title="Product"]
+    [card title={{products.0.name}}]
+      {{products.0.description}}
+      [button action=cart.add value=1]Add to cart[/button]
+    [/card]
+  [/tab]
+  [tab title="Shipping"]Free over 50 €.[/tab]
+[/tabs]`,
+];
+
+const steps = s.language.steps.map((st, i) => ({ ...st, code: highlight(tour[i]), out: withBase(render(tour[i], data)) }));
+const hero = { code: highlight(heroCode), out: withBase(render(heroCode, data)) };
+
+// ── Toolchain: real diagnostics from the linter ─────────────────────────
+const lintSrc = `[crad title="Hi"]\n  [img]https://example.com/a.png[/img]\n[/crad]\n[url=javascript:alert(1)]Free gift[/url]`;
+const lines = lintSrc.split("\n");
+const esc = (x: string) => x.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+const diags = lint(lintSrc, {});
+const terminal = [
+  `<span class="t-prompt">$</span> npx bbxlang lint post.bbx`,
+  ...diags.flatMap((d) => {
+    const { line, column } = d.range.start;
+    const width = Math.max(1, d.range.end.line === line ? d.range.end.column - column : 1);
+    return [
+      `<span class="t-dim">post.bbx:${line}:${column}</span> <span class="t-${d.severity}">${d.severity}</span> ${esc(d.message)} <span class="t-dim">[${d.code}]</span>`,
+      `<span class="t-dim">  │</span> ${esc(lines[line - 1])}`,
+      `<span class="t-dim">  │</span> ${" ".repeat(column - 1)}<span class="t-${d.severity}">${"^".repeat(width)}</span>`,
+      ...(d.hint ? [`<span class="t-dim">  └</span> <span class="t-hint">${esc(d.hint)}</span>`] : []),
+    ];
+  }),
+].join("\n");
+---
+
+<Base lang={lang}>
+  <Nav lang={lang} />
+
+  <main>
+    <!-- ── Hero ───────────────────────────────────────────── -->
+    <section class="hero glow-bg">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <span class="chip"><span class="dot"></span>{s.hero.chip}</span>
+          <Logo class="hero-logo" />
+          <h1>{s.hero.title}</h1>
+          <p class="lead">{s.hero.lead}</p>
+          <div class="cta">
+            <a class="btn btn-accent" href={docs()}><Icon name="book" />{s.hero.start}<Icon name="arrow" class="ic arrow" /></a>
+            <a class="btn btn-ghost" href={localePath(lang, "/playground/")}><Icon name="play" />{s.nav.playground}</a>
+          </div>
+          <button class="install" type="button" data-copy="npm install @bbxlang/html" aria-label={`${s.hero.copy}: npm install @bbxlang/html`}>
+            <span class="prompt">$</span> npm install @bbxlang/html
+            <span class="install-copy"><Icon name="copy" /><span data-copy-label={s.hero.copied}>{s.hero.copy}</span></span>
+          </button>
+        </div>
+
+        <div class="window">
+          <div class="window-bar">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="window-file"><Icon name="code" />{s.hero.file}</span>
+          </div>
+          <pre class="window-code"><code set:html={hero.code} /></pre>
+          <div class="window-out">
+            <span class="kicker"><Icon name="eye" />{s.hero.result}</span>
+            <div class="bbx-frame out" set:html={hero.out} />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 01 Philosophy ──────────────────────────────────── -->
+    <section class="section wrap" id="philosophy">
+      <header class="sec-head">
+        <span class="kicker"><b>01</b> / {s.philosophy.kicker}</span>
+        <span class="kicker meta">{s.philosophy.meta}</span>
+      </header>
+      <div class="split">
+        <div>
+          <h2>{s.philosophy.title}</h2>
+        </div>
+        <div>
+          <p class="sec-lead">{s.philosophy.lead}</p>
+          <a class="link" href={docs("philosophy/")}>{s.philosophy.more}<Icon name="arrow" class="ic arrow" /></a>
+        </div>
+      </div>
+      <div class="principles">
+        {
+          s.philosophy.items.map((p, i) => (
+            <article class="principle">
+              <div class="principle-top">
+                <span class="principle-icon">
+                  <Icon name={p.icon as "shield"} />
+                </span>
+                <span class="principle-n">{String(i + 1).padStart(2, "0")}</span>
+              </div>
+              <h3>{p.title}</h3>
+              <p>{p.text}</p>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- ── 02 Language ────────────────────────────────────── -->
+    <section class="section wrap" id="language">
+      <header class="sec-head">
+        <span class="kicker"><b>02</b> / {s.language.kicker}</span>
+        <span class="kicker meta">{s.language.meta}</span>
+      </header>
+      <div class="split">
+        <h2>{s.language.title}</h2>
+        <div>
+          <p class="sec-lead">{s.language.lead}</p>
+          <a class="link" href={docs("syntax/")}>{s.language.docs}<Icon name="arrow" class="ic arrow" /></a>
+        </div>
+      </div>
+
+      <div class="tour" data-tour>
+        <div class="tour-steps" role="tablist">
+          {
+            steps.map((st, i) => (
+              <button class="tour-step" role="tab" type="button" aria-selected={i === 0 ? "true" : "false"} data-step={i}>
+                <span class="tour-n">{String(i + 1).padStart(2, "0")}</span>
+                <span>
+                  <strong>{st.title}</strong>
+                  <small>{st.text}</small>
+                </span>
+              </button>
+            ))
+          }
+        </div>
+        {
+          steps.map((st, i) => (
+            <div class="tour-panel" role="tabpanel" data-panel={i} hidden={i !== 0}>
+              <pre class="tour-code"><code set:html={st.code} /></pre>
+              <div class="tour-out">
+                <span class="kicker">
+                  <Icon name="eye" />
+                  {s.hero.result}
+                </span>
+                <div class="bbx-frame out" set:html={st.out} />
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- ── 03 Tooling ─────────────────────────────────────── -->
+    <section class="section wrap" id="tooling">
+      <header class="sec-head">
+        <span class="kicker"><b>03</b> / {s.tooling.kicker}</span>
+        <span class="kicker meta">{s.tooling.meta}</span>
+      </header>
+      <div class="split">
+        <h2>{s.tooling.title}</h2>
+        <div>
+          <p class="sec-lead">{s.tooling.lead}</p>
+          <a class="link" href={docs("tooling/")}>{s.tooling.docs}<Icon name="arrow" class="ic arrow" /></a>
+        </div>
+      </div>
+      <div class="tooling">
+        <ul class="tools">
+          {
+            s.tooling.tools.map((tool) => (
+              <li>
+                <code>
+                  <Icon name="terminal" />
+                  bbxlang {tool.cmd}
+                </code>
+                <span>{tool.text}</span>
+              </li>
+            ))
+          }
+        </ul>
+        <pre class="terminal"><code set:html={terminal} /></pre>
+      </div>
+      <dl class="stats">
+        {
+          s.tooling.stats.map((st) => (
+            <div>
+              <dt>{st.label}</dt>
+              <dd>{st.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
+
+    <!-- ── 04 Install ─────────────────────────────────────── -->
+    <section class="section wrap" id="install">
+      <header class="sec-head">
+        <span class="kicker"><b>04</b> / {s.install.kicker}</span>
+        <span class="kicker meta">{s.install.meta}</span>
+      </header>
+      <div class="split">
+        <h2>{s.install.title}</h2>
+        <p class="sec-lead">{s.install.lead}</p>
+      </div>
+      <CodeTabs lang={lang} />
+    </section>
+
+    <!-- ── Closing ────────────────────────────────────────── -->
+    <section class="wrap closing">
+      <div class="closing-card glow-bg">
+        <h2>{s.closing.title}</h2>
+        <p>{s.closing.lead}</p>
+        <div class="cta">
+          <a class="btn btn-accent" href={localePath(lang, "/playground/")}><Icon name="play" />{s.closing.playground}</a>
+          <a class="btn btn-ghost" href={docs()}><Icon name="book" />{s.closing.docs}</a>
+          <a class="btn btn-ghost" href={REPO} target="_blank" rel="noopener"><Icon name="github" />GitHub<Icon name="external" class="ic arrow" /></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer lang={lang} />
+</Base>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>("[data-tour]")) {
+    const tabs = root.querySelectorAll<HTMLButtonElement>("[data-step]");
+    tabs.forEach((tab) =>
+      tab.addEventListener("click", () => {
+        tabs.forEach((x) => x.setAttribute("aria-selected", String(x === tab)));
+        root.querySelectorAll<HTMLElement>("[data-panel]").forEach((p) => (p.hidden = p.dataset.panel !== tab.dataset.step));
+      }),
+    );
+  }
+  // The rendered examples are static: hydrate tabs, and make actions show a tiny pulse instead of doing nothing.
+  import("@bbxlang/html/runtime").then(({ hydrate }) => {
+    for (const el of document.querySelectorAll<HTMLElement>(".bbx-frame")) {
+      hydrate(el, {
+        actions: new Proxy({}, { get: () => (_v: unknown, e?: Event) => (e?.currentTarget as HTMLElement | undefined)?.animate?.([{ transform: "scale(.94)" }, { transform: "none" }], 260) }),
+      });
+    }
+  });
+</script>
+
+<style>
+  /* ── Hero ─────────────────────────────────────── */
+  .hero {
+    border-bottom: 1px solid var(--line);
+    overflow: hidden;
+  }
+  .hero-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    align-items: start;
+    gap: 56px;
+    padding: 80px 0 96px;
+  }
+  .hero-copy {
+    padding-top: 24px;
+    animation: rise 0.7s var(--ease) both;
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-bg);
+  }
+  .hero :global(.hero-logo) {
+    display: block;
+    width: min(200px, 48vw);
+    height: auto;
+    margin: 32px 0 28px;
+    color: var(--fg);
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(40px, 6vw, 68px);
+    line-height: 1.02;
+    font-weight: 800;
+    letter-spacing: -0.045em;
+  }
+  .lead {
+    max-width: 540px;
+    margin: 22px 0 0;
+    font-size: clamp(16px, 1.6vw, 18px);
+    color: var(--muted);
+  }
+  .cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 32px;
+  }
+  .install {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
+    padding: 8px 8px 8px 16px;
+    border: 1px dashed var(--line-2);
+    border-radius: 12px;
+    background: var(--surface);
+    color: var(--fg-2);
+    font: 500 14px var(--mono);
+    cursor: pointer;
+  }
+  .install:hover {
+    border-style: solid;
+  }
+  .prompt {
+    color: var(--accent);
+  }
+  .install-copy {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: 8px;
+    padding: 5px 10px;
+    border-radius: 8px;
+    background: var(--bg-2);
+    font: 600 12px var(--sans);
+    color: var(--muted);
+  }
+  .install-copy :global(.ic) {
+    width: 13px;
+    height: 13px;
+  }
+  .install[data-done] .install-copy {
+    color: var(--accent);
+  }
+
+  /* The editor window */
+  .window {
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    animation: rise 0.8s 0.1s var(--ease) both;
+  }
+  .window-bar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    height: 44px;
+    padding: 0 16px;
+    background: var(--code-bg);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+  .dots {
+    display: flex;
+    gap: 6px;
+  }
+  .dots i {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #334155;
+  }
+  .window-file {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font: 500 12px var(--mono);
+    color: #94a3b8;
+  }
+  .window-code {
+    margin: 0;
+    padding: 18px 20px;
+    background: var(--code-bg);
+    color: var(--code-fg);
+    font-size: 12.5px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+  }
+  .window-out {
+    padding: 16px 20px 20px;
+  }
+  .window-out .kicker,
+  .tour-out .kicker {
+    margin-bottom: 12px;
+  }
+  .kicker :global(.ic) {
+    width: 14px;
+    height: 14px;
+  }
+  .out {
+    padding: 4px 2px;
+    font-size: 14px;
+    line-height: 1.55;
+    background: transparent;
+  }
+  .out :global(.bbx-card__image) {
+    aspect-ratio: 5 / 3;
+    object-fit: cover;
+  }
+
+  /* ── Sections ─────────────────────────────────── */
+  .section {
+    padding: 112px 0 0;
+  }
+  .sec-head {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 36px;
+  }
+  .sec-head::after {
+    content: "";
+    order: 1;
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+  .sec-head .meta {
+    order: 2;
+    color: var(--muted-2);
+  }
+  .split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px 64px;
+    align-items: start;
+    margin-bottom: 48px;
+  }
+  h2 {
+    margin: 0;
+    font-size: clamp(30px, 4vw, 46px);
+    line-height: 1.08;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+  .sec-lead {
+    margin: 0 0 18px;
+    font-size: 17px;
+    color: var(--muted);
+  }
+  h3 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+
+  /* Principles */
+  .principles {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .principle {
+    padding: 24px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    transition:
+      border-color 0.25s,
+      transform 0.35s var(--ease);
+  }
+  .principle:hover {
+    border-color: var(--line-2);
+    transform: translateY(-2px);
+  }
+  .principle-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+  .principle-icon {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: var(--accent-bg);
+    color: var(--accent);
+  }
+  :global(:root:not([data-theme="dark"])) .principle-icon {
+    color: #3f6212;
+  }
+  .principle-icon :global(.ic) {
+    width: 20px;
+    height: 20px;
+  }
+  .principle-n {
+    font: 600 12px var(--mono);
+    color: var(--muted-2);
+  }
+  .principle p {
+    margin: 8px 0 0;
+    font-size: 15px;
+    color: var(--muted);
+  }
+
+  /* Tour */
+  .tour {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    gap: 16px;
+  }
+  .tour-steps {
+    display: grid;
+    align-content: start;
+    gap: 8px;
+  }
+  .tour-step {
+    appearance: none;
+    display: flex;
+    gap: 14px;
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface);
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition:
+      border-color 0.2s,
+      background-color 0.2s;
+  }
+  .tour-step:hover {
+    border-color: var(--line-2);
+  }
+  .tour-step[aria-selected="true"] {
+    border-color: var(--fg);
+    box-shadow: var(--shadow);
+  }
+  .tour-n {
+    font: 700 12px/22px var(--mono);
+    color: var(--muted-2);
+  }
+  .tour-step[aria-selected="true"] .tour-n {
+    color: var(--accent);
+  }
+  .tour-step strong {
+    display: block;
+    font-size: 15px;
+  }
+  .tour-step small {
+    display: block;
+    margin-top: 2px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .tour-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--surface);
+    min-height: 340px;
+  }
+  .tour-panel[hidden] {
+    display: none;
+  }
+  .tour-code {
+    margin: 0;
+    padding: 22px;
+    background: var(--code-bg);
+    color: var(--code-fg);
+    font-size: 13px;
+    line-height: 1.75;
+    overflow-x: auto;
+    white-space: pre-wrap;
+  }
+  .tour-out {
+    padding: 22px;
+  }
+
+  /* Tooling */
+  .tooling {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 16px;
+  }
+  .tools {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .tools li {
+    display: grid;
+    gap: 6px;
+    padding: 16px 18px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface);
+  }
+  .tools code {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .tools code :global(.ic) {
+    width: 15px;
+    height: 15px;
+    color: var(--accent);
+  }
+  .tools span {
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .terminal {
+    margin: 0;
+    padding: 22px;
+    border-radius: var(--radius);
+    background: var(--code-bg);
+    color: var(--code-fg);
+    font-size: 12.5px;
+    line-height: 1.8;
+    overflow-x: auto;
+    border: 1px solid var(--line);
+  }
+  .terminal :global(.t-prompt) {
+    color: var(--tk-expr);
+  }
+  .terminal :global(.t-dim) {
+    color: #64748b;
+  }
+  .terminal :global(.t-error) {
+    color: #f87171;
+    font-weight: 700;
+  }
+  .terminal :global(.t-warning) {
+    color: #fbbf24;
+    font-weight: 700;
+  }
+  .terminal :global(.t-info),
+  .terminal :global(.t-hint) {
+    color: #93c5fd;
+  }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    margin: 16px 0 0;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+  .stats div {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 4px;
+    padding: 22px 24px;
+  }
+  .stats div + div {
+    border-left: 1px solid var(--line);
+  }
+  .stats dd {
+    margin: 0;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+  .stats dt {
+    font: 600 11px var(--mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* Closing */
+  .closing {
+    padding: 112px 0;
+  }
+  .closing-card {
+    display: grid;
+    justify-items: center;
+    padding: 72px 24px;
+    border: 1px solid var(--line);
+    border-radius: 28px;
+    background-color: var(--surface);
+    text-align: center;
+  }
+  .closing-card p {
+    margin: 14px 0 0;
+    font-size: 17px;
+    color: var(--muted);
+  }
+  .closing-card .cta {
+    justify-content: center;
+  }
+
+  @media (max-width: 960px) {
+    .hero-inner,
+    .split,
+    .tooling {
+      grid-template-columns: 1fr;
+    }
+    .hero-inner {
+      padding: 56px 0 72px;
+      gap: 40px;
+    }
+    .principles {
+      grid-template-columns: 1fr 1fr;
+    }
+    .tour {
+      grid-template-columns: 1fr;
+    }
+    .tour-steps {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .tour-step small {
+      display: none;
+    }
+    .stats {
+      grid-template-columns: 1fr 1fr;
+    }
+    .stats div:nth-child(3) {
+      border-left: 0;
+    }
+    .stats div:nth-child(n + 3) {
+      border-top: 1px solid var(--line);
+    }
+  }
+  @media (max-width: 640px) {
+    .principles,
+    .tour-panel {
+      grid-template-columns: 1fr;
+    }
+    .tour-steps {
+      grid-template-columns: 1fr 1fr;
+    }
+    .section {
+      padding-top: 80px;
+    }
+    .sec-head .meta {
+      display: none;
+    }
+  }
+</style>

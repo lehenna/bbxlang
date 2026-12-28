@@ -1,0 +1,156 @@
+[p]El mismo motor que renderiza bbxlang también lo entiende. Validar, revisar, corregir y formatear están disponibles en Rust, en JavaScript y en la línea de comandos, y todos informan los mismos diagnósticos.[/p]
+[table]
+  [tr][th][/th][th]Rust[/th][th]JavaScript[/th][th]CLI[/th][/tr]
+  [tr][td]Renderizar[/td][td][icode]compile[/icode], [icode]render[/icode], [icode]render_text[/icode][/td][td][icode]compile[/icode], [icode]render[/icode], [icode]renderText[/icode][/td][td][icode]bbxlang render[/icode][/td][/tr]
+  [tr][td]Validar[/td][td][icode]check[/icode][/td][td][icode]check[/icode][/td][td][icode]bbxlang check[/icode][/td][/tr]
+  [tr][td]Revisar[/td][td][icode]lint[/icode], [icode]fix[/icode][/td][td][icode]lint[/icode], [icode]fix[/icode][/td][td][icode]bbxlang lint [--fix][/icode][/td][/tr]
+  [tr][td]Formatear[/td][td][icode]format[/icode][/td][td][icode]format[/icode][/td][td][icode]bbxlang fmt [--check][/icode][/td][/tr]
+  [tr][td]Árbol sintáctico[/td][td][icode]parse[/icode][/td][td][icode]parse[/icode][/td][td][icode]bbxlang ast[/icode][/td][/tr]
+[/table]
+
+[h2]Diagnósticos[/h2]
+[p]Cada problema tiene un código, una severidad ([icode]error[/icode], [icode]warning[/icode], [icode]info[/icode] o [icode]hint[/icode]), un mensaje, una pista y una corrección opcionales, y una posición. Líneas y columnas empiezan en 1, y las columnas cuentan unidades UTF-16, como los editores.[/p]
+[code=txt]post.bbx:1:2 warning unknown tag `[crad]` [BBX201]
+  │ [crad title="Hi"]
+  │  ^^^^
+  └ did you mean `card`?[/code]
+[p]Renderizar nunca falla, así que los diagnósticos son un paso aparte. [icode]compile[/icode] rechaza documentos con errores para que los notes pronto, mientras que [icode]render[/icode] es tolerante y siempre produce algo.[/p]
+
+[h3]Errores de sintaxis (BBX1xx)[/h3]
+[table]
+  [tr][th]Código[/th][th]Significado[/th][/tr]
+  [tr][td]BBX101[/td][td]A un valor entre comillas le falta la comilla de cierre.[/td][/tr]
+  [tr][td]BBX102[/td][td][icode]{{[/icode] sin [icode]}}[/icode].[/td][/tr]
+  [tr][td]BBX103[/td][td]Expresión inválida, como aritmética, [icode]?:[/icode], [icode]=[/icode] o una llamada a función.[/td][/tr]
+  [tr][td]BBX104[/td][td]Una etiqueta nunca se cierra.[/td][/tr]
+  [tr][td]BBX105[/td][td]Un cierre sin apertura, que se muestra como texto.[/td][/tr]
+  [tr][td]BBX106[/td][td]Atributo mal formado.[/td][/tr]
+  [tr][td]BBX107[/td][td][icode][!--[/icode] sin [icode]--][/icode].[/td][/tr]
+  [tr][td]BBX108[/td][td][icode][else][/icode], [icode][elseif][/icode] o [icode][empty][/icode] fuera de su [icode][if][/icode] o [icode][each][/icode].[/td][/tr]
+  [tr][td]BBX109[/td][td][icode][if][/icode], [icode][elseif][/icode] o [icode][each][/icode] sin [icode]{{valor}}[/icode].[/td][/tr]
+  [tr][td]BBX110[/td][td]Anidamiento de más de 128 niveles.[/td][/tr]
+  [tr][td]BBX111[/td][td][icode][tag[/icode] sin [icode]][/icode], que se muestra como texto (aviso).[/td][/tr]
+  [tr][td]BBX112[/td][td]El mismo atributo escrito dos veces.[/td][/tr]
+[/table]
+
+[h3]Validaciones (BBX2xx)[/h3]
+[table]
+  [tr][th]Código[/th][th]Significado[/th][/tr]
+  [tr][td]BBX201[/td][td]Etiqueta desconocida (aviso, con sugerencia).[/td][/tr]
+  [tr][td]BBX202[/td][td]Atributo desconocido.[/td][/tr]
+  [tr][td]BBX203[/td][td]Valor inválido: un color, longitud, número u opción incorrectos.[/td][/tr]
+  [tr][td]BBX204[/td][td]URL insegura, como [icode]javascript:[/icode].[/td][/tr]
+  [tr][td]BBX205[/td][td]Falta un atributo o contenido obligatorio.[/td][/tr]
+  [tr][td]BBX206[/td][td]Una etiqueta fuera de lugar, como [icode][tab][/icode] fuera de [icode][tabs][/icode].[/td][/tr]
+  [tr][td]BBX207[/td][td]Acción desconocida (solo si pasas [icode]actions[/icode]).[/td][/tr]
+  [tr][td]BBX208[/td][td][icode]action[/icode] debe ser texto literal, no un [icode]{{valor}}[/icode].[/td][/tr]
+  [tr][td]BBX209[/td][td]Ruta de datos desconocida (aviso, solo si pasas [icode]data[/icode] de muestra).[/td][/tr]
+  [tr][td]BBX301[/td][td][icode][component][/icode] o [icode][prop][/icode] inválido: un nombre sin [icode]-[/icode], una definición anidada, un [icode]enum[/icode] sin [icode]values[/icode], un valor por defecto del tipo equivocado, una prop reservada o con mayúsculas en un [icode]host[/icode].[/td][/tr]
+  [tr][td]BBX302[/td][td]Dos componentes con el mismo nombre.[/td][/tr]
+  [tr][td]BBX303[/td][td]Un componente se usa a sí mismo, directamente o a través de otros.[/td][/tr]
+  [tr][td]BBX304[/td][td]Un [icode]{{valor}}[/icode] dentro de un componente que no es una de sus props.[/td][/tr]
+  [tr][td]BBX305[/td][td]Un componente, o el documento, supera un límite de renderizado (32 componentes de profundidad o el presupuesto de expansión): una parte nunca se muestra.[/td][/tr]
+  [tr][td]BBX306[/td][td][icode]host[/icode] en un documento: solo las bibliotecas pueden definir [url=/es/docs/user-components/]componentes host[/url].[/td][/tr]
+[/table]
+[p]Cuéntale al validador lo que sabes para hacerlo más estricto:[/p]
+[code=ts]check(source, {
+  actions: ["cart.add", "profile.update"], // las acciones desconocidas son errores
+  data: sampleData,                        // las {{rutas}} desconocidas son avisos
+});[/code]
+
+[h2]Reglas del linter[/h2]
+[p][icode]lint[/icode] ejecuta [icode]check[/icode] más las reglas de abajo. Cada regla puede valer [icode]off[/icode], [icode]info[/icode], [icode]warn[/icode] o [icode]error[/icode]. Las marcadas con ✓ se corrigen solas.[/p]
+[table]
+  [tr][th]Regla[/th][th]Nivel[/th][th align=center]Corrige[/th][th]Qué revisa[/th][/tr]
+  [tr][td][icode]img-alt[/icode][/td][td]warn[/td][td align=center]✓[/td][td]Las imágenes necesitan texto [icode]alt[/icode] ([icode]alt=""[/icode] si son decorativas).[/td][/tr]
+  [tr][td][icode]empty-tag[/icode][/td][td]warn[/td][td align=center]✓[/td][td]Etiquetas de formato vacías, como [icode][b][/b][/icode].[/td][/tr]
+  [tr][td][icode]heading-order[/icode][/td][td]info[/td][td][/td][td]Los títulos no deberían saltarse niveles.[/td][/tr]
+  [tr][td][icode]duplicate-id[/icode][/td][td]warn[/td][td][/td][td]Cada [icode]id[/icode] debe ser único.[/td][/tr]
+  [tr][td][icode]button-text[/icode][/td][td]warn[/td][td][/td][td]Los botones necesitan texto visible.[/td][/tr]
+  [tr][td][icode]field-label[/icode][/td][td]warn[/td][td][/td][td]Los campos necesitan [icode]label[/icode] o al menos [icode]placeholder[/icode].[/td][/tr]
+  [tr][td][icode]max-depth[/icode][/td][td]warn[/td][td][/td][td]Más de 32 etiquetas anidadas.[/td][/tr]
+  [tr][td][icode]prefer-https[/icode][/td][td]info[/td][td align=center]✓[/td][td]Enlaces y multimedia deberían usar [icode]https://[/icode].[/td][/tr]
+  [tr][td][icode]html-nesting[/icode][/td][td]warn[/td][td][/td][td]Lo que HTML no permite y los navegadores mueven: bloques en [icode][p][/icode], enlaces dentro de enlaces, texto fuera de las celdas de una [icode][table][/icode].[/td][/tr]
+  [tr][td][icode]unused-style[/icode][/td][td]warn[/td][td][/td][td]Un estilo que nada usa.[/td][/tr]
+  [tr][td][icode]portable[/icode][/td][td]off[/td][td][/td][td][icode]class=[/icode], que solo funciona en la web.[/td][/tr]
+  [tr][td][icode]each-empty[/icode][/td][td]off[/td][td][/td][td][icode][each][/icode] sin [icode][empty][/icode].[/td][/tr]
+[/table]
+[code=ts]lint(source, { rules: { "img-alt": "error", "each-empty": "warn" } });
+const fixed = fix(source); // aplica todas las correcciones automáticas[/code]
+
+[h2]Formateador[/h2]
+[p][icode]format[/icode] indenta las etiquetas de bloque anidadas con dos espacios, escribe los nombres en minúsculas, quita espacios al final y deja como mucho una línea en blanco. El texto, los bloques [icode][code][/icode] y los comentarios se conservan tal cual. Es idempotente: formatear dos veces da el mismo resultado. Se niega a formatear un documento con errores de sintaxis, así que nunca empeora nada.[/p]
+
+[h2]CLI[/h2]
+[code=txt]bbxlang check  <archivos o carpetas…>            Errores y avisos
+bbxlang lint   <archivos o carpetas…> [--fix]    check + reglas del linter (y corregirlas)
+bbxlang fmt    <archivos o carpetas…> [--check]  Formatear (o solo comprobar el formato)
+bbxlang render <archivo> [--data data.json] [--classes classes.json] [--text | --tree]
+bbxlang ast    <archivo>                         Imprime el árbol sintáctico en JSON
+bbxlang deps   <archivo>                         Rutas de datos, raíces y acciones que necesita, en JSON
+bbxlang types  [archivos o carpetas…]            Props en TypeScript de los componentes host de tus bibliotecas[/code]
+[p]En las carpetas se buscan archivos [icode].bbx[/icode]. El código de salida es 1 si hay errores o si [icode]fmt --check[/icode] encuentra archivos sin formatear, lo que facilita usarlo en CI. Las opciones se leen de [icode]bbxlang.config.json[/icode] en la carpeta actual:[/p]
+[code=json]{ "actions": ["cart.add"], "rules": { "img-alt": "error" }, "data": "sample.json", "components": ["components/"] }[/code]
+[p][icode]check[/icode], [icode]lint[/icode], [icode]render[/icode] y [icode]deps[/icode] aceptan también [icode]--components <archivo o carpeta>[/icode] (repetible): bibliotecas de componentes que los documentos pueden usar. Los problemas propios de una biblioteca se informan una vez, con su ruta.[/p]
+
+[h2]Resaltado de sintaxis[/h2]
+[p]bbxlang trae su propio resaltador, como HTML en [icode]@bbxlang/html[/icode] y como tokens en [icode]bbxlang[/icode]. Sigue las reglas del parser, nunca falla con código a medio escribir, y es el que colorea cada bloque de este sitio, el editor del playground y la extensión de VS Code.[/p]
+[p]Los bloques [icode][code=bbx][/icode] se resaltan solos al renderizar un documento:[/p]
+[code=bbx][!-- Un comentario --]
+[if {{user.isMember}}]
+  [card title="Hola, {{user.name}}" image={{user.avatar}}]
+    [button action=cart.add value={{item.id}} disabled={{item.stock == 0}}]Añadir[/button]
+  [/card]
+[/if][/code]
+[p]En tus propias páginas, [icode]highlight()[/icode] devuelve HTML escapado con un [icode]span[/icode] por token, y [icode]tokens()[/icode] devuelve las piezas para editores y resaltadores propios:[/p]
+[code=ts]import { tokens } from "bbxlang";
+import { highlight } from "@bbxlang/html";
+
+const html = `<pre class="bbx-code"><code>${highlight(source)}</code></pre>`;
+// <span class="bbx-hl-punctuation">[</span><span class="bbx-hl-tag">b</span>…
+
+tokens("[b]{{x}}"); // [{ kind: "punctuation", start: 0, end: 1 }, { kind: "tag", … }, …][/code]
+[code=rust]let html = bbxlang_html::highlight(source);
+let tokens = bbxlang::tokens(source); // byte spans[/code]
+
+[h3]Tus propios colores[/h3]
+[p]Los colores son variables CSS de [icode]bbxlang.css[/icode], una por tipo de token, con valores para claro y oscuro. Cambia las que quieras:[/p]
+[code=css]:root {
+  --bbx-hl-tag: #c6ff3d;
+  --bbx-hl-keyword: #f0abfc;
+  --bbx-hl-attribute: #7dd3fc;
+  --bbx-hl-string: #fde68a;
+  --bbx-hl-delimiter: #a3e635;
+  --bbx-hl-comment: #5f6b62;
+}[/code]
+[p]Donde no hay hoja de estilos (correos, un README), pasa los colores y se escriben en línea. Los colores no válidos se descartan, como en todo bbxlang.[/p]
+[code=ts]highlight(source, { colors: { tag: "#c6ff3d", comment: "#5f6b62" } });
+// <span class="bbx-hl-tag" style="color:#c6ff3d">b</span>[/code]
+
+[h3]Tipos de token[/h3]
+[table]
+  [tr][th]Tipo[/th][th]Qué es[/th][/tr]
+  [tr][td][icode]punctuation[/icode][/td][td][icode][[/icode], [icode]][/icode], [icode][/[/icode], [icode]/][/icode] y [icode]=[/icode] en etiquetas[/td][/tr]
+  [tr][td][icode]tag[/icode][/td][td]Nombres de etiqueta: [icode]b[/icode], [icode]card[/icode], [icode]*[/icode][/td][/tr]
+  [tr][td][icode]keyword[/icode][/td][td]Etiquetas de control: [icode]if[/icode], [icode]elseif[/icode], [icode]else[/icode], [icode]each[/icode], [icode]empty[/icode][/td][/tr]
+  [tr][td][icode]attribute[/icode][/td][td]Nombres de atributo[/td][/tr]
+  [tr][td][icode]string[/icode][/td][td]Valores de atributo[/td][/tr]
+  [tr][td][icode]delimiter[/icode][/td][td][icode]{{[/icode] y [icode]}}[/icode][/td][/tr]
+  [tr][td][icode]variable[/icode][/td][td]Rutas en valores: [icode]user.name[/icode][/td][/tr]
+  [tr][td][icode]number[/icode][/td][td]Números en valores[/td][/tr]
+  [tr][td][icode]constant[/icode][/td][td][icode]true[/icode], [icode]false[/icode], [icode]null[/icode][/td][/tr]
+  [tr][td][icode]operator[/icode][/td][td][icode]![/icode], [icode]&&[/icode], [icode]==[/icode], [icode]<[/icode]…[/td][/tr]
+  [tr][td][icode]comment[/icode][/td][td][icode][!-- … --][/icode][/td][/tr]
+  [tr][td][icode]escape[/icode][/td][td][icode][[[/icode] y [icode]]][/icode][/td][/tr]
+[/table]
+[p]En la terminal, [icode]bbxlang highlight post.bbx[/icode] muestra un archivo con colores, y [icode]--html[/icode] imprime el HTML.[/p]
+
+[h2]Editores[/h2]
+[p][b]VS Code[/b]: la extensión de [icode]editors/vscode[/icode] usa este mismo motor. Resalta los archivos [icode].bbx[/icode], muestra errores y consejos mientras escribes, formatea con [icode]Shift+Alt+F[/icode], lo corrige todo desde la bombilla y completa etiquetas con su documentación.[/p]
+[p]Por defecto sigue tu tema de colores. Cambia a la paleta de bbxlang, o pon tus propios colores, en settings.json:[/p]
+[code=json]{
+  "bbxlang.palette": "bbxlang",
+  "bbxlang.colors": { "tag": "#c6ff3d", "comment": "#6b7280" }
+}[/code]
+[p]Para instalarla, compila el paquete de npm, ejecuta [icode]npm install && npm run package[/icode] en [icode]editors/vscode[/icode] e instala el [icode].vsix[/icode] ([i]Extensiones → … → Instalar desde VSIX[/i]).[/p]
+[p][b]Editores web[/b]: [icode]tokens()[/icode] colorea el texto, [icode]lint()[/icode] da diagnósticos con correcciones y [icode]components[/icode] da cada etiqueta y atributo para el autocompletado. El [url=/es/playground/]playground[/url] está hecho exactamente así, sobre CodeMirror.[/p]

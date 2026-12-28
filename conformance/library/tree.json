@@ -1,0 +1,1035 @@
+{
+  "version": 2,
+  "children": [
+    {
+      "type": "element",
+      "name": "page-header",
+      "props": {
+        "title": "Winter <Cup>",
+        "sub": "",
+        "image": "/cup.png",
+        "back": "/cups",
+        "back-label": "All cups"
+      },
+      "children": [
+        {
+          "type": "element",
+          "name": "button",
+          "props": {
+            "href": "/join",
+            "icon": "login",
+            "variant": "primary"
+          },
+          "children": [
+            {
+              "type": "text",
+              "value": "Join"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "element",
+      "name": "page-header",
+      "props": {
+        "title": "Minimal",
+        "back-label": "Back"
+      }
+    },
+    {
+      "type": "element",
+      "name": "hero",
+      "props": {
+        "title": "Winter <Cup>",
+        "sub": "Summer edition",
+        "image": "/cup.png",
+        "size": "lg"
+      },
+      "children": [
+        {
+          "type": "element",
+          "name": "button",
+          "props": {
+            "href": "/join",
+            "variant": "primary"
+          },
+          "children": [
+            {
+              "type": "text",
+              "value": "Join"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "element",
+      "name": "hero",
+      "props": {
+        "title": "Ready?",
+        "size": "sm"
+      }
+    },
+    {
+      "type": "element",
+      "name": "section-header",
+      "props": {
+        "title": "Teams",
+        "badge": "8",
+        "icon": "users"
+      }
+    },
+    {
+      "type": "element",
+      "name": "card",
+      "props": {
+        "title": "Staff",
+        "sub": "Who runs it",
+        "icon": "shield",
+        "badge": "Open",
+        "badge-type": "success"
+      },
+      "children": [
+        {
+          "type": "text",
+          "value": "Ana"
+        }
+      ]
+    },
+    {
+      "type": "element",
+      "name": "badge",
+      "props": {
+        "type": "success",
+        "variant": "solid",
+        "icon": "check"
+      },
+      "children": [
+        {
+          "type": "text",
+          "value": "Won"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "value": " "
+    },
+    {
+      "type": "element",
+      "name": "badge",
+      "props": {
+        "href": "/x",
+        "variant": "outline",
+        "type": "neutral"
+      },
+      "children": [
+        {
+          "type": "text",
+          "value": "Link"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "value": " "
+    },
+    {
+      "type": "element",
+      "name": "badge",
+      "props": {
+        "color": "#ff6600",
+        "type": "neutral"
+      },
+      "children": [
+        {
+          "type": "text",
+          "value": "Orange"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "value": " "
+    },
+    {
+      "type": "element",
+      "name": "empty-state",
+      "props": {
+        "title": "No matches yet",
+        "sub": "Come back soon",
+        "icon": "calendar"
+      },
+      "children": [
+        {
+          "type": "element",
+          "name": "button",
+          "props": {
+            "href": "/home",
+            "variant": "primary"
+          },
+          "children": [
+            {
+              "type": "text",
+              "value": "Home"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "element",
+      "name": "stats",
+      "props": {
+        "cols": 3
+      },
+      "children": [
+        {
+          "type": "element",
+          "name": "stat",
+          "props": {
+            "label": "Teams",
+            "value": "3",
+            "icon": "users"
+          }
+        },
+        {
+          "type": "element",
+          "name": "stat",
+          "props": {
+            "label": "Prize",
+            "value": "$500",
+            "sub": "+20%",
+            "trend": "up",
+            "href": "/prize"
+          }
+        }
+      ]
+    },
+    {
+      "type": "element",
+      "name": "facts",
+      "props": {
+        "direction": "vertical"
+      },
+      "children": [
+        {
+          "type": "element",
+          "name": "fact",
+          "props": {
+            "label": "Mode"
+          },
+          "children": [
+            {
+              "type": "text",
+              "value": "4v4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "element",
+      "name": "items",
+      "props": {
+        "variant": "lines"
+      },
+      "children": [
+        {
+          "type": "element",
+          "name": "item",
+          "key": "0:1.0",
+          "props": {
+            "title": "Red",
+            "sub": "Captain: Ana",
+            "image": "/red.png",
+            "href": "/t/1"
+          },
+          "children": [
+            {
+              "type": "element",
+              "name": "badge",
+              "props": {
+                "type": "neutral"
+              },
+              "children": [
+                {
+                  "type": "text",
+                  "value": "Seed 1"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "element",
+          "name": "item",
+          "key": "0:2.0",
+          "props": {
+            "title": "Blue",
+            "sub": "",
+            "href": "/t/2"
+          }
+        },
+        {
+          "type": "element",
+          "name": "item",
+          "key": "0:3.0",
+          "props": {
+            "title": "Green",
+            "sub": "",
+            "href": "/t/3"
+          }
+        }
+      ]
+    },
+    {
+      "type": "element",
+      "name": "timeline",
+      "children": [
+        {
+          "type": "element",
+          "name": "event",
+          "props": {
+            "title": "Sign-ups",
+            "time": "2026-12-21T18:00:00Z",
+            "status": "done"
+          },
+          "children": [
+            {
+              "type": "text",
+              "value": "Open to all"
+            }
+          ]
+        },
+        {
+          "type": "element",
+          "name": "event",
+          "props": {
+            "title": "Finals",
+            "time": "In March"
+          }
+        }
+      ]
+    },
+    {
+      "type": "element",
+      "name": "message",
+      "props": {
+        "author": "Ana",
+        "time": "2026-12-21",
+        "badge": "Host",
+        "side": "start",
+        "variant": "bubble"
+      },
+      "children": [
+        {
+          "type": "text",
+          "value": "Hi"
+        }
+      ]
+    },
+    {
+      "type": "element",
+      "name": "message",
+      "props": {
+        "author": "You",
+        "side": "end",
+        "variant": "bubble"
+      },
+      "children": [
+        {
+          "type": "text",
+          "value": "Hello"
+        }
+      ]
+    },
+    {
+      "type": "element",
+      "name": "message",
+      "props": {
+        "author": "Bo",
+        "variant": "plain",
+        "side": "start"
+      },
+      "children": [
+        {
+          "type": "text",
+          "value": "A comment"
+        }
+      ]
+    },
+    {
+      "type": "element",
+      "name": "accordion",
+      "children": [
+        {
+          "type": "element",
+          "name": "details",
+          "props": {
+            "title": "One",
+            "group": "faq",
+            "open": true
+          },
+          "children": [
+            {
+              "type": "text",
+              "value": "1"
+            }
+          ]
+        },
+        {
+          "type": "element",
+          "name": "details",
+          "props": {
+            "title": "Two",
+            "group": "faq"
+          },
+          "children": [
+            {
+              "type": "text",
+              "value": "2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "element",
+      "name": "progress",
+      "props": {
+        "value": 30,
+        "max": 60,
+        "label": "Slots",
+        "type": "primary"
+      }
+    },
+    {
+      "type": "element",
+      "name": "progress",
+      "props": {
+        "value": 5,
+        "text": "5 of 100",
+        "type": "success",
+        "max": 100
+      }
+    },
+    {
+      "type": "element",
+      "name": "feature",
+      "props": {
+        "title": "Fast",
+        "icon": "bolt",
+        "href": "/fast"
+      },
+      "children": [
+        {
+          "type": "text",
+          "value": "Very fast"
+        }
+      ]
+    },
+    {
+      "type": "element",
+      "name": "price-card",
+      "props": {
+        "title": "Pro",
+        "price": "$9",
+        "per": "month",
+        "badge": "Popular",
+        "featured": true
+      },
+      "children": [
+        {
+          "type": "element",
+          "name": "list",
+          "children": [
+            {
+              "type": "element",
+              "name": "*",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "All"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "element",
+      "name": "testimonial",
+      "props": {
+        "author": "Ana",
+        "sub": "Player"
+      },
+      "children": [
+        {
+          "type": "text",
+          "value": "Great cup"
+        }
+      ]
+    },
+    {
+      "type": "element",
+      "name": "twitch",
+      "props": {
+        "channel": "bbxlang"
+      }
+    },
+    {
+      "type": "text",
+      "value": " "
+    },
+    {
+      "type": "element",
+      "name": "icon",
+      "props": {
+        "name": "trophy"
+      }
+    },
+    {
+      "type": "text",
+      "value": " "
+    },
+    {
+      "type": "element",
+      "name": "icon",
+      "props": {
+        "name": "heart",
+        "label": "Loved",
+        "size": "2rem"
+      }
+    },
+    {
+      "type": "text",
+      "value": " "
+    },
+    {
+      "type": "element",
+      "name": "icon",
+      "props": {
+        "name": "nothing-like-this"
+      }
+    },
+    {
+      "type": "element",
+      "name": "file",
+      "props": {
+        "name": "Rules.pdf",
+        "href": "/rules.pdf",
+        "size": "2400000"
+      }
+    },
+    {
+      "type": "element",
+      "name": "file",
+      "props": {
+        "name": "Plain"
+      }
+    },
+    {
+      "type": "element",
+      "name": "track",
+      "props": {
+        "title": "Song",
+        "artist": "Band",
+        "image": "/cover.png",
+        "audio": "/a.mp3",
+        "badge": "NM1",
+        "href": "/song"
+      },
+      "children": [
+        {
+          "type": "element",
+          "name": "badge",
+          "props": {
+            "type": "neutral"
+          },
+          "children": [
+            {
+              "type": "text",
+              "value": "5.5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "element",
+      "name": "gallery",
+      "props": {
+        "cols": 2,
+        "ratio": "1/1"
+      },
+      "children": [
+        {
+          "type": "element",
+          "name": "img",
+          "props": {
+            "src": "/a.png"
+          }
+        }
+      ]
+    },
+    {
+      "type": "element",
+      "name": "carousel",
+      "props": {
+        "label": "Photos",
+        "size": "md"
+      },
+      "children": [
+        {
+          "type": "element",
+          "name": "img",
+          "props": {
+            "src": "/a.png"
+          }
+        }
+      ]
+    },
+    {
+      "type": "element",
+      "name": "logos",
+      "children": [
+        {
+          "type": "element",
+          "name": "logo",
+          "props": {
+            "image": "/l.png",
+            "name": "Sponsor",
+            "href": "https://example.com"
+          }
+        },
+        {
+          "type": "element",
+          "name": "logo",
+          "props": {
+            "name": "Friend"
+          }
+        }
+      ]
+    },
+    {
+      "type": "element",
+      "name": "filters",
+      "props": {
+        "href": "/teams",
+        "submit": "Search",
+        "clear": "Reset"
+      },
+      "children": [
+        {
+          "type": "element",
+          "name": "field",
+          "props": {
+            "name": "q",
+            "label": "Name",
+            "type": "text"
+          }
+        },
+        {
+          "type": "element",
+          "name": "field",
+          "props": {
+            "name": "r",
+            "type": "select",
+            "options": [
+              {
+                "value": "mx",
+                "label": "Mexico"
+              },
+              {
+                "value": "es",
+                "label": "Spain"
+              }
+            ],
+            "placeholder": "All",
+            "value": "es"
+          }
+        }
+      ]
+    },
+    {
+      "type": "element",
+      "name": "form",
+      "props": {
+        "action": "save"
+      },
+      "children": [
+        {
+          "type": "element",
+          "name": "field",
+          "props": {
+            "name": "mods",
+            "type": "checkboxes",
+            "label": "Mods",
+            "options": [
+              {
+                "value": "hd",
+                "label": "hd"
+              },
+              {
+                "value": "hr",
+                "label": "hr"
+              },
+              {
+                "value": "dt",
+                "label": "dt"
+              }
+            ],
+            "value": [
+              "hd",
+              "dt"
+            ],
+            "help": "As many as you want"
+          }
+        },
+        {
+          "type": "element",
+          "name": "field",
+          "props": {
+            "name": "logo",
+            "type": "file",
+            "accept": "image/*",
+            "label": "Logo"
+          }
+        },
+        {
+          "type": "element",
+          "name": "field",
+          "props": {
+            "name": "on",
+            "type": "switch",
+            "label": "On",
+            "value": true
+          }
+        },
+        {
+          "type": "element",
+          "name": "field",
+          "props": {
+            "name": "mail",
+            "label": "Mail",
+            "error": "Not an address",
+            "type": "text"
+          }
+        },
+        {
+          "type": "element",
+          "name": "button",
+          "props": {
+            "icon": "x",
+            "label": "Close",
+            "variant": "primary",
+            "type": "submit"
+          }
+        }
+      ]
+    },
+    {
+      "type": "element",
+      "name": "button-group",
+      "props": {
+        "label": "Actions"
+      },
+      "children": [
+        {
+          "type": "element",
+          "name": "button",
+          "props": {
+            "href": "/a",
+            "size": "sm",
+            "variant": "primary"
+          },
+          "children": [
+            {
+              "type": "text",
+              "value": "A"
+            }
+          ]
+        },
+        {
+          "type": "element",
+          "name": "button",
+          "props": {
+            "href": "/b",
+            "size": "lg",
+            "variant": "primary"
+          },
+          "children": [
+            {
+              "type": "text",
+              "value": "B"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "element",
+      "name": "menu",
+      "props": {
+        "label": "Views",
+        "variant": "tabs"
+      },
+      "children": [
+        {
+          "type": "element",
+          "name": "menu-item",
+          "props": {
+            "href": "/a",
+            "current": true,
+            "icon": "list"
+          },
+          "children": [
+            {
+              "type": "text",
+              "value": "List"
+            }
+          ]
+        },
+        {
+          "type": "element",
+          "name": "menu-item",
+          "props": {
+            "href": "/b",
+            "badge": "3"
+          },
+          "children": [
+            {
+              "type": "text",
+              "value": "Grid"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "element",
+      "name": "breadcrumbs",
+      "props": {
+        "label": "Breadcrumbs"
+      },
+      "children": [
+        {
+          "type": "element",
+          "name": "crumb",
+          "props": {
+            "href": "/"
+          },
+          "children": [
+            {
+              "type": "text",
+              "value": "Home"
+            }
+          ]
+        },
+        {
+          "type": "element",
+          "name": "crumb",
+          "children": [
+            {
+              "type": "text",
+              "value": "Here"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "element",
+      "name": "pagination",
+      "props": {
+        "page": 2,
+        "pages": 4,
+        "from": 21,
+        "to": 40,
+        "total": 64,
+        "href": "?p={page}",
+        "around": 1,
+        "label": "Pagination",
+        "prev-label": "Previous",
+        "next-label": "Next"
+      }
+    },
+    {
+      "type": "element",
+      "name": "pagination",
+      "props": {
+        "page": 1,
+        "pages": 1,
+        "from": 1,
+        "to": 3,
+        "total": 3,
+        "around": 1,
+        "label": "Pagination",
+        "prev-label": "Previous",
+        "next-label": "Next"
+      }
+    },
+    {
+      "type": "element",
+      "name": "matchup",
+      "props": {
+        "a": "Red",
+        "b": "Blue",
+        "a-score": "3",
+        "b-score": "1",
+        "a-flag": "MX",
+        "a-href": "/red",
+        "href": "/m/1",
+        "number": "1",
+        "title": "Finals",
+        "size": "lg",
+        "time": "2026-12-21T18:00:00Z"
+      },
+      "children": [
+        {
+          "type": "element",
+          "name": "badge",
+          "props": {
+            "type": "neutral"
+          },
+          "children": [
+            {
+              "type": "text",
+              "value": "Live"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "element",
+      "name": "matchup",
+      "props": {
+        "a": "Red",
+        "b-from": "Winner of #3"
+      }
+    },
+    {
+      "type": "element",
+      "name": "standings",
+      "props": {
+        "rows": [
+          {
+            "badge": "Seed 1",
+            "flag": "MX",
+            "id": 1,
+            "logo": "/red.png",
+            "name": "Red",
+            "points": 9,
+            "sub": "Captain: Ana"
+          },
+          {
+            "id": 2,
+            "name": "Blue",
+            "points": 6
+          },
+          {
+            "id": 3,
+            "logo": "javascript:x",
+            "name": "Green",
+            "points": 3
+          }
+        ],
+        "columns": [
+          {
+            "value": "points",
+            "label": "Pts"
+          }
+        ],
+        "zones": [
+          {
+            "value": "1",
+            "label": "To the final"
+          },
+          {
+            "value": "2-3",
+            "label": "To losers"
+          }
+        ],
+        "rank-label": "#",
+        "name-label": "Name"
+      }
+    },
+    {
+      "type": "element",
+      "name": "countdown",
+      "props": {
+        "to": "2026-12-21T18:00:00Z",
+        "done": "Started"
+      }
+    },
+    {
+      "type": "text",
+      "value": " "
+    },
+    {
+      "type": "element",
+      "name": "rating",
+      "props": {
+        "value": 4.5,
+        "label": "(12)",
+        "max": 5
+      }
+    },
+    {
+      "type": "text",
+      "value": " "
+    },
+    {
+      "type": "element",
+      "name": "tooltip",
+      "props": {
+        "text": "More about it"
+      },
+      "children": [
+        {
+          "type": "text",
+          "value": "term"
+        }
+      ]
+    },
+    {
+      "type": "element",
+      "name": "chart",
+      "props": {
+        "type": "donut",
+        "data": [
+          {
+            "label": "Ana",
+            "value": 10.0
+          },
+          {
+            "label": "Bo",
+            "value": 4.0
+          }
+        ]
+      }
+    },
+    {
+      "type": "element",
+      "name": "chart",
+      "props": {
+        "type": "ranking",
+        "data": [
+          {
+            "label": "Ana",
+            "value": 10.0
+          },
+          {
+            "label": "Bo",
+            "value": 4.0
+          }
+        ],
+        "title": "Top"
+      }
+    }
+  ]
+}

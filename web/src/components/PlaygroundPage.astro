@@ -1,0 +1,45 @@
+---
+import Base from "../layouts/Base.astro";
+import Playground from "../playground/Playground";
+import logo from "./logo-path.json";
+import { REPO } from "../site";
+import { localePath, switchLang, t, type Lang } from "../i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const s = t(lang);
+const other: Lang = lang === "en" ? "es" : "en";
+const links = {
+  home: localePath(lang, "/"),
+  docs: localePath(lang, "/docs/"),
+  other: switchLang(Astro.url.pathname, other),
+  otherLang: other,
+  repo: REPO,
+};
+---
+
+<Base lang={lang} title={`${s.playground.title} — bbxlang`} description={s.playground.meta}>
+  <Playground client:only="react" lang={lang} t={s.playground} nav={s.nav} links={links} logo={logo}>
+    <div slot="fallback" class="pg-boot">
+      <div class="pg-boot-bar"></div>
+    </div>
+  </Playground>
+</Base>
+
+<style is:global>
+  html,
+  body {
+    height: 100%;
+    overflow: hidden;
+  }
+  .pg-boot {
+    height: 100vh;
+    background: var(--bg);
+  }
+  .pg-boot-bar {
+    height: 52px;
+    border-bottom: 1px solid var(--line);
+  }
+</style>
