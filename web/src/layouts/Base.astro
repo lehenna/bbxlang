@@ -1,7 +1,9 @@
 ---
+import { ClientRouter } from "astro:transitions";
 import "../styles/global.css";
-import { LANGS, switchLang, t, type Lang } from "../i18n/ui";
+import { LANGS, switchLang, translator, type Lang } from "../i18n";
 import { url } from "../site";
+import { themeHead } from "../ui/head";
 
 interface Props {
   lang: Lang;
@@ -9,60 +11,42 @@ interface Props {
   description?: string;
 }
 const { lang, title: pageTitle, description: pageDesc } = Astro.props;
-const s = t(lang);
-const title = pageTitle ?? s.meta.title;
-const description = pageDesc ?? s.meta.description;
-const site = Astro.site ?? new URL("https://lehenna.github.io");
-const canonical = new URL(Astro.url.pathname, site).href;
+const t = translator(lang);
+const title = pageTitle ?? t("bbxlang — BBCode on steroids");
+const description =
+  pageDesc ??
+  t("bbxlang is a markup language for user content: every BBCode post is valid, plus values, logic, components and actions, rendered to safe HTML from one Rust core.");
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const alternates = LANGS.map((l) => ({ l, href: new URL(switchLang(Astro.url.pathname, l), Astro.site).href }));
 ---
 
 <!doctype html>
-<html lang={lang}>
+<html lang={lang} data-style="bbxlang">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    {LANGS.map((l) => <link rel="alternate" hreflang={l} href={new URL(switchLang(Astro.url.pathname, l), site).href} />)}
+    {alternates.map(({ l, href }) => <link rel="alternate" hreflang={l} href={href} />)}
     <link rel="icon" href={url("/favicon.svg")} type="image/svg+xml" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
     <meta property="og:locale" content={lang === "es" ? "es_ES" : "en_US"} />
     <meta name="twitter:card" content="summary" />
     <meta name="theme-color" content="#090a08" />
-    <script is:inline>
-      // Apply the saved or system theme before the first paint.
-      (() => {
-        let t = null;
-        try {
-          t = localStorage.getItem("bbx-theme");
-        } catch {}
-        if (t !== "light" && t !== "dark") t = "dark";
-        document.documentElement.dataset.theme = t;
-        // bbxlang components follow the site's theme, not the system's.
-        document.documentElement.dataset.bbxScheme = t;
-      })();
-    </script>
-    <slot name="head" />
+    <ClientRouter />
+    <script is:inline set:html={themeHead} />
   </head>
   <body>
+    <a class="sl-skip-link" href="#main">{t("Skip to content")}</a>
     <slot />
     <script>
-      // Theme toggle: any [data-theme-toggle] button flips the theme and remembers it.
-      const root = document.documentElement;
-      const apply = (theme: string) => {
-        root.dataset.theme = theme;
-        root.dataset.bbxScheme = theme;
-        try {
-          localStorage.setItem("bbx-theme", theme);
-        } catch {}
-        dispatchEvent(new CustomEvent("bbx-theme", { detail: theme }));
-      };
-      document.addEventListener("click", (e) => {
-        if ((e.target as Element).closest?.("[data-theme-toggle]")) apply(root.dataset.theme === "dark" ? "light" : "dark");
-      });
+      import { startUi } from "../ui/client";
+
+      startUi();
 
       // Copy buttons: [data-copy="text"] or [data-copy-from] (copies the nearest <pre>).
       document.addEventListener("click", async (e) => {

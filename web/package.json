@@ -6,7 +6,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "logo": "node scripts/logo.mjs"
+    "logo": "node scripts/logo.mjs",
+    "test": "node --test \"tests/*.test.mjs\""
   },
   "dependencies": {
     "@astrojs/react": "^7.1.10",
@@ -22,6 +23,11 @@
     "@fontsource-variable/jetbrains-mono": "^5.3.1",
     "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
     "@lezer/highlight": "^1.2.1",
+    "@sillarui/astro": "^1.5.0",
+    "@sillarui/core": "^1.5.0",
+    "@sillarui/preferences": "^1.5.0",
+    "@sillarui/react": "^1.5.0",
+    "@sillarui/styles": "^1.5.0",
     "astro": "^7.5.2",
     "bbxlang": "0.8.0",
     "react": "^19.0.0",

@@ -10,7 +10,7 @@
 import { components, lint } from "bbxlang";
 import { css, render, slots as slotsOf } from "@bbxlang/html";
 import type { ComponentInfo } from "bbxlang";
-import type { Lang } from "../i18n/ui";
+import { translator, type Lang } from "../i18n";
 import { highlightCode } from "./highlight";
 import { iconSvg } from "./icons";
 import { withBase } from "../site";
@@ -20,16 +20,16 @@ const sources = import.meta.glob<string>("../docs/*/*.bbx", { query: "?raw", imp
 
 /** Data available to every live example in the docs. */
 export function sampleData(lang: Lang) {
-  const es = lang === "es";
+  const t = translator(lang);
   return {
     user: { name: "Ada", isAdmin: true, isMember: true, nickname: "", banned: false },
-    cart: { count: 3, total: 54, items: [{ title: es ? "Cuaderno" : "Notebook" }] },
+    cart: { count: 3, total: 54, items: [{ title: t("Notebook") }] },
     products: [
-      { id: 1, name: es ? "Cuaderno" : "Notebook", price: 12, stock: 8, image: "/demo/notebook.svg", description: es ? "A5, hojas punteadas." : "A5, dotted pages." },
-      { id: 2, name: es ? "Lámpara de escritorio" : "Desk lamp", price: 39, stock: 0, image: "/demo/lamp.svg", description: es ? "Luz cálida, brazo ajustable." : "Warm light, adjustable arm." },
-      { id: 3, name: es ? "Auriculares" : "Headphones", price: 59, stock: 3, image: "/demo/headphones.svg", description: es ? "Inalámbricos, 30 h de batería." : "Wireless, 30 hours of battery." },
+      { id: 1, name: t("Notebook"), price: 12, stock: 8, image: "/demo/notebook.svg", description: t("A5, dotted pages.") },
+      { id: 2, name: t("Desk lamp"), price: 39, stock: 0, image: "/demo/lamp.svg", description: t("Warm light, adjustable arm.") },
+      { id: 3, name: t("Headphones"), price: 59, stock: 3, image: "/demo/headphones.svg", description: t("Wireless, 30 hours of battery.") },
     ],
-    tasks: es ? ["Analizar", "Validar", "Renderizar"] : ["Parse", "Check", "Render"],
+    tasks: [t("Parse"), t("Check"), t("Render")],
     tags: ["rust", "wasm", "bbcode"],
     page: { page: 3, pages: 12 },
     teams: [
@@ -40,17 +40,17 @@ export function sampleData(lang: Lang) {
     ],
     me: { teamId: 2 },
     matches: [
-      { a: "Northwind", b: "Night Owls", aScore: 5, bScore: 1, winner: "a", round: es ? "Semifinal" : "Semifinal" },
-      { a: "Blue Comets", b: "Paper Tigers", aScore: 3, bScore: 5, winner: "b", round: es ? "Semifinal" : "Semifinal" },
+      { a: "Northwind", b: "Night Owls", aScore: 5, bScore: 1, winner: "a", round: t("Semifinal") },
+      { a: "Blue Comets", b: "Paper Tigers", aScore: 3, bScore: 5, winner: "b", round: t("Semifinal") },
     ],
     visits: [
-      { label: es ? "Lun" : "Mon", value: 12 },
-      { label: es ? "Mar" : "Tue", value: 19 },
-      { label: es ? "Mié" : "Wed", value: 9 },
-      { label: es ? "Jue" : "Thu", value: 24 },
-      { label: es ? "Vie" : "Fri", value: 17 },
+      { label: t("Mon"), value: 12 },
+      { label: t("Tue"), value: 19 },
+      { label: t("Wed"), value: 9 },
+      { label: t("Thu"), value: 24 },
+      { label: t("Fri"), value: 17 },
     ],
-    when: { at: "2026-12-21T18:00:00Z", label: es ? "21 dic 2026, 18:00 UTC" : "Dec 21, 2026, 18:00 UTC" },
+    when: { at: "2026-12-21T18:00:00Z", label: t("Dec 21, 2026, 18:00 UTC") },
     empty: [],
     evil: '<img src=x onerror="alert(1)">',
   };
@@ -96,21 +96,21 @@ function catalogText(text: string): string {
 export function propsTable(name: string, lang: Lang): string {
   const component = (components as ComponentInfo[]).find((c) => c.name === name);
   if (!component) throw new Error(`[!-- props: ${name} --]: no component named ${name}`);
-  const es = lang === "es";
-  const type = (t: ComponentInfo["attrs"][number]["type"]) =>
-    t.kind === "enum" ? (t.values ?? []).map((v) => `[icode]${v}[/icode]`).join(" ") : t.kind;
+  const t = translator(lang);
+  const type = (kind: ComponentInfo["attrs"][number]["type"]) =>
+    kind.kind === "enum" ? (kind.values ?? []).map((v) => `[icode]${v}[/icode]`).join(" ") : kind.kind;
   const rows = component.attrs.map(
     (a) =>
       `  [tr][td][icode]${a.name}[/icode]${a.required ? " *" : ""}[/td][td]${type(a.type)}[/td][td]${a.default === undefined ? "" : `[icode]${a.default}[/icode]`}[/td][td]${catalogText(a.doc)}[/td][/tr]`,
   );
-  const head = es ? ["Atributo", "Tipo", "Por defecto", "Descripción"] : ["Attribute", "Type", "Default", "Description"];
+  const head = [t("Attribute"), t("Type"), t("Default"), t("Description")];
   const table = rows.length
     ? `[table]\n  [tr]${head.map((h) => `[th]${h}[/th]`).join("")}[/tr]\n${rows.join("\n")}\n[/table]`
-    : `[p]${es ? "Sin atributos propios." : "No attributes of its own."}[/p]`;
-  const required = rows.some((r) => r.includes(" *[/td]")) ? (es ? " [small]* obligatorio[/small]" : " [small]* required[/small]") : "";
+    : `[p]${t("No attributes of its own.")}[/p]`;
+  const required = rows.some((r) => r.includes(" *[/td]")) ? ` [small]* ${t("required")}[/small]` : "";
   const names = slotsOf[component.name] ?? [];
   const slots = names.length
-    ? `\n[p][small]${es ? "Slots para [icode]classes[/icode]" : "Slots for [icode]classes[/icode]"}: ${names.map((s) => `[icode]${s}[/icode]`).join(" ")}[/small]${required}[/p]`
+    ? `\n[p][small]${t("Slots for [icode]classes[/icode]")}: ${names.map((s) => `[icode]${s}[/icode]`).join(" ")}[/small]${required}[/p]`
     : required ? `\n[p]${required}[/p]` : "";
   return table + slots;
 }
@@ -127,7 +127,9 @@ function styled(code: string, data: unknown): string {
   return (styles && `<style>${styles}</style>`) + render(code, data);
 }
 
-export function renderDoc(lang: Lang, slug: string, labels: { result: string; copy: string }) {
+export function renderDoc(lang: Lang, slug: string) {
+  const t = translator(lang);
+  const labels = { result: t("Result"), copy: t("Copy code") };
   const source = docSource(lang, slug).replace(PROPS, (_m, name: string) => propsTable(name, lang)).replace(ICONS, iconsTable);
   const data = sampleData(lang);
 
@@ -166,7 +168,7 @@ export function renderDoc(lang: Lang, slug: string, labels: { result: string; co
     const block =
       `<div class="code${live ? " code-live" : ""}">` +
       (kind ? `<span class="code-lang">${kind}</span>` : "") +
-      `<button class="code-copy" type="button" data-copy-from aria-label="${labels.copy}" title="${labels.copy}">${iconSvg("copy")}</button>` +
+      `<button class="code-copy" type="button" data-copy-from aria-label="${labels.copy}" data-tip="${labels.copy}">${iconSvg("copy")}</button>` +
       `<pre><code>${highlightCode(code, kind)}</code></pre></div>`;
     if (!live) return block;
     return (

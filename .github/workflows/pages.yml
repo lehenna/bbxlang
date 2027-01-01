@@ -1,7 +1,7 @@
 name: Pages
 
 # Builds the website (web/) and publishes it to GitHub Pages:
-# https://lehenna.github.io/bbxlang/
+# https://bbxlang.lehenna.com/
 # One-time setup: Settings → Pages → Source: "GitHub Actions".
 
 on:
@@ -38,6 +38,7 @@ jobs:
         run: |
           npm ci --workspace=bbxlang --workspace=@bbxlang/html --workspace=@bbxlang/react --workspace=@bbxlang/astro --workspace=bbxlang-web --include-workspace-root
           npm run build
+          npm test -w web
           npm run build -w web
       - uses: actions/upload-pages-artifact@v3
         with:

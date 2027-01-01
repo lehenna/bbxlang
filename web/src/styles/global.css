@@ -1,9 +1,12 @@
+@layer theme, base, sillarui, components, utilities;
+@import "@sillarui/styles/styles.css";
+@import "@sillarui/styles/themes/bbxlang.css";
 @import "@fontsource-variable/plus-jakarta-sans";
 @import "@fontsource-variable/jetbrains-mono";
 
 /* ── Tokens ──────────────────────────────────────────────────
-   Light is the default; [data-theme="dark"] on <html> flips it.
-   The theme script in Base.astro sets it before first paint. */
+   Colors come from the bbxlang style of Sillar UI; these are the names the
+   site's own pieces use. [data-theme] on <html> is set before first paint. */
 :root {
   --sans: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
@@ -11,26 +14,26 @@
   --wrap: min(1160px, 100% - 48px);
   --radius: 18px;
 
-  --bg: #f6f7f2;
-  --bg-2: #eceee6;
-  --surface: #ffffff;
-  --fg: #0c0f0b;
+  --bg: var(--sl-color-bg);
+  --bg-2: var(--sl-color-surface-2);
+  --surface: var(--sl-color-surface);
+  --fg: var(--sl-color-text);
   --fg-2: #2e352b;
-  --muted: #5d6658;
+  --muted: var(--sl-color-muted);
   --muted-2: #98a192;
   --line: #e0e4d9;
-  --line-2: #cbd2c3;
+  --line-2: var(--sl-color-border);
   --hover: rgba(12, 15, 11, 0.05);
-  --accent: #4d7c0f;
+  --accent: var(--sl-color-accent);
   --accent-bg: #ecfccb;
   --accent-fg: #0c0f0b;
-  --on-accent: #ffffff;
+  --on-accent: var(--sl-color-on-accent);
   --glow-1: rgba(132, 204, 22, 0.18);
   --glow-2: rgba(198, 255, 61, 0.18);
   --grain: 0.05;
   --shadow: 0 1px 2px rgba(12, 15, 11, 0.04), 0 12px 32px -12px rgba(12, 15, 11, 0.14);
   --code-bg: #0b0d0a;
-  --code-fg: #e7ece3;
+  --code-fg: var(--sl-color-code-text);
 
   /* Syntax colors. Code blocks are dark in both themes; the playground
      editor follows the theme with --ed-* (below). Same kinds as bbxlang
@@ -69,20 +72,20 @@
 }
 
 :root[data-theme="dark"] {
-  --bg: #090a08;
-  --bg-2: #0f110e;
-  --surface: #121510;
-  --fg: #eef2ea;
+  --bg: var(--sl-color-bg);
+  --bg-2: var(--sl-color-surface-2);
+  --surface: var(--sl-color-surface);
+  --fg: var(--sl-color-text);
   --fg-2: #c3cabe;
-  --muted: #8a9385;
+  --muted: var(--sl-color-muted);
   --muted-2: #5b6457;
   --line: #1d211b;
-  --line-2: #2c3229;
+  --line-2: var(--sl-color-border);
   --hover: rgba(238, 242, 234, 0.06);
-  --accent: #c6ff3d;
+  --accent: var(--sl-color-accent);
   --accent-bg: rgba(198, 255, 61, 0.1);
   --accent-fg: #090a08;
-  --on-accent: #090a08;
+  --on-accent: var(--sl-color-on-accent);
   --glow-1: rgba(132, 204, 22, 0.24);
   --glow-2: rgba(198, 255, 61, 0.12);
   --grain: 0.07;
@@ -125,51 +128,53 @@
   margin-bottom: 0;
 }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
 
-html {
-  -webkit-text-size-adjust: 100%;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  background: var(--bg);
-  scroll-padding-top: 88px;
-}
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background: var(--bg);
+    scroll-padding-top: 88px;
+  }
 
-body {
-  margin: 0;
-  font-family: var(--sans);
-  color: var(--fg);
-  background: var(--bg);
-  line-height: 1.6;
-  transition:
-    background-color 0.3s,
-    color 0.3s;
-}
+  body {
+    margin: 0;
+    font-family: var(--sans);
+    color: var(--fg);
+    background: var(--bg);
+    line-height: 1.6;
+    transition:
+      background-color 0.3s,
+      color 0.3s;
+  }
 
-a {
-  color: inherit;
-  text-decoration: none;
-}
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
 
-::selection {
-  background: var(--accent);
-  color: var(--accent-fg);
-}
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-fg);
+  }
 
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-  border-radius: 6px;
-}
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
 
-code,
-pre,
-kbd {
-  font-family: var(--mono);
+  code,
+  pre,
+  kbd {
+    font-family: var(--mono);
+  }
 }
 
 .wrap {
@@ -192,64 +197,7 @@ kbd {
   flex: none;
 }
 
-/* ── Buttons and links ───────────────────────────────────── */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.55em;
-  height: 46px;
-  padding: 0 22px;
-  border-radius: 999px;
-  border: 1px solid transparent;
-  font: 600 15px var(--sans);
-  white-space: nowrap;
-  cursor: pointer;
-  transition:
-    transform 0.35s var(--ease),
-    background-color 0.25s,
-    color 0.25s,
-    border-color 0.25s,
-    box-shadow 0.25s;
-}
-.btn .ic {
-  width: 18px;
-  height: 18px;
-}
-.btn:active {
-  transform: scale(0.97);
-}
-.btn-solid {
-  background: var(--fg);
-  color: var(--bg);
-  box-shadow: var(--shadow);
-}
-.btn-solid:hover {
-  background: var(--fg-2);
-}
-.btn-accent {
-  background: var(--accent);
-  color: var(--on-accent);
-}
-.btn-accent:hover {
-  filter: brightness(1.08);
-}
-.btn-ghost {
-  border-color: var(--line-2);
-  background: var(--surface);
-  color: var(--fg);
-}
-.btn-ghost:hover {
-  border-color: var(--muted-2);
-}
-.btn .arrow {
-  transition: transform 0.3s var(--ease);
-}
-.btn:hover .arrow,
-.link:hover .arrow {
-  transform: translateX(3px);
-}
-
+/* ── Links ───────────────────────────────────────────────── */
 .link {
   display: inline-flex;
   align-items: center;
@@ -266,27 +214,16 @@ kbd {
 }
 
 .icon-btn {
-  appearance: none;
   display: inline-grid;
   place-items: center;
   width: 36px;
   height: 36px;
   border-radius: 999px;
-  border: 1px solid var(--line);
-  background: var(--surface);
   color: var(--fg-2);
-  cursor: pointer;
-  transition:
-    color 0.2s,
-    border-color 0.2s,
-    transform 0.2s var(--ease);
 }
 .icon-btn:hover {
+  background: var(--bg-2);
   color: var(--fg);
-  border-color: var(--line-2);
-}
-.icon-btn:active {
-  transform: scale(0.94);
 }
 .icon-btn .ic {
   width: 17px;
@@ -303,24 +240,26 @@ kbd {
   text-transform: uppercase;
   color: var(--muted);
 }
-.kicker b {
-  color: var(--accent);
-  font-weight: 700;
+
+/* The motif: a closing bracket under the titles. */
+.bracket::after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 9px;
+  margin-top: 14px;
+  border: 3px solid var(--accent);
+  border-top: 0;
+  border-radius: 0 0 4px 4px;
 }
 
-.chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 26px;
-  padding: 0 10px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  font: 600 11px var(--mono);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--muted);
+/* The illustration, shared by the site and the README. */
+.art {
+  width: min(240px, 70vw);
+  height: auto;
+}
+.art .art-accent {
+  stroke: var(--accent);
 }
 
 /* ── Code blocks (dark in both themes) ───────────────────── */
@@ -455,4 +394,16 @@ kbd {
 }
 pre {
   scrollbar-color: #2c3229 transparent;
+}
+.sl-navbar {
+  padding-inline: max(1rem, (100% - 1160px) / 2);
+}
+.tour [role="tab"] {
+  align-items: flex-start !important;
+}
+@media (max-width: 960px) {
+  .tour [role="tablist"] {
+    border-right: 0 !important;
+    margin-bottom: 16px;
+  }
 }

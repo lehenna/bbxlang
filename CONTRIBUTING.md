@@ -63,7 +63,8 @@ node examples/serve.mjs         # http://localhost:4173/examples/demo.html
   `packages/astro/src/`: the same in Astro. Both read documents with
   `packages/bbxlang/src/project.ts`.
 - `web/src/docs/<lang>/*.bbx`: the website documentation, written in bbxlang.
-  Update English and Spanish together.
+  Update English and Spanish together. Interface texts are written in English and
+  translated in `web/src/i18n/es.ts`; `npm test -w web` checks both.
 
 ## Pull requests
 

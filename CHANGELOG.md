@@ -10,6 +10,11 @@ a minor version (0.x.0) may contain breaking changes.
 
 ## [Unreleased]
 
+### Changed
+
+- The website moved to <https://bbxlang.lehenna.com>, rebuilt on Sillar UI, with a language menu
+  that changes the page in place. Package links point to the new address.
+
 ## [0.8.0] - 2026-12-25
 
 bbxlang is now a library of components: a page needs none of its own.

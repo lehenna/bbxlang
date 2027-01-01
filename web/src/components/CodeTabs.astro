@@ -1,12 +1,13 @@
 ---
 import Icon from "./Icon.astro";
 import { highlightCode } from "../lib/highlight";
-import { t, type Lang } from "../i18n/ui";
+import { translator, type Lang } from "../i18n";
+import { CodeTabsContent, CodeTabsRoot, TabsList, TabsTrigger } from "../ui";
 
 interface Props {
   lang: Lang;
 }
-const s = t(Astro.props.lang).hero;
+const t = translator(Astro.props.lang);
 
 const tabs = [
   {
@@ -23,6 +24,29 @@ const template = compile(source); // throws BbxError with diagnostics
 el.innerHTML = template.render({ user: { name: "Ada" } });
 
 hydrate(el, { actions: { "cart.add": (id) => cart.add(id) } });`,
+  },
+  {
+    id: "react",
+    label: "React",
+    icon: "code",
+    install: "npm install @bbxlang/html @bbxlang/react",
+    lang: "ts",
+    code: `import { document } from "@bbxlang/html";
+import { BbxView } from "@bbxlang/react";
+
+const post = document(source, { user: { name: "Ada" } }); // on the server
+export default () => <BbxView document={post} />;`,
+  },
+  {
+    id: "astro",
+    label: "Astro",
+    icon: "sparkle",
+    install: "npm install @bbxlang/html @bbxlang/astro",
+    lang: "ts",
+    code: `import bbx from "@bbxlang/astro"; // astro.config.mjs: integrations: [bbx()]
+import Songs from "../sheets/songs.bbx";
+
+<Songs songs={await getSongs()} />`,
   },
   {
     id: "rust",
@@ -50,108 +74,61 @@ npx bbxlang render post.bbx --data data.json --text`,
 ] as const;
 ---
 
-<div class="codetabs" data-tabs>
-  <div class="tablist" role="tablist">
+<div class="codetabs">
+  <CodeTabsRoot>
+    <TabsList label={t("Install")}>
+      {
+        tabs.map((tab, i) => (
+          <TabsTrigger value={tab.id} selected={i === 0}>
+            <Icon name={tab.icon} />
+            {tab.label}
+          </TabsTrigger>
+        ))
+      }
+    </TabsList>
     {
       tabs.map((tab, i) => (
-        <button role="tab" type="button" aria-selected={i === 0 ? "true" : "false"} data-tab={tab.id}>
-          <Icon name={tab.icon} />
-          {tab.label}
-        </button>
+        <CodeTabsContent value={tab.id} selected={i === 0}>
+          <span class="install">
+            <span><span class="prompt">$</span> {tab.install}</span>
+            <button class="copy" type="button" data-copy={tab.install} aria-label={t("Copy")}>
+              <Icon name="copy" />
+              <span data-copy-label={t("Copied")}>{t("Copy")}</span>
+            </button>
+          </span>
+          <span set:html={highlightCode(tab.code, tab.lang)} />
+        </CodeTabsContent>
       ))
     }
-  </div>
-  {
-    tabs.map((tab, i) => (
-      <div class="tabpanel" role="tabpanel" data-panel={tab.id} hidden={i !== 0}>
-        <div class="install">
-          <code>
-            <span class="prompt">$</span> {tab.install}
-          </code>
-          <button class="copy" type="button" data-copy={tab.install} aria-label={s.copy}>
-            <Icon name="copy" />
-            <span data-copy-label={s.copied}>{s.copy}</span>
-          </button>
-        </div>
-        <pre><code set:html={highlightCode(tab.code, tab.lang)} /></pre>
-      </div>
-    ))
-  }
+  </CodeTabsRoot>
 </div>
-
-<script>
-  for (const root of document.querySelectorAll<HTMLElement>("[data-tabs]")) {
-    const tabs = root.querySelectorAll<HTMLButtonElement>("[data-tab]");
-    tabs.forEach((tab) =>
-      tab.addEventListener("click", () => {
-        tabs.forEach((x) => x.setAttribute("aria-selected", String(x === tab)));
-        root.querySelectorAll<HTMLElement>("[data-panel]").forEach((p) => (p.hidden = p.dataset.panel !== tab.dataset.tab));
-      }),
-    );
-  }
-</script>
 
 <style>
   .codetabs {
+    box-shadow: var(--shadow);
     border-radius: var(--radius);
     border: 1px solid var(--line);
-    background: var(--code-bg);
-    color: var(--code-fg);
     overflow: hidden;
-    box-shadow: var(--shadow);
-  }
-  .tablist {
-    display: flex;
-    gap: 4px;
-    padding: 8px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  }
-  [role="tab"] {
-    appearance: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    border: 0;
-    background: transparent;
-    color: #94a3b8;
-    font: 600 13px var(--sans);
-    padding: 8px 14px;
-    border-radius: 999px;
-    cursor: pointer;
-    transition:
-      background-color 0.2s,
-      color 0.2s;
-  }
-  [role="tab"] :global(.ic) {
-    width: 15px;
-    height: 15px;
-  }
-  [role="tab"]:hover {
-    color: #fff;
-  }
-  [role="tab"][aria-selected="true"] {
-    background: rgba(255, 255, 255, 0.1);
-    color: #fff;
   }
   .install {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
-    padding: 16px 20px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    font-size: 14px;
+    gap: 12px;
+    padding-bottom: 14px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   }
   .prompt {
     color: var(--tk-expr);
     user-select: none;
   }
   .copy {
-    appearance: none;
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.16);
     background: transparent;
     color: #94a3b8;
     font: 600 12px var(--sans);
@@ -159,20 +136,9 @@ npx bbxlang render post.bbx --data data.json --text`,
     border-radius: 999px;
     cursor: pointer;
   }
-  .copy :global(.ic) {
-    width: 14px;
-    height: 14px;
-  }
   .copy:hover,
   .copy[data-done] {
     color: #fff;
-    border-color: rgba(255, 255, 255, 0.3);
-  }
-  pre {
-    margin: 0;
-    padding: 20px;
-    overflow-x: auto;
-    font-size: 13.5px;
-    line-height: 1.75;
+    border-color: rgba(255, 255, 255, 0.35);
   }
 </style>

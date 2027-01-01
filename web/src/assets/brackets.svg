@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 150" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" class="art" aria-hidden="true">
+  <path class="art-accent" d="M46 20H20v110h26M194 20h26v110h-26"/>
+  <rect x="66" y="34" width="108" height="82" rx="12"/>
+  <path d="M84 58h46M84 76h72"/>
+  <rect class="art-accent" x="84" y="90" width="38" height="13" rx="6.5"/>
+</svg>

@@ -1,10 +1,14 @@
-[![bbxlang](assets/logo.svg)](https://lehenna.github.io/bbxlang/)
+[![bbxlang](assets/logo.svg)](https://bbxlang.lehenna.com/)
 
 **BBCode on steroids.** A markup language with a parser, checker, linter, formatter and safe HTML renderer, for Rust and JavaScript.
 
 [![crates.io](https://img.shields.io/badge/crates.io-bbxlang-e6822a?logo=rust&logoColor=white)![npm](https://img.shields.io/badge/npm-bbxlang-cb3837?logo=npm&logoColor=white)![docs.rs](https://img.shields.io/badge/docs.rs-bbxlang-1f6feb?logo=docsdotrs&logoColor=white)![MIT license](https://img.shields.io/badge/license-MIT-4d7c0f)](https://crates.io/crates/bbxlang)
 
-**[Website](https://lehenna.github.io/bbxlang/)** · **[Documentation](https://lehenna.github.io/bbxlang/docs/)** · **[Playground](https://lehenna.github.io/bbxlang/playground/)** · [Documentación en español](https://lehenna.github.io/bbxlang/es/docs/)
+**[Website](https://bbxlang.lehenna.com/)** · **[Documentation](https://bbxlang.lehenna.com/docs/)** · **[Playground](https://bbxlang.lehenna.com/playground/)**
+
+The website and documentation are also available in [Spanish](https://bbxlang.lehenna.com/es/).
+
+[![The bbxlang playground: a template on the left and its rendered store on the right](assets/screenshots/playground.png)](https://bbxlang.lehenna.com/playground/)
 
 ---
 
@@ -74,7 +78,7 @@ hydrate(el, {
 ```
 
 The packages are synchronous and work in browsers, Node 18+, Deno and Bun.
-See the [API reference](https://lehenna.github.io/bbxlang/docs/api/).
+See the [API reference](https://bbxlang.lehenna.com/docs/api/).
 
 ### CLI
 
@@ -137,8 +141,8 @@ Coming from 0.3.0, where one package did everything? See
 ## Documentation
 
 The full guide, in English and Spanish, with live examples, is at
-**[lehenna.github.io/bbxlang](https://lehenna.github.io/bbxlang/docs/)**.
-The repository also has a Markdown reference:
+**[bbxlang.lehenna.com/docs](https://bbxlang.lehenna.com/docs/)**.
+The repository also has a [Markdown reference](docs/README.md):
 
 - [Language guide](https://github.com/Lehenna/bbxlang/blob/main/docs/language.md): "if you know BBCode, you know bbxlang"
 - [Components](https://github.com/Lehenna/bbxlang/blob/main/docs/components.md): every built-in tag and attribute

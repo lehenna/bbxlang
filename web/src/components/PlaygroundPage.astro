@@ -3,25 +3,23 @@ import Base from "../layouts/Base.astro";
 import Playground from "../playground/Playground";
 import logo from "./logo-path.json";
 import { REPO } from "../site";
-import { localePath, switchLang, t, type Lang } from "../i18n/ui";
+import { LANG_NAMES, LANGS, localePath, switchLang, translator, type Lang } from "../i18n";
 
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
-const s = t(lang);
-const other: Lang = lang === "en" ? "es" : "en";
+const t = translator(lang);
 const links = {
   home: localePath(lang, "/"),
   docs: localePath(lang, "/docs/"),
-  other: switchLang(Astro.url.pathname, other),
-  otherLang: other,
+  languages: LANGS.map((l) => ({ label: LANG_NAMES[l], href: switchLang(Astro.url.pathname, l), current: l === lang })),
   repo: REPO,
 };
 ---
 
-<Base lang={lang} title={`${s.playground.title} — bbxlang`} description={s.playground.meta}>
-  <Playground client:only="react" lang={lang} t={s.playground} nav={s.nav} links={links} logo={logo}>
+<Base lang={lang} title={`${t("Playground")} — bbxlang`} description={t("Write bbxlang and see it render live, with diagnostics, formatting, autofix and shareable links.")}>
+  <Playground client:only="react" lang={lang} links={links} logo={logo}>
     <div slot="fallback" class="pg-boot">
       <div class="pg-boot-bar"></div>
     </div>

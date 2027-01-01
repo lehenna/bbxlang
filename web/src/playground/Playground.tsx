@@ -3,7 +3,8 @@ import type { Text } from "@codemirror/state";
 import type { EditorView } from "@codemirror/view";
 import type { ComponentInfo, Diagnostic } from "bbxlang";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import type { Dict, Lang } from "../i18n/ui";
+import { translator, type Lang } from "../i18n";
+import { Button, IconButton, LanguageMenu, ThemeToggle, watch } from "../ui/react";
 import { highlightHtml } from "./html";
 import { baseExtensions, bbxExtensions, jsonExtensions } from "./cm";
 import { Editor } from "./Editor";
@@ -21,9 +22,7 @@ type Theme = "light" | "dark";
 
 interface Props {
   lang: Lang;
-  t: Dict["playground"];
-  nav: Dict["nav"];
-  links: { home: string; docs: string; other: string; otherLang: string; repo: string };
+  links: { home: string; docs: string; repo: string; languages: { label: string; href: string; current: boolean }[] };
   logo: { w: number; h: number; d: string };
 }
 
@@ -70,26 +69,12 @@ function useMedia(query: string) {
   return match;
 }
 
-/** The site theme (html[data-theme]), shared with the landing and the docs. */
-function useSiteTheme(): [Theme, () => void] {
-  const read = () => (document.documentElement.dataset.theme === "dark" ? "dark" : "light");
+/** The site theme (html[data-theme]), which Sillar's toggle changes. */
+function useSiteTheme(): Theme {
+  const read = (): Theme => (document.documentElement.dataset.theme === "dark" ? "dark" : "light");
   const [theme, setTheme] = useState<Theme>(read);
-  useEffect(() => {
-    const on = () => setTheme(read());
-    addEventListener("bbx-theme", on);
-    return () => removeEventListener("bbx-theme", on);
-  }, []);
-  const toggle = useCallback(() => {
-    const next = read() === "dark" ? "light" : "dark";
-    document.documentElement.dataset.theme = next;
-    try {
-      localStorage.setItem("bbx-theme", next);
-    } catch {
-      /* storage disabled */
-    }
-    setTheme(next);
-  }, []);
-  return [theme, toggle];
+  useEffect(() => watch(() => setTheme(read())), []);
+  return theme;
 }
 
 function formatTime(ms: number) {
@@ -97,7 +82,8 @@ function formatTime(ms: number) {
 }
 
 // ── Component ───────────────────────────────────────────────────────────────
-export default function Playground({ lang, t, nav, links, logo }: Props) {
+export default function Playground({ lang, links, logo }: Props) {
+  const t = useMemo(() => translator(lang), [lang]);
   const initial = example[lang];
   const [bbxlang, setBbx] = useState<Bbx | null>(null);
   const [source, setSource] = useState("");
@@ -105,7 +91,7 @@ export default function Playground({ lang, t, nav, links, logo }: Props) {
   const [left, setLeft] = useState<LeftTab>("template");
   const [right, setRight] = useState<RightTab>("preview");
   const [mobile, setMobile] = useState<Mobile>("template");
-  const [theme, toggleTheme] = useSiteTheme();
+  const theme = useSiteTheme();
   const [split, setSplit] = useState(() => Number(localStorage.getItem("bbx-split")) || 0.5);
   const [cursor, setCursor] = useState({ line: 1, col: 1 });
   const [toast, setToast] = useState<string | null>(null);
@@ -201,21 +187,21 @@ export default function Playground({ lang, t, nav, links, logo }: Props) {
     if (onData) {
       try {
         setDataText(JSON.stringify(JSON.parse(dataText), null, 2) + "\n");
-        flash(t.toast.dataFormatted);
+        flash(t("Data formatted"));
       } catch {
-        flash(t.toast.fixJson);
+        flash(t("Fix the JSON first"));
       }
       return;
     }
     try {
       const out = bbxlang.format(source);
-      if (out === source) flash(t.toast.already);
+      if (out === source) flash(t("Already formatted"));
       else {
         setSource(out);
-        flash(t.toast.formatted);
+        flash(t("Formatted"));
       }
     } catch {
-      flash(t.toast.fixSyntax);
+      flash(t("Fix syntax errors before formatting"));
     }
   }, [bbxlang, source, dataText, left, mobile, isMobile, flash, t]);
 
@@ -223,7 +209,7 @@ export default function Playground({ lang, t, nav, links, logo }: Props) {
     if (!bbxlang) return;
     const out = bbxlang.fix(source, { data: dataRef.current });
     setSource(out);
-    flash(out === source ? t.toast.nothing : t.toast.fixed);
+    flash(out === source ? t("Nothing to fix") : t("Fixes applied"));
   }, [bbxlang, source, flash, t]);
 
   const onReset = useCallback(() => {
@@ -232,7 +218,7 @@ export default function Playground({ lang, t, nav, links, logo }: Props) {
     setDataText(initial.data);
     setLogs([]);
     history.replaceState(null, "", location.pathname);
-    flash(t.toast.reset);
+    flash(t("Example restored"));
   }, [initial, flash, t]);
 
   const onShare = useCallback(async () => {
@@ -240,9 +226,9 @@ export default function Playground({ lang, t, nav, links, logo }: Props) {
     history.replaceState(null, "", `#code=${hash}`);
     try {
       await navigator.clipboard.writeText(location.href);
-      flash(t.toast.linkCopied);
+      flash(t("Link copied"));
     } catch {
-      flash(t.toast.linkReady);
+      flash(t("Link ready in the address bar"));
     }
   }, [source, dataText, flash, t]);
 
@@ -309,7 +295,7 @@ export default function Playground({ lang, t, nav, links, logo }: Props) {
         <button className="pg-problem" onClick={() => (isMobile ? setMobile("data") : setLeft("data"))}>
           <span className="pg-sev error" />
           <span className="pg-problem-main">
-            <span className="pg-problem-msg">{t.invalidJson}</span>
+            <span className="pg-problem-msg">{t("Invalid JSON in data")}</span>
             <span className="pg-problem-hint">{result.dataError}</span>
           </span>
           <span className="pg-problem-meta">data.json</span>
@@ -328,7 +314,7 @@ export default function Playground({ lang, t, nav, links, logo }: Props) {
           {d.fix && (
             <button
               className="pg-fix"
-              title={d.fix.message}
+              data-tip={d.fix.message}
               onClick={(e) => {
                 e.stopPropagation();
                 const v = views.current.template;
@@ -336,7 +322,7 @@ export default function Playground({ lang, t, nav, links, logo }: Props) {
               }}
             >
               <Icon name="wand" />
-              {t.fix}
+              {t("Fix")}
             </button>
           )}
         </div>
@@ -344,8 +330,8 @@ export default function Playground({ lang, t, nav, links, logo }: Props) {
       {problemCount === 0 && (
         <div className="pg-empty">
           <Icon name="check" />
-          <p>{t.noProblems}</p>
-          <span>{t.noProblemsHint}</span>
+          <p>{t("No problems")}</p>
+          <span>{t("Errors, warnings and lint advice show up here.")}</span>
         </div>
       )}
     </div>
@@ -355,43 +341,38 @@ export default function Playground({ lang, t, nav, links, logo }: Props) {
     <div className="pg">
       {/* ── Top bar ── */}
       <header className="pg-top">
-        <a href={links.home} className="pg-logo" aria-label={nav.home}>
+        <a href={links.home} className="pg-logo" aria-label={t("bbxlang home")}>
           <svg viewBox={`0 0 ${logo.w} ${logo.h}`} fill="currentColor" aria-hidden="true">
             <path fillRule="evenodd" d={logo.d} />
           </svg>
         </a>
-        <span className="pg-title">{t.title}</span>
+        <span className="pg-title">{t("Playground")}</span>
         <a className="pg-btn pg-nav" href={links.docs}>
           <Icon name="book" />
-          <span>{nav.docs}</span>
+          <span>{t("Docs")}</span>
         </a>
         <div className="pg-spacer" />
         <div className="pg-group">
-          <button className="pg-btn" onClick={onFormat} disabled={!bbxlang} title={t.formatTitle}>
+          <Button variant="ghost" size="sm" onClick={onFormat} disabled={!bbxlang} data-tip={t("Format (Ctrl/⌘ S)")}>
             <Icon name="format" />
-            <span>{t.format}</span>
-          </button>
-          <button className="pg-btn" onClick={onFixAll} disabled={!fixable} title={t.fixAllTitle}>
+            <span>{t("Format")}</span>
+          </Button>
+          <Button variant="ghost" size="sm" onClick={onFixAll} disabled={!fixable} data-tip={t("Apply every automatic fix")}>
             <Icon name="wand" />
-            <span>{t.fixAll}</span>
-          </button>
-          <button className="pg-btn" onClick={onReset} disabled={!bbxlang || !changed} title={t.resetTitle}>
+            <span>{t("Fix all")}</span>
+          </Button>
+          <Button variant="ghost" size="sm" onClick={onReset} disabled={!bbxlang || !changed} data-tip={t("Restore the example")}>
             <Icon name="reset" />
-            <span>{t.reset}</span>
-          </button>
+            <span>{t("Reset")}</span>
+          </Button>
         </div>
-        <button className="pg-btn pg-btn-solid" onClick={onShare} disabled={!bbxlang}>
+        <Button variant="accent" size="sm" onClick={onShare} disabled={!bbxlang}>
           <Icon name="share" />
-          <span>{t.share}</span>
-        </button>
+          <span>{t("Share")}</span>
+        </Button>
         <div className="pg-sep" />
-        <a className="pg-lang" href={links.other} hrefLang={links.otherLang} aria-label={`${nav.lang}: ${links.otherLang.toUpperCase()}`}>
-          <Icon name="globe" />
-          {links.otherLang.toUpperCase()}
-        </a>
-        <button className="pg-icon" onClick={toggleTheme} aria-label={nav.theme} title={nav.theme}>
-          <Icon name={theme === "dark" ? "sun" : "moon"} />
-        </button>
+        <LanguageMenu items={links.languages} label={t("Language")} />
+        <ThemeToggle aria-label={t("Toggle theme")} />
         <a className="pg-icon pg-gh" href={links.repo} target="_blank" rel="noopener" aria-label="GitHub">
           <Icon name="github" />
         </a>
@@ -415,7 +396,7 @@ export default function Playground({ lang, t, nav, links, logo }: Props) {
             {bbxlang ? (
               <>
                 <Editor
-                  label={t.template}
+                  label={t("Template")}
                   value={source}
                   extensions={bbxExt}
                   onChange={setSource}
@@ -424,7 +405,7 @@ export default function Playground({ lang, t, nav, links, logo }: Props) {
                   hidden={leftTab !== "template"}
                 />
                 <Editor
-                  label={t.data}
+                  label={t("Data")}
                   value={dataText}
                   extensions={jsonExt}
                   onChange={setDataText}
@@ -434,7 +415,7 @@ export default function Playground({ lang, t, nav, links, logo }: Props) {
                 />
               </>
             ) : (
-              <div className="pg-skeleton" aria-label={t.loading}>
+              <div className="pg-skeleton" aria-label={t("Loading the bbxlang engine…")}>
                 {[62, 40, 78, 30, 55, 70, 45].map((w, i) => (
                   <span key={i} style={{ width: `${w}%`, animationDelay: `${i * 80}ms` }} />
                 ))}
@@ -449,20 +430,20 @@ export default function Playground({ lang, t, nav, links, logo }: Props) {
           <div className="pg-tabs" role="tablist">
             <button role="tab" aria-selected={rightTab === "preview"} onClick={() => (setRight("preview"), isMobile && setMobile("preview"))}>
               <Icon name="eye" />
-              {t.preview}
+              {t("Preview")}
             </button>
             <button role="tab" aria-selected={rightTab === "html"} onClick={() => (setRight("html"), isMobile && setMobile("preview"))}>
               <Icon name="code" />
-              {t.html}
+              {t("HTML")}
             </button>
             <button role="tab" aria-selected={rightTab === "problems"} onClick={() => (setRight("problems"), isMobile && setMobile("problems"))}>
               <Icon name="alert" />
-              {t.problems}
+              {t("Problems")}
               {problemCount > 0 && <span className={`pg-count ${counts.error ? "error" : ""}`}>{problemCount}</span>}
             </button>
             <div className="pg-spacer" />
             {rightTab === "html" && result && (
-              <button className="pg-icon" onClick={() => navigator.clipboard.writeText(result.html).then(() => flash(t.toast.htmlCopied))} aria-label={t.copyHtml} title={t.copyHtml}>
+              <button className="pg-icon" onClick={() => navigator.clipboard.writeText(result.html).then(() => flash(t("HTML copied")))} aria-label={t("Copy HTML")} data-tip={t("Copy HTML")}>
                 <Icon name="copy" />
               </button>
             )}
@@ -492,7 +473,7 @@ export default function Playground({ lang, t, nav, links, logo }: Props) {
             ) : (
               <div className="pg-loading">
                 <div className="pg-spinner" />
-                <span>{t.loading}</span>
+                <span>{t("Loading the bbxlang engine…")}</span>
               </div>
             )}
           </div>
@@ -501,13 +482,13 @@ export default function Playground({ lang, t, nav, links, logo }: Props) {
 
       {/* ── Status bar (desktop) / tab bar (mobile) ── */}
       {isMobile ? (
-        <nav className="pg-mobile" aria-label="Views">
+        <nav className="pg-mobile" aria-label={t("Views")}>
           {(
             [
-              ["template", t.template, "code"],
-              ["data", t.data, "braces"],
-              ["preview", t.preview, "eye"],
-              ["problems", t.problems, "alert"],
+              ["template", t("Template"), "code"],
+              ["data", t("Data"), "braces"],
+              ["preview", t("Preview"), "eye"],
+              ["problems", t("Problems"), "alert"],
             ] as const
           ).map(([id, label, icon]) => (
             <button key={id} aria-pressed={mobile === id} onClick={() => setMobile(id)}>
@@ -530,12 +511,12 @@ export default function Playground({ lang, t, nav, links, logo }: Props) {
           </button>
           {result && (
             <span className="pg-status-item">
-              {t.renderedIn} {formatTime(result.ms)}
+              {t("Rendered in")} {formatTime(result.ms)}
             </span>
           )}
           <div className="pg-spacer" />
           <span className="pg-status-item">
-            {t.line} {cursor.line}, {t.col} {cursor.col}
+            {t("Ln")} {cursor.line}, {t("Col")} {cursor.col}
           </span>
           <span className="pg-status-item">{leftTab === "data" ? "JSON" : "bbxlang"}</span>
           {bbxlang && <span className="pg-status-item">v{bbxlang.version}</span>}

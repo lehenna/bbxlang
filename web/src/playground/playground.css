@@ -637,26 +637,6 @@ button.pg-status-item:hover {
 .pg-nav {
   color: var(--muted);
 }
-.pg-lang {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 32px;
-  padding: 0 10px;
-  border-radius: 999px;
-  font: 700 11px var(--mono);
-  letter-spacing: 0.06em;
-  color: var(--fg-2);
-  transition: background-color 0.2s;
-}
-.pg-lang:hover {
-  background: color-mix(in srgb, var(--fg) 8%, transparent);
-  color: var(--fg);
-}
-.pg-lang .ic {
-  width: 15px;
-  height: 15px;
-}
 .pg-tabs [role="tab"] .ic {
   width: 14px;
   height: 14px;
@@ -687,5 +667,35 @@ button.pg-status-item:hover {
   .pg-sep,
   .pg-gh {
     display: none;
+  }
+}
+
+/* Sillar pieces in the top bar. */
+.pg-top .sl-button {
+  gap: 6px;
+  white-space: nowrap;
+}
+.pg-top .sl-language-menu > ul {
+  right: 0;
+  left: auto;
+}
+@media (max-width: 1080px) {
+  .pg-group .sl-button span {
+    display: none;
+  }
+}
+@media (max-width: 800px) {
+  .pg-top .sl-button {
+    min-width: 34px;
+    padding-inline: 8px;
+  }
+  .pg-top .sl-button span {
+    display: none;
+  }
+  /* Only the globe: the name stays for screen readers. */
+  .pg-top .sl-language-menu > summary {
+    gap: 0;
+    padding: 8px;
+    font-size: 0;
   }
 }

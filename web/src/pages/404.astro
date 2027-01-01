@@ -1,0 +1,37 @@
+---
+import Base from "../layouts/Base.astro";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+import { Button } from "../ui";
+import { translator } from "../i18n";
+import { url } from "../site";
+import art from "../assets/brackets.svg?raw";
+
+// GitHub Pages serves this one file for every missing address, so it is in English.
+const t = translator("en");
+---
+
+<Base lang="en" title={`${t("Page not found")} — bbxlang`}>
+  <Nav lang="en" />
+  <main id="main" class="wrap lost">
+    <Fragment set:html={art} />
+    <h1>{t("Page not found")}</h1>
+    <p>{t("This page does not exist, or it moved.")}</p>
+    <Button href={url("/")} variant="accent">{t("Back home")}</Button>
+  </main>
+  <Footer lang="en" />
+</Base>
+
+<style>
+  .lost {
+    display: grid;
+    justify-items: center;
+    gap: 12px;
+    padding: 96px 0;
+    text-align: center;
+  }
+  .lost h1,
+  .lost p {
+    margin: 0;
+  }
+</style>

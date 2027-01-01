@@ -3,144 +3,57 @@ import { lint } from "bbxlang";
 import { render } from "@bbxlang/html";
 import "@bbxlang/html/bbxlang.css";
 import Base from "../layouts/Base.astro";
-import Logo from "./Logo.astro";
 import Nav from "./Nav.astro";
 import Footer from "./Footer.astro";
 import CodeTabs from "./CodeTabs.astro";
 import Icon from "./Icon.astro";
 import { highlight } from "../lib/highlight";
-import { localePath, t, type Lang } from "../i18n/ui";
+import { landingExamples } from "../lib/examples";
+import { localePath, translator, type Lang } from "../i18n";
+import { Badge, Button, CodeBox, Kicker, TabsList, TabsTrigger } from "../ui";
 import { REPO, withBase } from "../site";
+import art from "../assets/brackets.svg?raw";
 
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
-const s = t(lang);
-const es = lang === "es";
+const t = translator(lang);
 const docs = (p = "") => localePath(lang, `/docs/${p}`);
 
 // ── Examples: rendered by the real engine at build time ────────────────
-const products = es
-  ? [
-      { id: 1, name: "Cuaderno", price: 12, image: "/demo/notebook.svg", description: "A5, hojas punteadas." },
-      { id: 2, name: "Auriculares", price: 59, image: "/demo/headphones.svg", description: "Inalámbricos, 30 h de batería." },
-    ]
-  : [
-      { id: 1, name: "Notebook", price: 12, image: "/demo/notebook.svg", description: "A5, dotted pages." },
-      { id: 2, name: "Headphones", price: 59, image: "/demo/headphones.svg", description: "Wireless, 30 hours of battery." },
-    ];
-const data = { user: { name: "Ada", isAdmin: true }, cart: { count: 3, total: 54 }, products, tasks: es ? ["Analizar", "Validar", "Renderizar"] : ["Parse", "Check", "Render"] };
+const { data, heroCode, tour } = landingExamples(t);
 
-const heroCode = es
-  ? `[h3]Hola, {{user.name}}[/h3]
-Tienes [b]{{cart.count}}[/b] productos en el carrito.
+const principles = [
+  { icon: "feather", title: t("Familiar first"), text: t("If you know [b] and [url=…], you know bbxlang. There is one new idea, {{values}}, and it looks like everything else.") },
+  { icon: "shield", title: t("Safe by construction"), text: t("There is no raw HTML. Every value is escaped and every URL, color and size goes through an allow-list. Untrusted input stays harmless.") },
+  { icon: "layers", title: t("Logic-less on purpose"), text: t("Conditions and loops, but no arithmetic and no function calls. Your data does the work, so templates stay short and easy to review.") },
+  { icon: "plug", title: t("Explicit actions"), text: t("Interactivity is declared, not scripted. A button names an action, and your code decides what it does.") },
+  { icon: "sparkle", title: t("Errors that teach"), text: t("Every problem has a line, a column and a hint, like “did you mean [card]?”. Most lint rules fix themselves.") },
+  { icon: "box", title: t("One core, everywhere"), text: t("One Rust crate parses, checks, lints, formats and renders. The same engine runs in Node, the browser and the CLI.") },
+] as const;
 
-[if {{cart.total >= 50}}]
-  [alert type=success]¡Envío gratis desbloqueado![/alert]
-[/if]
-
-[grid cols=2 gap=sm]
-  [each {{products}} as=p]
-    [card title={{p.name}} image={{p.image}}]
-      {{p.description}}
-      [button action=cart.add value={{p.id}}]Añadir · {{p.price}} €[/button]
-    [/card]
-  [/each]
-[/grid]`
-  : `[h3]Hello, {{user.name}}[/h3]
-You have [b]{{cart.count}}[/b] items in your cart.
-
-[if {{cart.total >= 50}}]
-  [alert type=success]Free shipping unlocked![/alert]
-[/if]
-
-[grid cols=2 gap=sm]
-  [each {{products}} as=p]
-    [card title={{p.name}} image={{p.image}}]
-      {{p.description}}
-      [button action=cart.add value={{p.id}}]Add · {{p.price}} €[/button]
-    [/card]
-  [/each]
-[/grid]`;
-
-const tour = [
-  es
-    ? `[!-- El BBCode de siempre funciona tal cual --]
-[b]Negrita[/b], [i]cursiva[/i] y [url=https://example.com]enlaces[/url].
-
-[quote=Ada]La máquina podría componer música.[/quote]
-
-[list]
-[*] Sin nada que desaprender
-[*] Sin nada que migrar
-[/list]`
-    : `[!-- Classic BBCode works as is --]
-[b]Bold[/b], [i]italic[/i] and [url=https://example.com]links[/url].
-
-[quote=Ada]The engine might compose music.[/quote]
-
-[list]
-[*] Nothing to unlearn
-[*] Nothing to migrate
-[/list]`,
-  es
-    ? `Hola [b]{{user.name}}[/b], tienes {{cart.count}} productos.
-
-[!-- Los valores también funcionan en atributos --]
-[badge type=info]{{products.length}} en oferta[/badge]
-[badge]Primero: {{products.0.name}}[/badge]`
-    : `Hi [b]{{user.name}}[/b], you have {{cart.count}} items.
-
-[!-- Values work in attributes too --]
-[badge type=info]{{products.length}} on sale[/badge]
-[badge]First: {{products.0.name}}[/badge]`,
-  es
-    ? `[if {{user.isAdmin}}]
-  [alert type=warning title="Modo administrador"]Puedes editarlo todo.[/alert]
-[/if]
-
-[list=1]
-  [each {{tasks}} as=t]
-    [*] {{t}}
-  [empty]
-    [*] Nada pendiente
-  [/each]
-[/list]`
-    : `[if {{user.isAdmin}}]
-  [alert type=warning title="Admin mode"]You can edit everything.[/alert]
-[/if]
-
-[list=1]
-  [each {{tasks}} as=t]
-    [*] {{t}}
-  [empty]
-    [*] Nothing to do
-  [/each]
-[/list]`,
-  es
-    ? `[tabs]
-  [tab title="Producto"]
-    [card title={{products.0.name}}]
-      {{products.0.description}}
-      [button action=cart.add value=1]Añadir al carrito[/button]
-    [/card]
-  [/tab]
-  [tab title="Envío"]Gratis desde 50 €.[/tab]
-[/tabs]`
-    : `[tabs]
-  [tab title="Product"]
-    [card title={{products.0.name}}]
-      {{products.0.description}}
-      [button action=cart.add value=1]Add to cart[/button]
-    [/card]
-  [/tab]
-  [tab title="Shipping"]Free over 50 €.[/tab]
-[/tabs]`,
+const tourSteps = [
+  { title: t("Classic BBCode"), text: t("Bold, links, quotes, lists, code. Valid from day one.") },
+  { title: t("Values"), text: t("{{paths}} insert your data, always escaped.") },
+  { title: t("Logic"), text: t("[if] and [each] with a tiny, readable expression syntax.") },
+  { title: t("Components"), text: t("Cards, alerts, tabs, forms and actions with semantic HTML.") },
 ];
-
-const steps = s.language.steps.map((st, i) => ({ ...st, code: highlight(tour[i]), out: withBase(render(tour[i], data)) }));
+const steps = tourSteps.map((st, i) => ({ ...st, code: highlight(tour[i]), out: withBase(render(tour[i], data)) }));
 const hero = { code: highlight(heroCode), out: withBase(render(heroCode, data)) };
+
+const tools = [
+  { cmd: "check", text: t("Errors and warnings with line, column and hints.") },
+  { cmd: "lint --fix", text: t("Accessibility and style rules, with autofix.") },
+  { cmd: "fmt", text: t("Consistent, idempotent formatting for every file.") },
+  { cmd: "render", text: t("Safe HTML from a template and JSON data.") },
+];
+const stats = [
+  { value: "50 MB/s", label: t("parsing speed") },
+  { value: "30 µs", label: t("to render 100 products") },
+  { value: "< 3 KB", label: t("browser runtime (gzip)") },
+  { value: "0", label: t("panics on random input") },
+];
 
 // ── Toolchain: real diagnostics from the linter ─────────────────────────
 const lintSrc = `[crad title="Hi"]\n  [img]https://example.com/a.png[/img]\n[/crad]\n[url=javascript:alert(1)]Free gift[/url]`;
@@ -165,33 +78,29 @@ const terminal = [
 <Base lang={lang}>
   <Nav lang={lang} />
 
-  <main>
+  <main id="main">
     <!-- ── Hero ───────────────────────────────────────────── -->
     <section class="hero glow-bg">
       <div class="wrap hero-inner">
         <div class="hero-copy">
-          <span class="chip"><span class="dot"></span>{s.hero.chip}</span>
-          <Logo class="hero-logo" />
-          <h1>{s.hero.title}</h1>
-          <p class="lead">{s.hero.lead}</p>
+          <Badge tone="accent">{t("Open source · MIT")}</Badge>
+          <h1 class="bracket">{t("BBCode on steroids.")}</h1>
+          <p class="lead">{t("A markup language for content people write and apps render. Every BBCode post is already valid bbxlang. Add data, logic, components and actions, and get safe HTML anywhere.")}</p>
           <div class="cta">
-            <a class="btn btn-accent" href={docs()}><Icon name="book" />{s.hero.start}<Icon name="arrow" class="ic arrow" /></a>
-            <a class="btn btn-ghost" href={localePath(lang, "/playground/")}><Icon name="play" />{s.nav.playground}</a>
+            <Button href={docs()} variant="accent" size="lg">{t("Get started")}</Button>
+            <Button href={localePath(lang, "/playground/")} variant="outline" size="lg">{t("Open the playground")}</Button>
           </div>
-          <button class="install" type="button" data-copy="npm install @bbxlang/html" aria-label={`${s.hero.copy}: npm install @bbxlang/html`}>
-            <span class="prompt">$</span> npm install @bbxlang/html
-            <span class="install-copy"><Icon name="copy" /><span data-copy-label={s.hero.copied}>{s.hero.copy}</span></span>
-          </button>
+          <div class="install"><CodeBox text="npm install @bbxlang/html" label={t("Copy")} /></div>
         </div>
 
         <div class="window">
           <div class="window-bar">
             <span class="dots"><i></i><i></i><i></i></span>
-            <span class="window-file"><Icon name="code" />{s.hero.file}</span>
+            <span class="window-file"><Icon name="code" />post.bbx</span>
           </div>
           <pre class="window-code"><code set:html={hero.code} /></pre>
           <div class="window-out">
-            <span class="kicker"><Icon name="eye" />{s.hero.result}</span>
+            <span class="kicker"><Icon name="eye" />{t("Result")}</span>
             <div class="bbx-frame out" set:html={hero.out} />
           </div>
         </div>
@@ -201,25 +110,24 @@ const terminal = [
     <!-- ── 01 Philosophy ──────────────────────────────────── -->
     <section class="section wrap" id="philosophy">
       <header class="sec-head">
-        <span class="kicker"><b>01</b> / {s.philosophy.kicker}</span>
-        <span class="kicker meta">{s.philosophy.meta}</span>
+        <Kicker index="01">/ {t("Philosophy")}</Kicker>
       </header>
       <div class="split">
         <div>
-          <h2>{s.philosophy.title}</h2>
+          <h2 class="bracket">{t("Markup for people. Rules for machines.")}</h2>
         </div>
         <div>
-          <p class="sec-lead">{s.philosophy.lead}</p>
-          <a class="link" href={docs("philosophy/")}>{s.philosophy.more}<Icon name="arrow" class="ic arrow" /></a>
+          <p class="sec-lead">{t("BBCode won the forums because anyone could write it. It lost the modern web because it could not do much else. bbxlang keeps what made it great, the brackets that every moderator, gamer and blogger already knows, and adds only what real apps need, without giving authors a way to break the page.")}</p>
+          <a class="link" href={docs("philosophy/")}>{t("Read the full philosophy")}<Icon name="arrow" class="ic arrow" /></a>
         </div>
       </div>
       <div class="principles">
         {
-          s.philosophy.items.map((p, i) => (
+          principles.map((p, i) => (
             <article class="principle">
               <div class="principle-top">
                 <span class="principle-icon">
-                  <Icon name={p.icon as "shield"} />
+                  <Icon name={p.icon} />
                 </span>
                 <span class="principle-n">{String(i + 1).padStart(2, "0")}</span>
               </div>
@@ -234,41 +142,42 @@ const terminal = [
     <!-- ── 02 Language ────────────────────────────────────── -->
     <section class="section wrap" id="language">
       <header class="sec-head">
-        <span class="kicker"><b>02</b> / {s.language.kicker}</span>
-        <span class="kicker meta">{s.language.meta}</span>
+        <Kicker index="02">/ {t("The language")}</Kicker>
       </header>
       <div class="split">
-        <h2>{s.language.title}</h2>
+        <h2 class="bracket">{t("One new idea. Everything else is BBCode.")}</h2>
         <div>
-          <p class="sec-lead">{s.language.lead}</p>
-          <a class="link" href={docs("syntax/")}>{s.language.docs}<Icon name="arrow" class="ic arrow" /></a>
+          <p class="sec-lead">{t("Start with the posts you already have. Add values, then logic, then components, only where you need them.")}</p>
+          <a class="link" href={docs("syntax/")}>{t("Language guide")}<Icon name="arrow" class="ic arrow" /></a>
         </div>
       </div>
 
-      <div class="tour" data-tour>
-        <div class="tour-steps" role="tablist">
+      <div class="sl-tabs tour" data-sl="tabs" data-orientation="vertical">
+        <TabsList label={t("Language guide")} orientation="vertical">
           {
             steps.map((st, i) => (
-              <button class="tour-step" role="tab" type="button" aria-selected={i === 0 ? "true" : "false"} data-step={i}>
+              <TabsTrigger value={String(i)} selected={i === 0}>
                 <span class="tour-n">{String(i + 1).padStart(2, "0")}</span>
-                <span>
+                <span class="tour-text">
                   <strong>{st.title}</strong>
                   <small>{st.text}</small>
                 </span>
-              </button>
+              </TabsTrigger>
             ))
           }
-        </div>
+        </TabsList>
         {
           steps.map((st, i) => (
-            <div class="tour-panel" role="tabpanel" data-panel={i} hidden={i !== 0}>
-              <pre class="tour-code"><code set:html={st.code} /></pre>
-              <div class="tour-out">
-                <span class="kicker">
-                  <Icon name="eye" />
-                  {s.hero.result}
-                </span>
-                <div class="bbx-frame out" set:html={st.out} />
+            <div role="tabpanel" data-value={String(i)} hidden={i !== 0}>
+              <div class="tour-panel">
+                <pre class="tour-code"><code set:html={st.code} /></pre>
+                <div class="tour-out">
+                  <span class="kicker">
+                    <Icon name="eye" />
+                    {t("Result")}
+                  </span>
+                  <div class="bbx-frame out" set:html={st.out} />
+                </div>
               </div>
             </div>
           ))
@@ -279,20 +188,19 @@ const terminal = [
     <!-- ── 03 Tooling ─────────────────────────────────────── -->
     <section class="section wrap" id="tooling">
       <header class="sec-head">
-        <span class="kicker"><b>03</b> / {s.tooling.kicker}</span>
-        <span class="kicker meta">{s.tooling.meta}</span>
+        <Kicker index="03">/ {t("Toolchain")}</Kicker>
       </header>
       <div class="split">
-        <h2>{s.tooling.title}</h2>
+        <h2 class="bracket">{t("A complete toolchain in one crate.")}</h2>
         <div>
-          <p class="sec-lead">{s.tooling.lead}</p>
-          <a class="link" href={docs("tooling/")}>{s.tooling.docs}<Icon name="arrow" class="ic arrow" /></a>
+          <p class="sec-lead">{t("Parser, checker, linter with autofix, formatter and renderer. The same diagnostics in your editor, your CI and your app.")}</p>
+          <a class="link" href={docs("tooling/")}>{t("Tooling guide")}<Icon name="arrow" class="ic arrow" /></a>
         </div>
       </div>
       <div class="tooling">
         <ul class="tools">
           {
-            s.tooling.tools.map((tool) => (
+            tools.map((tool) => (
               <li>
                 <code>
                   <Icon name="terminal" />
@@ -307,7 +215,7 @@ const terminal = [
       </div>
       <dl class="stats">
         {
-          s.tooling.stats.map((st) => (
+          stats.map((st) => (
             <div>
               <dt>{st.label}</dt>
               <dd>{st.value}</dd>
@@ -320,12 +228,11 @@ const terminal = [
     <!-- ── 04 Install ─────────────────────────────────────── -->
     <section class="section wrap" id="install">
       <header class="sec-head">
-        <span class="kicker"><b>04</b> / {s.install.kicker}</span>
-        <span class="kicker meta">{s.install.meta}</span>
+        <Kicker index="04">/ {t("Install")}</Kicker>
       </header>
       <div class="split">
-        <h2>{s.install.title}</h2>
-        <p class="sec-lead">{s.install.lead}</p>
+        <h2 class="bracket">{t("Ready in one command.")}</h2>
+        <p class="sec-lead">{t("Use it from JavaScript or TypeScript through WebAssembly, from Rust as a crate, or from the command line. React and Astro have their own packages.")}</p>
       </div>
       <CodeTabs lang={lang} />
     </section>
@@ -333,12 +240,13 @@ const terminal = [
     <!-- ── Closing ────────────────────────────────────────── -->
     <section class="wrap closing">
       <div class="closing-card glow-bg">
-        <h2>{s.closing.title}</h2>
-        <p>{s.closing.lead}</p>
+        <Fragment set:html={art} />
+        <h2>{t("Write your first .bbx")}</h2>
+        <p>{t("No install needed. The playground runs the real engine in your browser.")}</p>
         <div class="cta">
-          <a class="btn btn-accent" href={localePath(lang, "/playground/")}><Icon name="play" />{s.closing.playground}</a>
-          <a class="btn btn-ghost" href={docs()}><Icon name="book" />{s.closing.docs}</a>
-          <a class="btn btn-ghost" href={REPO} target="_blank" rel="noopener"><Icon name="github" />GitHub<Icon name="external" class="ic arrow" /></a>
+          <Button href={localePath(lang, "/playground/")} variant="accent" size="lg">{t("Open the playground")}</Button>
+          <Button href={docs()} variant="outline" size="lg">{t("Read the docs")}</Button>
+          <Button href={REPO} variant="ghost" size="lg">GitHub</Button>
         </div>
       </div>
     </section>
@@ -348,19 +256,12 @@ const terminal = [
 </Base>
 
 <script>
-  for (const root of document.querySelectorAll<HTMLElement>("[data-tour]")) {
-    const tabs = root.querySelectorAll<HTMLButtonElement>("[data-step]");
-    tabs.forEach((tab) =>
-      tab.addEventListener("click", () => {
-        tabs.forEach((x) => x.setAttribute("aria-selected", String(x === tab)));
-        root.querySelectorAll<HTMLElement>("[data-panel]").forEach((p) => (p.hidden = p.dataset.panel !== tab.dataset.step));
-      }),
-    );
-  }
   // The rendered examples are static: hydrate tabs, and make actions show a tiny pulse instead of doing nothing.
-  import("@bbxlang/html/runtime").then(({ hydrate }) => {
+  document.addEventListener("astro:page-load", async () => {
+    const { hydrate } = await import("@bbxlang/html/runtime");
     for (const el of document.querySelectorAll<HTMLElement>(".bbx-frame")) {
       hydrate(el, {
+        // Dates in the language of the page.
         actions: new Proxy({}, { get: () => (_v: unknown, e?: Event) => (e?.currentTarget as HTMLElement | undefined)?.animate?.([{ transform: "scale(.94)" }, { transform: "none" }], 260) }),
       });
     }
@@ -390,20 +291,6 @@ const terminal = [
       transform: translateY(12px);
     }
   }
-  .dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--accent);
-    box-shadow: 0 0 0 3px var(--accent-bg);
-  }
-  .hero :global(.hero-logo) {
-    display: block;
-    width: min(200px, 48vw);
-    height: auto;
-    margin: 32px 0 28px;
-    color: var(--fg);
-  }
   h1 {
     margin: 0;
     font-size: clamp(40px, 6vw, 68px);
@@ -424,41 +311,8 @@ const terminal = [
     margin-top: 32px;
   }
   .install {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
+    max-width: 440px;
     margin-top: 20px;
-    padding: 8px 8px 8px 16px;
-    border: 1px dashed var(--line-2);
-    border-radius: 12px;
-    background: var(--surface);
-    color: var(--fg-2);
-    font: 500 14px var(--mono);
-    cursor: pointer;
-  }
-  .install:hover {
-    border-style: solid;
-  }
-  .prompt {
-    color: var(--accent);
-  }
-  .install-copy {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    margin-left: 8px;
-    padding: 5px 10px;
-    border-radius: 8px;
-    background: var(--bg-2);
-    font: 600 12px var(--sans);
-    color: var(--muted);
-  }
-  .install-copy :global(.ic) {
-    width: 13px;
-    height: 13px;
-  }
-  .install[data-done] .install-copy {
-    color: var(--accent);
   }
 
   /* The editor window */
@@ -544,10 +398,6 @@ const terminal = [
     height: 1px;
     background: var(--line);
   }
-  .sec-head .meta {
-    order: 2;
-    color: var(--muted-2);
-  }
   .split {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -628,54 +478,27 @@ const terminal = [
 
   /* Tour */
   .tour {
-    display: grid;
-    grid-template-columns: 300px minmax(0, 1fr);
-    gap: 16px;
+    grid-template-columns: 300px minmax(0, 1fr) !important;
+    gap: 0 16px;
   }
-  .tour-steps {
-    display: grid;
-    align-content: start;
-    gap: 8px;
-  }
-  .tour-step {
-    appearance: none;
-    display: flex;
+  .tour :global([role="tab"]) {
     gap: 14px;
-    padding: 16px;
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    background: var(--surface);
-    color: inherit;
-    font: inherit;
+    padding: 14px 16px;
     text-align: left;
-    cursor: pointer;
-    transition:
-      border-color 0.2s,
-      background-color 0.2s;
-  }
-  .tour-step:hover {
-    border-color: var(--line-2);
-  }
-  .tour-step[aria-selected="true"] {
-    border-color: var(--fg);
-    box-shadow: var(--shadow);
+    white-space: normal;
   }
   .tour-n {
     font: 700 12px/22px var(--mono);
     color: var(--muted-2);
   }
-  .tour-step[aria-selected="true"] .tour-n {
-    color: var(--accent);
-  }
-  .tour-step strong {
+  .tour-text strong {
     display: block;
     font-size: 15px;
   }
-  .tour-step small {
+  .tour-text small {
     display: block;
     margin-top: 2px;
-    font-size: 13px;
-    line-height: 1.5;
+    font: 400 13px/1.5 var(--sans);
     color: var(--muted);
   }
   .tour-panel {
@@ -686,9 +509,6 @@ const terminal = [
     overflow: hidden;
     background: var(--surface);
     min-height: 340px;
-  }
-  .tour-panel[hidden] {
-    display: none;
   }
   .tour-code {
     margin: 0;
@@ -836,12 +656,9 @@ const terminal = [
       grid-template-columns: 1fr 1fr;
     }
     .tour {
-      grid-template-columns: 1fr;
+      display: block !important;
     }
-    .tour-steps {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-    .tour-step small {
+    .tour-text small {
       display: none;
     }
     .stats {
@@ -859,14 +676,8 @@ const terminal = [
     .tour-panel {
       grid-template-columns: 1fr;
     }
-    .tour-steps {
-      grid-template-columns: 1fr 1fr;
-    }
     .section {
       padding-top: 80px;
-    }
-    .sec-head .meta {
-      display: none;
     }
   }
 </style>

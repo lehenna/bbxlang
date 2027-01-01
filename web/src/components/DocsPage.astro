@@ -6,7 +6,8 @@ import Footer from "./Footer.astro";
 import Icon from "./Icon.astro";
 import { groups, pages } from "../docs/nav";
 import { renderDoc } from "../lib/docs";
-import { localePath, t, type Lang } from "../i18n/ui";
+import { localePath, translator, type Lang } from "../i18n";
+import { PrevNext, SideNavRoot, TableOfContentsRoot } from "../ui";
 import { REPO } from "../site";
 
 interface Props {
@@ -14,95 +15,74 @@ interface Props {
   slug: string;
 }
 const { lang, slug } = Astro.props;
-const s = t(lang);
+const t = translator(lang);
 const i = pages.findIndex((p) => p.slug === slug);
 const page = pages[i];
 const prev = pages[i - 1];
 const next = pages[i + 1];
 const href = (p: { slug: string }) => localePath(lang, `/docs/${p.slug ? `${p.slug}/` : ""}`);
 const group = groups.find((g) => g.pages.includes(page))!;
-const { html, toc } = renderDoc(lang, slug, { result: s.docs.result, copy: s.docs.copy });
+const { html, toc } = renderDoc(lang, slug);
 const editUrl = `${REPO}/edit/main/web/src/docs/${lang}/${slug || "index"}.bbx`;
 ---
 
-<Base lang={lang} title={`${page.title[lang]} — bbxlang`} description={page.description[lang]}>
+<Base lang={lang} title={`${t(page.title)} — bbxlang`} description={t(page.description)}>
   <Nav lang={lang} active="docs" />
 
   <div class="docs wrap">
-    <aside class="sidebar" aria-label={s.docs.title}>
+    <aside class="sidebar" aria-label={t("Documentation")}>
       <details class="side-toggle" open>
-        <summary><Icon name="menu" />{s.docs.title}<Icon name="chevron" class="ic chev" /></summary>
-        <nav>
-          {
-            groups.map((g) => (
-              <div class="side-group">
-                <h2>{g.title[lang]}</h2>
-                {g.pages.map((p) => (
-                  <a href={href(p)} aria-current={p.slug === slug ? "page" : undefined}>
-                    {p.title[lang]}
-                  </a>
-                ))}
-              </div>
-            ))
-          }
-        </nav>
+        <summary><Icon name="menu" />{t("Documentation")}<Icon name="chevron" class="ic chev" /></summary>
+        {
+          groups.map((g) => (
+            <SideNavRoot title={t(g.title)}>
+              {g.pages.map((p) => (
+                <li>
+                  <a href={href(p)} aria-current={p.slug === slug ? "page" : undefined}>{t(p.title)}</a>
+                </li>
+              ))}
+            </SideNavRoot>
+          ))
+        }
       </details>
     </aside>
 
-    <main class="content">
+    <main class="content" id="main">
       <header class="doc-head">
-        <span class="kicker">{group.title[lang]}</span>
-        <h1>{page.title[lang]}</h1>
-        <p class="doc-desc">{page.description[lang]}</p>
+        <span class="kicker">{t(group.title)}</span>
+        <h1 class="bracket">{t(page.title)}</h1>
+        <p class="doc-desc">{t(page.description)}</p>
       </header>
 
       <article class="prose bbx-frame" set:html={html} />
 
       <footer class="doc-foot">
-        <a class="link edit" href={editUrl} target="_blank" rel="noopener"><Icon name="github" />{s.docs.edit}</a>
-        <nav class="pager">
-          {
-            prev && (
-              <a class="pager-link" href={href(prev)}>
-                <small>
-                  <Icon name="left" />
-                  {s.docs.prev}
-                </small>
-                <span>{prev.title[lang]}</span>
-              </a>
-            )
-          }
-          {
-            next && (
-              <a class="pager-link next" href={href(next)}>
-                <small>
-                  {s.docs.next}
-                  <Icon name="right" />
-                </small>
-                <span>{next.title[lang]}</span>
-              </a>
-            )
-          }
-        </nav>
+        <a class="link edit" href={editUrl} target="_blank" rel="noopener"><Icon name="github" />{t("Edit this page")}</a>
+        <PrevNext
+          label={t("Pages")}
+          previousLabel={t("Previous")}
+          nextLabel={t("Next")}
+          previous={prev && { label: t(prev.title), href: href(prev) }}
+          next={next && { label: t(next.title), href: href(next) }}
+        />
       </footer>
     </main>
 
-    <aside class="toc" aria-label={s.docs.onThisPage}>
+    <aside class="toc">
       {
         toc.length > 0 && (
-          <nav>
-            <h2>{s.docs.onThisPage}</h2>
+          <TableOfContentsRoot title={t("On this page")}>
             {toc.map((h) => (
-              <a href={`#${h.id}`} class={`l${h.level}`} data-toc={h.id}>
-                {h.text}
-              </a>
+              <li class={`l${h.level}`}>
+                <a href={`#${h.id}`}>{h.text}</a>
+              </li>
             ))}
-          </nav>
+          </TableOfContentsRoot>
         )
       }
       <a class="toc-play" href={localePath(lang, "/playground/")}>
         <span class="toc-play-icon"><Icon name="play" /></span>
-        <span class="toc-play-text">{s.docs.tryIt}</span>
+        <span class="toc-play-text">{t("Try it in the playground")}</span>
         <Icon name="arrow" class="ic arrow" />
       </a>
     </aside>
@@ -112,28 +92,19 @@ const editUrl = `${REPO}/edit/main/web/src/docs/${lang}/${slug || "index"}.bbx`;
 </Base>
 
 <script>
-  // Highlight the section being read in "On this page".
-  const links = new Map([...document.querySelectorAll<HTMLAnchorElement>("[data-toc]")].map((a) => [a.dataset.toc!, a]));
-  const heads = [...links.keys()].map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
-  const onScroll = () => {
-    let current = heads[0]?.id;
-    for (const h of heads) if (h.getBoundingClientRect().top < 120) current = h.id;
-    links.forEach((a, id) => a.classList.toggle("active", id === current));
-  };
-  addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
+  document.addEventListener("astro:page-load", async () => {
+    // On small screens the sidebar starts closed.
+    if (matchMedia("(max-width: 900px)").matches) document.querySelector<HTMLDetailsElement>(".side-toggle")?.removeAttribute("open");
 
-  // Live examples: tabs and actions work, actions only pulse.
-  import("@bbxlang/html/runtime").then(({ hydrate }) => {
+    // Live examples: tabs and actions work, actions only pulse.
+    const { hydrate } = await import("@bbxlang/html/runtime");
     for (const el of document.querySelectorAll<HTMLElement>(".live-frame")) {
       hydrate(el, {
+        // Dates in the language of the page.
         actions: new Proxy({}, { get: () => (_v: unknown, e?: Event) => (e?.currentTarget as HTMLElement | undefined)?.animate?.([{ transform: "scale(.94)" }, { transform: "none" }], 260) }),
       });
     }
   });
-
-  // On small screens the sidebar starts closed.
-  if (matchMedia("(max-width: 900px)").matches) document.querySelector<HTMLDetailsElement>(".side-toggle")?.removeAttribute("open");
 </script>
 
 <style>
@@ -156,38 +127,35 @@ const editUrl = `${REPO}/edit/main/web/src/docs/${lang}/${slug || "index"}.bbx`;
   .side-toggle summary {
     display: none;
   }
-  .side-group {
-    display: grid;
-    gap: 2px;
-    margin-bottom: 24px;
+  .side-toggle :global(.sl-side-nav) {
+    margin-bottom: 20px;
   }
-  .side-group h2,
-  .toc h2 {
-    margin: 0 0 8px;
+  .side-toggle :global(.sl-side-nav ul) {
+    flex-direction: column;
+    gap: 2px;
+  }
+  .side-toggle :global(.sl-side-nav b),
+  .toc :global(.sl-table-of-contents b) {
     font: 700 11px var(--mono);
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--muted-2);
   }
-  .side-group a {
-    padding: 6px 12px;
-    border-radius: 10px;
-    font-size: 14px;
-    color: var(--muted);
-    border-left: 2px solid transparent;
-    transition:
-      color 0.2s,
-      background-color 0.2s;
-  }
-  .side-group a:hover {
-    color: var(--fg);
-    background: var(--hover);
-  }
-  .side-group a[aria-current="page"] {
+  .side-toggle :global(a[aria-current="page"]) {
     color: var(--fg);
     font-weight: 600;
-    background: var(--surface);
     box-shadow: inset 2px 0 0 var(--accent);
+  }
+  .toc :global(.sl-table-of-contents) {
+    margin-bottom: 20px;
+  }
+  .toc :global(.sl-table-of-contents ul) {
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13px;
+  }
+  .toc :global(li.l3) {
+    padding-left: 12px;
   }
 
   /* TOC */

@@ -1,156 +1,42 @@
 ---
 import Logo from "./Logo.astro";
 import Icon from "./Icon.astro";
+import { LanguageMenu, NavbarRoot, ThemeToggle } from "../ui";
 import { REPO } from "../site";
-import { localePath, switchLang, t, type Lang } from "../i18n/ui";
+import { LANG_NAMES, LANGS, localePath, switchLang, translator, type Lang } from "../i18n";
 
 interface Props {
   lang: Lang;
   active?: "docs" | "playground";
 }
 const { lang, active } = Astro.props;
-const s = t(lang).nav;
-const other: Lang = lang === "en" ? "es" : "en";
+const t = translator(lang);
 const links = [
-  { id: "docs", href: localePath(lang, "/docs/"), label: s.docs, icon: "book" },
-  { id: "playground", href: localePath(lang, "/playground/"), label: s.playground, icon: "play" },
-] as const;
+  { id: "docs", href: localePath(lang, "/docs/"), label: t("Docs") },
+  { id: "playground", href: localePath(lang, "/playground/"), label: t("Playground") },
+];
+const languages = LANGS.map((l) => ({ label: LANG_NAMES[l], href: switchLang(Astro.url.pathname, l), current: l === lang }));
 ---
 
-<header class="nav">
-  <nav class="nav-inner" aria-label="Main">
-    <a href={localePath(lang, "/")} class="nav-logo" aria-label={s.home}><Logo /></a>
-    <div class="nav-links">
-      {
-        links.map((l) => (
-          <a href={l.href} class:list={["nav-link", { active: active === l.id }]} aria-current={active === l.id ? "page" : undefined}>
-            <Icon name={l.icon} />
-            <span>{l.label}</span>
-          </a>
-        ))
-      }
-    </div>
-    <div class="nav-tools">
-      <a class="lang" href={switchLang(Astro.url.pathname, other)} hreflang={other} lang={other} aria-label={`${s.lang}: ${other.toUpperCase()}`}>
-        <Icon name="globe" />
-        {other.toUpperCase()}
-      </a>
-      <button class="icon-btn" type="button" data-theme-toggle aria-label={s.theme} title={s.theme}>
-        <Icon name="sun" class="ic only-dark" />
-        <Icon name="moon" class="ic only-light" />
-      </button>
-      <a class="icon-btn" href={REPO} target="_blank" rel="noopener" aria-label={s.github} title={s.github}>
-        <Icon name="github" />
-      </a>
-    </div>
-  </nav>
-</header>
+<NavbarRoot label={t("Main")} menuLabel={t("Menu")} id="site-nav">
+  <a slot="brand" href={localePath(lang, "/")} class="nav-logo" aria-label={t("bbxlang home")}><Logo /></a>
+  <ul>
+    {links.map((l) => <li><a href={l.href} aria-current={active === l.id ? "page" : undefined}>{l.label}</a></li>)}
+  </ul>
+  <Fragment slot="actions">
+    <LanguageMenu items={languages} label={t("Language")} />
+    <ThemeToggle aria-label={t("Toggle theme")} data-tip={t("Toggle theme")} />
+    <a class="icon-btn" href={REPO} target="_blank" rel="noopener" aria-label="GitHub" data-tip="GitHub"><Icon name="github" /></a>
+  </Fragment>
+</NavbarRoot>
 
 <style>
-  .nav {
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    height: 64px;
-    background: color-mix(in srgb, var(--bg) 78%, transparent);
-    backdrop-filter: saturate(160%) blur(16px);
-    -webkit-backdrop-filter: saturate(160%) blur(16px);
-    border-bottom: 1px solid var(--line);
-  }
-  .nav-inner {
-    display: flex;
-    align-items: center;
-    gap: 24px;
-    width: var(--wrap);
-    height: 100%;
-    margin-inline: auto;
-  }
   .nav-logo {
+    display: flex;
     color: var(--fg);
   }
   .nav-logo :global(svg) {
-    display: block;
     height: 22px;
     width: auto;
-  }
-  .nav-links {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    padding: 4px;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    background: var(--surface);
-  }
-  .nav-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    height: 32px;
-    padding: 0 14px;
-    border-radius: 999px;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--muted);
-    transition:
-      color 0.2s,
-      background-color 0.2s;
-  }
-  .nav-link :global(.ic) {
-    width: 15px;
-    height: 15px;
-  }
-  .nav-link:hover {
-    color: var(--fg);
-  }
-  .nav-link.active {
-    background: var(--fg);
-    color: var(--bg);
-  }
-  .nav-tools {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-left: auto;
-  }
-  .lang {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    height: 36px;
-    padding: 0 12px;
-    border-radius: 999px;
-    border: 1px solid var(--line);
-    background: var(--surface);
-    font: 700 11px var(--mono);
-    letter-spacing: 0.06em;
-    color: var(--fg-2);
-    transition: border-color 0.2s;
-  }
-  .lang:hover {
-    border-color: var(--line-2);
-    color: var(--fg);
-  }
-  .lang :global(.ic) {
-    width: 15px;
-    height: 15px;
-  }
-  :global(:root:not([data-theme="dark"]) .only-dark),
-  :global(:root[data-theme="dark"] .only-light) {
-    display: none;
-  }
-  @media (max-width: 560px) {
-    .nav-inner {
-      gap: 12px;
-    }
-    .nav-link {
-      padding: 0 10px;
-    }
-    .nav-link span {
-      display: none;
-    }
-    .nav :global(.icon-btn[href]) {
-      display: none;
-    }
   }
 </style>
