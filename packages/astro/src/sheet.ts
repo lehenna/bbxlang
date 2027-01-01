@@ -46,7 +46,7 @@ const LIVE = /\sdata-bbx-(?:action|tabs|opens|copy|format|countdown)\b/;
 /** Astro draws on the server, and a function cannot go from there to the browser. */
 function noFunctions(actions: unknown) {
   if (actions && typeof actions === "object" && Object.values(actions).some((action) => typeof action === "function"))
-    throw new Error("[bbxlang] In Astro, the actions of a document go in a <script> of the page, with `hydrate`: https://lehenna.github.io/bbxlang/docs/astro/");
+    throw new Error("[bbxlang] In Astro, the actions of a document go in a <script> of the page, with `hydrate`: https://bbxlang.lehenna.com/docs/astro/");
 }
 
 /** A document as an Astro component: its props are its data. Importing a `.bbx` calls this. */

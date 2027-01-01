@@ -3,10 +3,9 @@ import { defineConfig } from "astro/config";
 import react from "@astrojs/react";
 
 export default defineConfig({
-  // GitHub Pages: https://lehenna.github.io/bbxlang/. With a custom domain, set
-  // `site` to it and remove `base`.
-  site: "https://lehenna.github.io",
-  base: "/bbxlang",
+  // The custom domain set in the GitHub Pages settings of the repository.
+  site: process.env.SITE_URL ?? "https://bbxlang.lehenna.com",
+  base: process.env.SITE_BASE ?? "/",
   trailingSlash: "always",
   integrations: [react()],
   devToolbar: { enabled: false },

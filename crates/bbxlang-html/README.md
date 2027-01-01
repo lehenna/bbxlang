@@ -16,7 +16,7 @@ The HTML uses `bbx-*` classes, styled by `bbxlang.css` in the npm package
 
 ## Links
 
-- [Documentation](https://lehenna.github.io/bbxlang/docs/) and [playground](https://lehenna.github.io/bbxlang/playground/)
+- [Documentation](https://bbxlang.lehenna.com/docs/) and [playground](https://bbxlang.lehenna.com/playground/)
 - [Repository](https://github.com/Lehenna/bbxlang), [changelog](https://github.com/Lehenna/bbxlang/blob/main/CHANGELOG.md) and [migration from 0.3.0](https://github.com/Lehenna/bbxlang/blob/main/docs/migration.md)
 
 MIT © 2026 Lehenna and the bbxlang contributors.

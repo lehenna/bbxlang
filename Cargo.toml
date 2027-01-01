@@ -10,7 +10,7 @@ rust-version = "1.85"
 license = "MIT"
 authors = ["Lehenna", "bbxlang contributors"]
 repository = "https://github.com/Lehenna/bbxlang"
-homepage = "https://lehenna.github.io/bbxlang/"
+homepage = "https://bbxlang.lehenna.com/"
 
 [workspace.dependencies]
 bbxlang = { path = "crates/bbxlang", version = "0.8.0", default-features = false }

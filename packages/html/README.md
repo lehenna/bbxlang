@@ -1,12 +1,12 @@
 <p align="center">
-  <a href="https://lehenna.github.io/bbxlang/">
+  <a href="https://bbxlang.lehenna.com/">
     <img src="https://raw.githubusercontent.com/Lehenna/bbxlang/main/assets/logo.svg" alt="bbxlang" width="160">
   </a>
 </p>
 
 <p align="center">
-  <a href="https://lehenna.github.io/bbxlang/docs/"><strong>Documentation</strong></a> ·
-  <a href="https://lehenna.github.io/bbxlang/playground/"><strong>Playground</strong></a> ·
+  <a href="https://bbxlang.lehenna.com/docs/"><strong>Documentation</strong></a> ·
+  <a href="https://bbxlang.lehenna.com/playground/"><strong>Playground</strong></a> ·
   <a href="https://github.com/Lehenna/bbxlang">GitHub</a>
 </p>
 
@@ -55,7 +55,7 @@ ship the runtime (under 3 KB gzipped) to the browser.
 
 ## Links
 
-- [Documentation](https://lehenna.github.io/bbxlang/docs/) and [playground](https://lehenna.github.io/bbxlang/playground/)
+- [Documentation](https://bbxlang.lehenna.com/docs/) and [playground](https://bbxlang.lehenna.com/playground/)
 - [Repository](https://github.com/Lehenna/bbxlang), [changelog](https://github.com/Lehenna/bbxlang/blob/main/CHANGELOG.md) and [migration from 0.3.0](https://github.com/Lehenna/bbxlang/blob/main/docs/migration.md)
 
 MIT © 2026 Lehenna and the bbxlang contributors.

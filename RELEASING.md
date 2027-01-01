@@ -9,7 +9,7 @@ released together: `bbxlang` and `bbxlang-html` on crates.io, `bbxlang`,
 1. **GitHub:** create the repository `Lehenna/bbxlang` and push `main`.
    - Settings → Pages → Source: **GitHub Actions** (the `Pages` workflow deploys `web/`).
    - Settings → Code security → enable **Private vulnerability reporting** (used by `SECURITY.md`).
-   - Settings → General → set the website to `https://lehenna.github.io/bbxlang/`.
+   - Settings → General → set the website to `https://bbxlang.lehenna.com/`.
 2. **crates.io:** sign in with GitHub at <https://crates.io>, verify your email,
    create an API token (Account Settings → API Tokens, scopes
    `publish-new` and `publish-update`) and run `cargo login`.

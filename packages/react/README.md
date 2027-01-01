@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://lehenna.github.io/bbxlang/">
+  <a href="https://bbxlang.lehenna.com/">
     <img src="https://raw.githubusercontent.com/Lehenna/bbxlang/main/assets/logo.svg" alt="bbxlang" width="160">
   </a>
 </p>
@@ -47,6 +47,6 @@ elements costs React almost nothing. Fields, focus, tabs and open details surviv
 updates. It adds about 3 KB (gzip) to a page whose view is made on the server.
 
 - [Guide](https://github.com/Lehenna/bbxlang/blob/main/docs/react.md) and [Next.js example](https://github.com/Lehenna/bbxlang/tree/main/examples/next)
-- [Documentation of the language](https://lehenna.github.io/bbxlang/docs/)
+- [Documentation of the language](https://bbxlang.lehenna.com/docs/)
 
 MIT © 2026 Lehenna and the bbxlang contributors.

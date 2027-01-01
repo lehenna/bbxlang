@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://lehenna.github.io/bbxlang/">
+  <a href="https://bbxlang.lehenna.com/">
     <img src="https://raw.githubusercontent.com/Lehenna/bbxlang/main/assets/logo.svg" alt="bbxlang" width="160">
   </a>
 </p>
@@ -32,6 +32,6 @@ import Songs from "../sheets/songs.bbx";
 - What the actions do goes in a `<script>` of each page, and those of the whole site, in `src/bbx-actions.ts`.
 - An error in a document stops the build with its file, line and column.
 
-[Guide](https://github.com/Lehenna/bbxlang/blob/main/docs/astro.md) · [Example](https://github.com/Lehenna/bbxlang/tree/main/examples/astro) · [Documentation of the language](https://lehenna.github.io/bbxlang/docs/)
+[Guide](https://github.com/Lehenna/bbxlang/blob/main/docs/astro.md) · [Example](https://github.com/Lehenna/bbxlang/tree/main/examples/astro) · [Documentation of the language](https://bbxlang.lehenna.com/docs/)
 
 MIT © 2026 Lehenna and the bbxlang contributors.

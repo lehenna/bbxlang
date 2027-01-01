@@ -15,7 +15,7 @@ contributing, you agree that your contributions are licensed under the
 - **New features** (tags, attributes, syntax): open an issue first. bbxlang is
   small on purpose (no arithmetic, no functions, no raw HTML), and every
   addition has to stay safe and easy to review. The
-  [philosophy page](https://lehenna.github.io/bbxlang/docs/philosophy/)
+  [philosophy page](https://bbxlang.lehenna.com/docs/philosophy/)
   explains why.
 
 ## Setup
@@ -38,7 +38,7 @@ cargo bench                     # criterion benchmarks
 npm install && npm run build && npm test
 
 # Website (needs the packages built first)
-npm run web                     # http://localhost:4321/bbxlang/
+npm run web                     # http://localhost:4321/
 
 # Demo page
 node examples/serve.mjs         # http://localhost:4173/examples/demo.html
