@@ -41,6 +41,7 @@ Built with [Sillar UI](https://github.com/lehenna/sillarui) (`@sillarui/*`) and 
 ## Before committing
 
 ```sh
+node scripts/check-standards.mjs   # shared rules: commits, versions, language, styling, lint
 cargo fmt --check
 cargo clippy --workspace --all-targets -- -D warnings
 cargo test --workspace

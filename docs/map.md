@@ -54,3 +54,8 @@ Building the packages needs `rustup target add wasm32-unknown-unknown` and `wasm
   (`gen-boxes.mjs`, needs Chrome). Build the packages before running them.
 - Every crate and package shares one version (`node scripts/version.mjs --check`).
 - Publishing is by hand; a push to `main` deploys the website.
+
+## Standards and releases
+
+`scripts/check-standards.mjs` (configured in `scripts/standards.json`) enforces [standards.md](standards.md): run by
+`.github/workflows/standards.yml` and the `.githooks/commit-msg` hook. Publishing: [releasing.md](releasing.md).

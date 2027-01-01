@@ -42,7 +42,7 @@ released together: `bbxlang` and `bbxlang-html` on crates.io, `bbxlang`,
 3. Commit, tag and push:
 
    ```sh
-   git commit -am "Release v0.2.0"
+   git commit -am "chore(release): new version 0.2.0"
    git tag v0.2.0
    git push origin main --tags
    ```

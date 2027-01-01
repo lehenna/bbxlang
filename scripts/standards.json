@@ -1,0 +1,1 @@
+{ "versionFiles": ["Cargo.toml", "crates/*/Cargo.toml", "packages/*/package.json"] }
