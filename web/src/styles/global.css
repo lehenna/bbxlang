@@ -407,3 +407,8 @@ pre {
     margin-bottom: 16px;
   }
 }
+
+.sound-menu {
+  display: grid;
+  gap: 0.75rem;
+}

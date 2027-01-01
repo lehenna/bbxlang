@@ -1,5 +1,6 @@
 ---
 import Logo from "./Logo.astro";
+import { SoundMenu } from "./SoundMenu";
 import Icon from "./Icon.astro";
 import { LanguageMenu, NavbarRoot, ThemeToggle } from "../ui";
 import { REPO } from "../site";
@@ -26,6 +27,7 @@ const languages = LANGS.map((l) => ({ label: LANG_NAMES[l], href: switchLang(Ast
   <Fragment slot="actions">
     <LanguageMenu items={languages} label={t("Language")} />
     <ThemeToggle aria-label={t("Toggle theme")} data-tip={t("Toggle theme")} />
+    <SoundMenu lang={lang} />
     <a class="icon-btn" href={REPO} target="_blank" rel="noopener" aria-label="GitHub" data-tip="GitHub"><Icon name="github" /></a>
   </Fragment>
 </NavbarRoot>

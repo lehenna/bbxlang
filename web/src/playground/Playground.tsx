@@ -5,6 +5,7 @@ import type { ComponentInfo, Diagnostic } from "bbxlang";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { translator, type Lang } from "../i18n";
 import { Button, IconButton, LanguageMenu, ThemeToggle, watch } from "../ui/react";
+import { SoundMenu } from "../components/SoundMenu";
 import { highlightHtml } from "./html";
 import { baseExtensions, bbxExtensions, jsonExtensions } from "./cm";
 import { Editor } from "./Editor";
@@ -18,6 +19,17 @@ type Bbx = typeof import("@bbxlang/html/editor");
 type LeftTab = "template" | "data";
 type RightTab = "preview" | "html" | "problems";
 type Mobile = "template" | "data" | "preview" | "problems";
+
+/** The problem counters have no bucket for hints. */
+const COUNTED_AS = { error: "error", warning: "warning", info: "info", hint: "info" } as const;
+
+/** A small screen shows one pane, so the chosen mobile view picks both tabs. */
+function mobileTabs(mobile: Mobile, right: RightTab): { leftTab: LeftTab; rightTab: RightTab } {
+  const leftTab = mobile === "data" ? "data" : "template";
+  if (mobile === "problems") return { leftTab, rightTab: "problems" };
+  if (mobile === "preview" && right === "html") return { leftTab, rightTab: "html" };
+  return { leftTab, rightTab: "preview" };
+}
 type Theme = "light" | "dark";
 
 interface Props {
@@ -33,13 +45,20 @@ interface ActionLog {
 }
 
 // ── Helpers ─────────────────────────────────────────────────────────────────
+function utf8Size(codePoint: number): number {
+  if (codePoint < 0x80) return 1;
+  if (codePoint < 0x800) return 2;
+  if (codePoint < 0x10000) return 3;
+  return 4;
+}
+
 /** bbxlang spans are UTF-8 byte offsets; CodeMirror wants UTF-16 indexes. */
 function byteToIndex(s: string, byte: number): number {
   let bytes = 0;
   for (let i = 0; i < s.length; i++) {
     if (bytes >= byte) return i;
     const c = s.codePointAt(i)!;
-    bytes += c < 0x80 ? 1 : c < 0x800 ? 2 : c < 0x10000 ? 3 : 4;
+    bytes += utf8Size(c);
     if (c > 0xffff) i++;
   }
   return s.length;
@@ -141,7 +160,7 @@ export default function Playground({ lang, links, logo }: Props) {
 
   const counts = useMemo(() => {
     const c = { error: 0, warning: 0, info: 0 };
-    for (const d of result?.diags ?? []) c[d.severity === "error" ? "error" : d.severity === "warning" ? "warning" : "info"]++;
+    for (const d of result?.diags ?? []) c[COUNTED_AS[d.severity]]++;
     if (result?.dataError) c.error++;
     return c;
   }, [result]);
@@ -286,8 +305,7 @@ export default function Playground({ lang, links, logo }: Props) {
 
   // ── Layout ──────────────────────────────────────────────────────────────
   const showLeft = !isMobile || mobile === "template" || mobile === "data";
-  const leftTab: LeftTab = isMobile ? (mobile === "data" ? "data" : "template") : left;
-  const rightTab: RightTab = isMobile ? (mobile === "problems" ? "problems" : right === "html" && mobile === "preview" ? "html" : "preview") : right;
+  const { leftTab, rightTab } = isMobile ? mobileTabs(mobile, right) : { leftTab: left, rightTab: right };
 
   const problems = (
     <div className="pg-problems">
@@ -373,6 +391,7 @@ export default function Playground({ lang, links, logo }: Props) {
         <div className="pg-sep" />
         <LanguageMenu items={links.languages} label={t("Language")} />
         <ThemeToggle aria-label={t("Toggle theme")} />
+        <SoundMenu lang={lang} />
         <a className="pg-icon pg-gh" href={links.repo} target="_blank" rel="noopener" aria-label="GitHub">
           <Icon name="github" />
         </a>
