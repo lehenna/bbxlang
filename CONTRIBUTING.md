@@ -22,9 +22,9 @@ contributing, you agree that your contributions are licensed under the
 
 You need:
 
-- Rust 1.85 or newer, with `rustup target add wasm32-unknown-unknown` for the npm packages
-- `cargo install wasm-bindgen-cli --version 0.2.130` (it must match `Cargo.lock`)
-- Node.js 22 or newer
+- Rust 1.88 or newer, with `rustup target add wasm32-unknown-unknown` for the npm packages
+- `cargo install wasm-bindgen-cli --version 0.2.132` (it must match `Cargo.lock`)
+- Node.js 26 or newer for development (`.node-version`)
 
 ```sh
 # Rust crates

@@ -1,6 +1,6 @@
 {
   "name": "@bbxlang/astro",
-  "version": "0.8.0",
+  "version": "0.8.1",
   "description": "Imports bbxlang (BBCode on steroids) documents in Astro as components, with your own components in them.",
   "license": "MIT",
   "author": "Lehenna",
@@ -64,10 +64,10 @@
     "prepublishOnly": "npm run build && npm test"
   },
   "dependencies": {
-    "bbxlang": "0.8.0"
+    "bbxlang": "0.8.1"
   },
   "peerDependencies": {
-    "@bbxlang/html": "~0.8.0",
+    "@bbxlang/html": "~0.8.1",
     "astro": "^7.0.0"
   },
   "devDependencies": {

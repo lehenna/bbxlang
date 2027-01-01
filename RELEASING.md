@@ -17,7 +17,7 @@ released together: `bbxlang` and `bbxlang-html` on crates.io, `bbxlang`,
    authentication on, then run `npm login`. The account must be able to publish
    in the `@bbxlang` organization.
 4. **Tools:** `rustup target add wasm32-unknown-unknown` and
-   `cargo install wasm-bindgen-cli --version 0.2.130`.
+   `cargo install wasm-bindgen-cli --version 0.2.132`.
 
 ## Every release
 

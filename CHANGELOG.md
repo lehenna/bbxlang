@@ -10,6 +10,8 @@ a minor version (0.x.0) may contain breaking changes.
 
 ## [Unreleased]
 
+## [0.8.1] - 2027-01-01
+
 ### Added
 
 - **Languages**: the `lang` and `messages` options set the built-in texts of components
@@ -21,6 +23,9 @@ a minor version (0.x.0) may contain breaking changes.
 
 - The website moved to <https://bbxlang.lehenna.com>, rebuilt on Sillar UI, with a language menu
   that changes the page in place. Package links point to the new address.
+- The minimum supported Rust version is 1.88, which is what the code already needs: it did not build with the declared 1.85.
+- Development needs Node.js 26; the published packages still support Node.js 18 or newer.
+- Dependencies updated to their latest releases, `wasm-bindgen` 0.2.132 among them.
 
 ## [0.8.0] - 2026-12-25
 
@@ -380,7 +385,8 @@ First public release.
   `type=info`, `badge` `type=neutral`, `button` `variant=primary`,
   `field` `type=text`.
 
-[Unreleased]: https://github.com/Lehenna/bbxlang/compare/v0.8.0...HEAD
+[Unreleased]: https://github.com/Lehenna/bbxlang/compare/v0.8.1...HEAD
+[0.8.1]: https://github.com/Lehenna/bbxlang/compare/v0.8.0...v0.8.1
 [0.8.0]: https://github.com/Lehenna/bbxlang/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/Lehenna/bbxlang/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/Lehenna/bbxlang/compare/v0.5.0...v0.6.0

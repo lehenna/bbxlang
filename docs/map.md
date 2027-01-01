@@ -45,7 +45,7 @@ npm run build && npm test
 npm test -w web && npm run build -w web
 ```
 
-Building the packages needs `rustup target add wasm32-unknown-unknown` and `wasm-bindgen-cli` 0.2.130.
+Building the packages needs `rustup target add wasm32-unknown-unknown` and `wasm-bindgen-cli` 0.2.132.
 
 ## Gotchas
 

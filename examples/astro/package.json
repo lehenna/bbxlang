@@ -9,11 +9,11 @@
     "check": "bbxlang check src/sheets"
   },
   "dependencies": {
-    "@bbxlang/astro": "0.8.0",
-    "@bbxlang/html": "0.8.0",
+    "@bbxlang/astro": "0.8.1",
+    "@bbxlang/html": "0.8.1",
     "astro": "^7.5.2"
   },
   "devDependencies": {
-    "bbxlang": "0.8.0"
+    "bbxlang": "0.8.1"
   }
 }

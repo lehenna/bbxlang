@@ -4,7 +4,7 @@ members = ["crates/bbxlang", "crates/bbxlang-html", "crates/wasm"]
 
 # Every crate and npm package shares one version (`node scripts/version.mjs`).
 [workspace.package]
-version = "0.8.0"
+version = "0.8.1"
 edition = "2024"
 rust-version = "1.88"
 license = "MIT"
@@ -13,8 +13,8 @@ repository = "https://github.com/Lehenna/bbxlang"
 homepage = "https://bbxlang.lehenna.com/"
 
 [workspace.dependencies]
-bbxlang = { path = "crates/bbxlang", version = "0.8.0", default-features = false }
-bbxlang-html = { path = "crates/bbxlang-html", version = "0.8.0", default-features = false }
+bbxlang = { path = "crates/bbxlang", version = "0.8.1", default-features = false }
+bbxlang-html = { path = "crates/bbxlang-html", version = "0.8.1", default-features = false }
 criterion = { version = "0.8.2", default-features = false }
 memchr = "2.8.4"
 proptest = "1.12.0"

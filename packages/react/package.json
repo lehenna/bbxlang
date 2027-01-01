@@ -1,6 +1,6 @@
 {
   "name": "@bbxlang/react",
-  "version": "0.8.0",
+  "version": "0.8.1",
   "description": "Shows bbxlang (BBCode on steroids) in React, with your own components. Works with Server Components.",
   "license": "MIT",
   "author": "Lehenna",
@@ -74,16 +74,16 @@
     "prepublishOnly": "npm run build && npm test"
   },
   "dependencies": {
-    "bbxlang": "0.8.0"
+    "bbxlang": "0.8.1"
   },
   "peerDependencies": {
-    "@bbxlang/html": "~0.8.0",
+    "@bbxlang/html": "~0.8.1",
     "react": "^18.2.0 || ^19.0.0"
   },
   "devDependencies": {
     "@types/react": "^19.3.4",
     "esbuild": "^0.28.2",
-    "jsdom": "^29.0.0",
+    "jsdom": "^31.3.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   }

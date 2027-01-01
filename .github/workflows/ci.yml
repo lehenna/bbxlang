@@ -9,7 +9,7 @@ jobs:
   rust:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: rustfmt, clippy
@@ -35,17 +35,17 @@ jobs:
   npm:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: wasm32-unknown-unknown
       - uses: Swatinem/rust-cache@v2
       - uses: taiki-e/install-action@v2
         with:
-          tool: wasm-bindgen-cli@0.2.130
-      - uses: actions/setup-node@v4
+          tool: wasm-bindgen-cli@0.2.132
+      - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version-file: .node-version
       - run: |
           npm ci --workspace=bbxlang --workspace=@bbxlang/html --workspace=@bbxlang/react --workspace=@bbxlang/astro --workspace=react-18 --workspace=bbxlang-example-next --workspace=bbxlang-example-astro --include-workspace-root
           npm run build

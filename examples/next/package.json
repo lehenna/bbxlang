@@ -10,15 +10,15 @@
     "check": "bbxlang check sheets && bbxlang types --out app/hosts.ts --check"
   },
   "dependencies": {
-    "@bbxlang/html": "0.8.0",
-    "@bbxlang/react": "0.8.0",
+    "@bbxlang/html": "0.8.1",
+    "@bbxlang/react": "0.8.1",
     "next": "^16.5.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@types/react": "^19.3.4",
-    "bbxlang": "0.8.0",
+    "bbxlang": "0.8.1",
     "typescript": "^7.1.2"
   }
 }
