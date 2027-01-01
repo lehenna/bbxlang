@@ -109,7 +109,7 @@ let pretty = bbxlang::format(source)?;
 ```
 
 API reference on docs.rs: [bbxlang](https://docs.rs/bbxlang) and [bbxlang-html](https://docs.rs/bbxlang-html). The minimum supported Rust
-version is 1.85 (edition 2024).
+version is 1.88 (edition 2024).
 
 ## Use only what you need
 

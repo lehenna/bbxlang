@@ -169,7 +169,7 @@ pub fn locate(source: &str, diagnostics: &mut [Diagnostic]) {
         .flat_map(|d| [d.span.start(), d.span.end()])
         .collect();
     let positions = index.positions(&offsets);
-    for (diagnostic, pair) in diagnostics.iter_mut().zip(positions.chunks_exact(2)) {
+    for (diagnostic, pair) in diagnostics.iter_mut().zip(positions.as_chunks::<2>().0) {
         diagnostic.range = Range {
             start: pair[0],
             end: pair[1],

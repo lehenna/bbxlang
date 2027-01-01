@@ -30,9 +30,9 @@ fn sha256(message: &[u8]) -> [u32; 8] {
     data.push(0x80);
     data.resize((data.len() + 8).next_multiple_of(64) - 8, 0);
     data.extend((message.len() as u64 * 8).to_be_bytes());
-    for block in data.chunks_exact(64) {
+    for block in data.as_chunks::<64>().0 {
         let mut w = [0_u32; 64];
-        for (word, bytes) in w.iter_mut().zip(block.chunks_exact(4)) {
+        for (word, bytes) in w.iter_mut().zip(block.as_chunks::<4>().0) {
             *word = u32::from_be_bytes([bytes[0], bytes[1], bytes[2], bytes[3]]);
         }
         for i in 16..64 {

@@ -304,14 +304,14 @@ impl Linter<'_> {
     }
 
     fn element(&mut self, element: &Element, depth: usize) {
-        if depth == MAX_DEPTH + 1 {
-            if let Some(d) = self.report(
+        if depth == MAX_DEPTH + 1
+            && let Some(d) = self.report(
                 "max-depth",
                 element.name_span,
                 format!("tags are nested more than {MAX_DEPTH} levels deep"),
-            ) {
-                d.hint = Some("split the content into simpler parts".to_owned());
-            }
+            )
+        {
+            d.hint = Some("split the content into simpler parts".to_owned());
         }
         let Some(component) = catalog::get(&element.name) else {
             let around = std::mem::take(&mut self.inside);
@@ -336,16 +336,19 @@ impl Linter<'_> {
             }
         }
 
-        if FORMATTING.contains(&name) && element.closed && !element.self_closing && element.children.is_empty() {
-            if let Some(d) = self.report("empty-tag", element.span, format!("`[{}]` is empty", element.name)) {
-                d.fix = Some(crate::diagnostics::Fix {
-                    message: "remove it".to_owned(),
-                    edits: vec![Edit {
-                        span: element.span,
-                        text: String::new(),
-                    }],
-                });
-            }
+        if FORMATTING.contains(&name)
+            && element.closed
+            && !element.self_closing
+            && element.children.is_empty()
+            && let Some(d) = self.report("empty-tag", element.span, format!("`[{}]` is empty", element.name))
+        {
+            d.fix = Some(crate::diagnostics::Fix {
+                message: "remove it".to_owned(),
+                edits: vec![Edit {
+                    span: element.span,
+                    text: String::new(),
+                }],
+            });
         }
 
         if let Some(level) = name.strip_prefix('h').and_then(|n| n.parse::<u8>().ok()) {
@@ -369,22 +372,26 @@ impl Linter<'_> {
             self.report("duplicate-id", span, format!("`id={value}` is used more than once"));
         }
 
-        if name == "button" && !has_text(&element.children) && element.attr("label").is_none() {
-            if let Some(d) = self.report("button-text", element.name_span, "button without text") {
-                d.hint = Some(if element.attr("icon").is_some() {
-                    "say what it does with `label=\"…\"`".to_owned()
-                } else {
-                    "write what it does: `[button]Save[/button]`".to_owned()
-                });
-            }
+        if name == "button"
+            && !has_text(&element.children)
+            && element.attr("label").is_none()
+            && let Some(d) = self.report("button-text", element.name_span, "button without text")
+        {
+            d.hint = Some(if element.attr("icon").is_some() {
+                "say what it does with `label=\"…\"`".to_owned()
+            } else {
+                "write what it does: `[button]Save[/button]`".to_owned()
+            });
         }
 
         if name == "field" {
             let hidden = matches!(element.attr("type").map(|a| &a.value), Some(AttrValue::Text { value, .. }) if value == "hidden");
-            if !hidden && element.attr("label").is_none() && element.attr("placeholder").is_none() {
-                if let Some(d) = self.report("field-label", element.name_span, "field without a label") {
-                    d.hint = Some("add `label=\"…\"`".to_owned());
-                }
+            if !hidden
+                && element.attr("label").is_none()
+                && element.attr("placeholder").is_none()
+                && let Some(d) = self.report("field-label", element.name_span, "field without a label")
+            {
+                d.hint = Some("add `label=\"…\"`".to_owned());
             }
         }
 
