@@ -109,10 +109,12 @@ export function propsTable(name: string, lang: Lang): string {
     : `[p]${t("No attributes of its own.")}[/p]`;
   const required = rows.some((r) => r.includes(" *[/td]")) ? ` [small]* ${t("required")}[/small]` : "";
   const names = slotsOf[component.name] ?? [];
-  const slots = names.length
-    ? `\n[p][small]${t("Slots for [icode]classes[/icode]")}: ${names.map((s) => `[icode]${s}[/icode]`).join(" ")}[/small]${required}[/p]`
-    : required ? `\n[p]${required}[/p]` : "";
-  return table + slots;
+  if (names.length) {
+    const list = names.map((s) => `[icode]${s}[/icode]`).join(" ");
+    return `${table}\n[p][small]${t("Slots for [icode]classes[/icode]")}: ${list}[/small]${required}[/p]`;
+  }
+  if (!required) return table;
+  return `${table}\n[p]${required}[/p]`;
 }
 
 export function docSource(lang: Lang, slug: string): string {

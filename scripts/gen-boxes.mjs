@@ -59,5 +59,8 @@ try {
   browser.kill();
   try {
     rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
-  } catch {} // Windows: still in use.
+  } catch (error) {
+    // Windows may still hold the profile; a leftover temporary folder must not fail the run.
+    console.warn(`Could not remove ${profile}: ${error.message}`);
+  }
 }

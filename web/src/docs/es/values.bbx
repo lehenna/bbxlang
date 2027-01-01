@@ -53,4 +53,4 @@ template.render({ ...product, priceWithTax: formatPrice(product.price * 1.21) })
 
 [h2]Validar rutas[/h2]
 [p]Un valor inexistente se renderiza como nada, lo que es seguro pero fácil de pasar por alto. Pasa datos de muestra a [icode]check[/icode] o [icode]lint[/icode] y cada ruta desconocida se convierte en un aviso ([icode]BBX209[/icode]):[/p]
-[code=ts]check(source, { data: sampleData }); // aviso: ruta desconocida `user.nmae`, ¿quisiste decir `user.name`?[/code]
+[code=ts]check(source, { data: sampleData }); // warning: unknown path `user.nmae`, did you mean `user.name`?[/code]

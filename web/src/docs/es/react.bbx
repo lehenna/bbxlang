@@ -78,7 +78,7 @@ import Songs from "../../sheets/songs.bbx";
 
 async function save(id: string) {
   "use server";
-  await db.favorites.add(id); // en el servidor
+  await db.favorites.add(id); // on the server
   revalidatePath("/songs");
 }
 
@@ -95,7 +95,7 @@ export default async function Page() {
 import type { BbxComponents } from "@bbxlang/react";
 
 export const components: BbxComponents<BbxHosts> = { "site-search": SiteSearch, audio: AudioPlayer };
-export { default as link } from "next/link"; // opcional: dibuja los enlaces[/code]
+export { default as link } from "next/link"; // optional: draws the links[/code]
 [list]
   [*] Los [icode]components[/icode] de [url=/es/docs/tooling/]bbxlang.config.json[/url] son las bibliotecas que pueden usar los documentos, y sus [icode]actions[/icode], las que existen.
   [*] Un error en un documento detiene la compilación, con su archivo y su línea. En desarrollo, editar uno actualiza la página.

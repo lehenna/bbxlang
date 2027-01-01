@@ -26,7 +26,11 @@ const PAGES = {
   ],
 };
 
-const count = (node) => (typeof node === "string" ? 0 : Array.isArray(node) ? 1 + node.slice(2).reduce((n, child) => n + count(child), 0) : 1 + (node.children ?? []).reduce((n, child) => n + count(child), 0));
+const count = (node) => {
+  if (typeof node === "string") return 0;
+  const children = Array.isArray(node) ? node.slice(2) : (node.children ?? []);
+  return 1 + children.reduce((n, child) => n + count(child), 0);
+};
 const weigh = (text) => `${(text.length / 1024).toFixed(0)} / ${(gzipSync(text).length / 1024).toFixed(1)}`;
 const time = (run) => {
   for (let i = 0; i < 20; i++) run();

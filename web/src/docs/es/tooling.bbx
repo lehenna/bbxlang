@@ -54,8 +54,8 @@
 [/table]
 [p]Cuéntale al validador lo que sabes para hacerlo más estricto:[/p]
 [code=ts]check(source, {
-  actions: ["cart.add", "profile.update"], // las acciones desconocidas son errores
-  data: sampleData,                        // las {{rutas}} desconocidas son avisos
+  actions: ["cart.add", "profile.update"], // unknown actions become errors
+  data: sampleData,                        // unknown {{paths}} become warnings
 });[/code]
 
 [h2]Reglas del linter[/h2]
@@ -76,7 +76,7 @@
   [tr][td][icode]each-empty[/icode][/td][td]off[/td][td][/td][td][icode][each][/icode] sin [icode][empty][/icode].[/td][/tr]
 [/table]
 [code=ts]lint(source, { rules: { "img-alt": "error", "each-empty": "warn" } });
-const fixed = fix(source); // aplica todas las correcciones automáticas[/code]
+const fixed = fix(source); // applies every automatic fix[/code]
 
 [h2]Formateador[/h2]
 [p][icode]format[/icode] indenta las etiquetas de bloque anidadas con dos espacios, escribe los nombres en minúsculas, quita espacios al final y deja como mucho una línea en blanco. El texto, los bloques [icode][code][/icode] y los comentarios se conservan tal cual. Es idempotente: formatear dos veces da el mismo resultado. Se niega a formatear un documento con errores de sintaxis, así que nunca empeora nada.[/p]
@@ -96,7 +96,7 @@ bbxlang types  [archivos o carpetas…]            Props en TypeScript de los co
 [h2]Resaltado de sintaxis[/h2]
 [p]bbxlang trae su propio resaltador, como HTML en [icode]@bbxlang/html[/icode] y como tokens en [icode]bbxlang[/icode]. Sigue las reglas del parser, nunca falla con código a medio escribir, y es el que colorea cada bloque de este sitio, el editor del playground y la extensión de VS Code.[/p]
 [p]Los bloques [icode][code=bbx][/icode] se resaltan solos al renderizar un documento:[/p]
-[code=bbx][!-- Un comentario --]
+[code=bbx][!-- A comment --]
 [if {{user.isMember}}]
   [card title="Hola, {{user.name}}" image={{user.avatar}}]
     [button action=cart.add value={{item.id}} disabled={{item.stock == 0}}]Añadir[/button]

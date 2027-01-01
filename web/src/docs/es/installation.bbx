@@ -5,12 +5,12 @@
 [p]Los paquetes funcionan en Node.js, Deno, Bun y navegadores modernos. Incluyen los tipos.[/p]
 [code=ts]import { compile } from "@bbxlang/html";
 import { hydrate } from "@bbxlang/html/runtime";
-import "@bbxlang/html/bbxlang.css"; // tema por defecto, opcional
+import "@bbxlang/html/bbxlang.css"; // optional default theme
 
-const template = compile(source); // lanza BbxError si hay errores de sintaxis
+const template = compile(source); // throws BbxError on syntax errors
 el.innerHTML = template.render({ user: { name: "Ada" } });
 
-// Conecta botones, formularios y pestañas.
+// Wire buttons, forms and tabs.
 hydrate(el, {
   actions: {
     "cart.add": (id) => cart.add(id),
@@ -42,9 +42,9 @@ bbxlang = "0.8"                                               # check, lint and 
 
 [h2]Línea de comandos[/h2]
 [p]No hace falta instalar nada: [icode]npx[/icode] la descarga la primera vez.[/p]
-[code=sh]npx bbxlang check posts/                    # errores y avisos
-npx bbxlang lint posts/ --fix               # reglas del linter, con autocorrección
-npx bbxlang fmt posts/                      # formatea en el sitio (--check para CI)
+[code=sh]npx bbxlang check posts/                    # errors and warnings
+npx bbxlang lint posts/ --fix               # lint rules, with autofix
+npx bbxlang fmt posts/                      # format in place (--check for CI)
 npx bbxlang render post.bbx --data data.json --text[/code]
 [p]El HTML lo escribe [icode]@bbxlang/html[/icode]: con él instalado en tu proyecto, [icode]npx bbxlang render post.bbx[/icode] imprime el HTML.[/p]
 

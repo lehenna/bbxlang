@@ -325,6 +325,11 @@ export function formatTime(time: HTMLTimeElement, locale?: string) {
   time.textContent = text;
 }
 
+const TIME_STYLES = new Map<string | null, Intl.DateTimeFormatOptions>([
+  ["date", { dateStyle: "medium" }],
+  ["time", { timeStyle: "short" }],
+]);
+
 /** The text of `[time at=… format=…]` in the language and time zone of the reader. `null`: not a date. */
 export function timeText(at: string, format: string | null, locale?: string): string | null {
   const date = new Date(at);
@@ -340,9 +345,7 @@ export function timeText(at: string, format: string | null, locale?: string): st
     }
     return new Intl.RelativeTimeFormat(locale, { numeric: "auto" }).format(Math.round(value), unit);
   }
-  const style: Intl.DateTimeFormatOptions =
-    format === "date" ? { dateStyle: "medium" } : format === "time" ? { timeStyle: "short" } : { dateStyle: "medium", timeStyle: "short" };
-  return date.toLocaleString(locale, style);
+  return date.toLocaleString(locale, TIME_STYLES.get(format) ?? { dateStyle: "medium", timeStyle: "short" });
 }
 
 /** Shows how much is left until the date of a `<time>`, each second. Returns a function that stops it. */

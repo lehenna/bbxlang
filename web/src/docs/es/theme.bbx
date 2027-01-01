@@ -7,8 +7,8 @@
 
 [h3]Claro y oscuro[/h3]
 [p]El tema sigue la preferencia del sistema. Pon [icode]data-bbx-scheme[/icode] en [icode]<html>[/icode] o en cualquier contenedor para elegir tú, por ejemplo para seguir el selector de tema de tu sitio:[/p]
-[code=html]<html data-bbx-scheme="dark">            <!-- todo oscuro -->
-<div data-bbx-scheme="light">…</div>     <!-- esta parte clara, diga lo que diga el sistema -->[/code]
+[code=html]<html data-bbx-scheme="dark">            <!-- everything dark -->
+<div data-bbx-scheme="light">…</div>     <!-- this part light, whatever the system says -->[/code]
 
 [h3]Variables[/h3]
 [p]Cambia cualquier variable en [icode]:root[/icode], o en un contenedor para tematizar solo una parte de la página: un torneo, el perfil de un usuario, una vista previa.[/p]
@@ -45,7 +45,7 @@ tokens.space.md;      // "1rem"[/code]
 render("[button]Unirme[/button]", data, { classes });
 // <button type="button" class="bbx-button btn bbx-button--primary btn-primary">Unirme</button>
 
-const template = compile(source, { classes }); // también en plantillas compiladas[/code]
+const template = compile(source, { classes }); // compiled templates too[/code]
 [code=rust]let options = bbxlang_html::Options {
     classes: bbxlang_html::Classes::new([("button", "btn"), ("card", "panel")]),
     ..Default::default()

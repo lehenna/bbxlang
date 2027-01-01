@@ -31,14 +31,14 @@ export const components = { "song-player": Player };[/code]
   import { hydrate } from "@bbxlang/html/runtime";
 
   hydrate(document.querySelector("#songs"), {
-    actions: { save: (id) => favorites.add(id) }, // solo aquí
+    actions: { save: (id) => favorites.add(id) }, // only here
   });
 </script>[/code]
 [p]Para ejecutarla en el servidor, llama desde ahí a una [url=https://docs.astro.build/en/guides/actions/]acción de Astro[/url]:[/p]
 [code=ts]import { actions } from "astro:actions";
 
 hydrate(document.querySelector("#songs"), {
-  actions: { save: (id) => actions.saveSong({ id }) }, // se ejecuta en el servidor
+  actions: { save: (id) => actions.saveSong({ id }) }, // runs on the server
 });[/code]
 [p]Las de todo el sitio van en [icode]src/bbx-actions.ts[/icode], que es opcional. Las de la página van primero:[/p]
 [code=ts]export const actions = { "cart.add": (id) => cart.add(id) };[/code]

@@ -133,12 +133,12 @@ Write a literal [[b]] with double brackets. [noparse][b]Not bold[/b] {{not a val
 `;
 
 
-const es = `[!-- ¡Te damos la bienvenida al playground de bbxlang! Toda esta página es una sola plantilla.
-     Edítala, cambia a la pestaña Datos, o rompe algo y mira Problemas. --]
+const es = `[!-- Welcome to the bbxlang playground! Everything on this page is one template.
+     Edit it, switch to the Data tab, or break something and check Problems. --]
 [h1]Tienda de ejemplo[/h1]
 [p][text muted]Cosas de todos los días para tu escritorio, tu mochila y tu casa.[/text][/p]
 
-[!-- Valores y lógica --]
+[!-- Values and logic --]
 [row gap=sm align=center wrap]
   [text]Hola, [b]{{user.name}}[/b]![/text]
   [if {{user.isAdmin}}]
@@ -237,7 +237,7 @@ Escribe un [[b]] literal con corchetes dobles. [noparse][b]Sin negrita[/b] {{no 
 [/details]
 
 [h2]Newsletter[/h2]
-[!-- Acciones: el playground las registra en lugar de ejecutarlas --]
+[!-- Actions: the playground logs them instead of running them --]
 [form action=newsletter.subscribe]
   [grid cols=2 gap=sm]
     [field name=name label="Nombre" value={{user.name}} required]

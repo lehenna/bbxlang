@@ -9,7 +9,7 @@
   [*] With [icode]action=[/icode] instead of [icode]href[/icode], the pages are buttons that call your action with the page number. See [url=/docs/actions/]Actions and forms[/url].
   [*] [icode]label[/icode], [icode]prev-label[/icode] and [icode]next-label[/icode] are the accessible names, in English by default: set them in your readers' language.
 [/list]
-[code=bbx-live][pagination page=1 pages=4 action=list.page label="Páginas" prev-label="Anterior" next-label="Siguiente"][/code]
+[code=bbx-live][pagination page=1 pages=4 action=list.page label="Pages" prev-label="Previous" next-label="Next"][/code]
 [p]With [icode]from[/icode], [icode]to[/icode] and [icode]total[/icode], it also says which results it shows. [icode]range[/icode] changes that text, and with no pages or no results nothing is drawn.[/p]
 [code=bbx-live][pagination page=2 pages=4 from=21 to=40 total=64 href="?page={page}" range="{from}–{to} of {total}"][/code]
 [!-- props: pagination --]

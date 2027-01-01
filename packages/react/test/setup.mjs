@@ -13,7 +13,12 @@ if (process.env.REACT === "18") {
 }
 
 const { window } = new JSDOM("<!DOCTYPE html><body></body>", { url: "https://site.test/shop?page=1", pretendToBeVisual: true });
+const globalValue = (name) => {
+  if (name === "window") return window;
+  if (name.endsWith("Listener")) return window[name].bind(window);
+  return window[name];
+};
 for (const name of ["window", "document", "location", "HTMLElement", "HTMLInputElement", "HTMLSelectElement", "MutationObserver", "Node", "Event", "MouseEvent", "FormData", "addEventListener", "removeEventListener"]) {
-  Object.defineProperty(globalThis, name, { value: name === "window" ? window : name.endsWith("Listener") ? window[name].bind(window) : window[name], configurable: true, writable: true });
+  Object.defineProperty(globalThis, name, { value: globalValue(name), configurable: true, writable: true });
 }
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;

@@ -70,7 +70,7 @@ const components = { "cards.bbx": readFileSync("cards.bbx", "utf8") };
 const template = compile(page, { components });
 template.components(); // [{ name: "product-card", props: [{ name: "product", type: …, required: true }], … }]
 
-render(post, data, { components }); // render() también las acepta[/code]
+render(post, data, { components }); // render() takes them too[/code]
 [code=rust]let mut options = bbxlang_html::Options::default();
 options.language.components.insert("cards.bbx".into(), cards_source);
 let template = bbxlang_html::compile_with(page, &options)?;[/code]

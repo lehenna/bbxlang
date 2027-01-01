@@ -58,13 +58,13 @@
 const stop = hydrate(element, {
   actions: {
     "cart.add": (id) => cart.add(id),
-    "profile.update": async (data) => api.save(data), // el botón queda aria-busy hasta que termine
+    "profile.update": async (data) => api.save(data), // the button is aria-busy until it settles
     search: (q) => runSearch(q),
   },
   onError: (error) => console.error(error),
 });
 
-stop(); // quita todos los listeners[/code]
+stop(); // removes every listener[/code]
 [table]
   [tr][th]Elemento[/th][th]Se llama al[/th][th]Tu función recibe[/th][/tr]
   [tr][td][icode][button action=…][/icode][/td][td]hacer clic[/td][td]su [icode]value[/icode][/td][/tr]
@@ -82,7 +82,7 @@ stop(); // quita todos los listeners[/code]
 [p]Por eso, lo que una acción necesita va en su [icode]value[/icode]. Si un servidor necesita algo del evento, tómalo en el navegador y envía solo eso:[/p]
 [code=ts]hydrate(element, {
   actions: {
-    // se ejecuta en el servidor
+    // runs on the server
     save: (id, event) => saveOnServer(id, { quick: (event as MouseEvent).shiftKey }),
   },
 });[/code]
@@ -93,5 +93,5 @@ stop(); // quita todos los listeners[/code]
 [p]Una acción siempre se escribe literalmente en el código, nunca como [icode]{{valor}}[/icode]. Escribir [icode]action={{x}}[/icode] es un error ([icode]BBX208[/icode]). Así se garantiza que los datos pueden elegir [i]qué valor[/i] se envía, pero nunca [i]qué función[/i] se ejecuta, y que leer una plantilla te dice todo lo que puede hacer.[/p]
 [p]Dale al validador la lista de acciones que admite tu app y cualquier otro nombre será un error, con sugerencia:[/p]
 [code=ts]check(source, { actions: ["cart.add", "profile.update", "search"] });
-// error: acción desconocida `cart.ad`, ¿quisiste decir `cart.add`? [BBX207][/code]
+// error: unknown action `cart.ad`, did you mean `cart.add`? [BBX207][/code]
 [alert type=warning title="Valida en el servidor"]bbxlang le dice a tu código qué acción se activó y con qué valor. Trata ese valor como cualquier otra entrada de usuario y valídalo antes de actuar.[/alert]

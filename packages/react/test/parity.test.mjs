@@ -23,7 +23,7 @@ const htmlOf = (view) => view.html ?? view.children.map(toHtml).join("");
 /** A `[countdown]` changes each second, and these tests want nothing to change. */
 const stopTime = async (t) => {
   t.mock.timers.enable({ apis: ["Date", "setInterval"], now: Date.now() });
-  // Node 22 avisa en el siguiente turno de que los relojes falsos son experimentales: que no caiga en `complaints`.
+  // Node 22 warns on the next tick that fake timers are experimental: keep that warning out of `complaints`.
   await new Promise(setImmediate);
 };
 
