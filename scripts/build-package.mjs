@@ -10,7 +10,7 @@
 // `--skip-wasm` reuses the last WebAssembly build.
 
 import { execFileSync } from "node:child_process";
-import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { chmodSync, cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -18,7 +18,7 @@ import { gzipSync } from "node:zlib";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dir = process.cwd();
-const { name } = JSON.parse(readFileSync(join(dir, "package.json"), "utf8"));
+const { name, bin = {} } = JSON.parse(readFileSync(join(dir, "package.json"), "utf8"));
 
 // package → its WebAssembly modules (folder → cargo features) and static files (from the repository → dist/)
 const PACKAGES = {
@@ -63,5 +63,7 @@ for (const folder of Object.keys(modules)) {
   for (const file of ["bbxlang.js", "bbxlang.d.ts", "bytes.js", "bytes.d.ts"]) cpSync(join(dir, "src", folder, file), join(dist, folder, file));
 }
 for (const [from, to] of Object.entries(files)) cpSync(join(root, from), join(dist, to));
+// tsc writes the commands without the executable bit, and npm does not always add it to a linked workspace.
+for (const command of Object.values(bin)) chmodSync(join(dir, command), 0o755);
 
 console.log(`built ${dist}`);
