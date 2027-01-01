@@ -1,8 +1,11 @@
 import { createComponent, maybeRenderHead, render, renderComponent, unescapeHTML } from "astro/runtime/server/index.js";
-import { compile, type Template, type ViewAttrs, type ViewNode } from "@bbxlang/html";
+import { compile, type RenderOptions, type Template, type ViewAttrs, type ViewNode } from "@bbxlang/html";
 
-/** What `bbx-components.ts` exports. */
-export interface BbxApp {
+/** The language of the built-in texts, and your own ones. */
+export type BbxTexts = Pick<RenderOptions, "lang" | "messages">;
+
+/** What `bbx-components.ts` exports. Its `lang` and `messages` are those of every document. */
+export interface BbxApp extends BbxTexts {
   /** What your app draws, by name: Astro components, or those of a framework of your site. */
   components?: object;
   /** Draws the links. It gets the attributes of the `<a>`. */
@@ -49,13 +52,30 @@ function noFunctions(actions: unknown) {
     throw new Error("[bbxlang] In Astro, the actions of a document go in a <script> of the page, with `hydrate`: https://bbxlang.lehenna.com/docs/astro/");
 }
 
-/** A document as an Astro component: its props are its data. Importing a `.bbx` calls this. */
+/** `bbx` is the texts of one use, and any other value is data with that name. */
+function isTexts(value: unknown): value is BbxTexts {
+  if (!value || typeof value !== "object") return false;
+  const names = Object.keys(value);
+  return names.length > 0 && names.every((name) => name === "lang" || name === "messages");
+}
+
+/**
+ * A document as an Astro component: its props are its data. `bbx` sets the language of
+ * its built-in texts: `bbx={{ lang: Astro.currentLocale }}`. Importing a `.bbx` calls this.
+ */
 export function createSheet(source: string, { libraries, app = () => ({}), runtime }: SheetOptions = {}) {
-  let template: Template | undefined;
-  return createComponent((result: any, data: Record<string, unknown>) => {
-    noFunctions(data.actions);
-    const { components = {}, link } = app();
-    template ??= compile(source, { components: libraries });
+  /** One for each language. */
+  const templates = new Map<string, Template>();
+  return createComponent((result: any, props: Record<string, unknown>) => {
+    noFunctions(props.actions);
+    const data = { ...props };
+    const here = isTexts(data.bbx) ? data.bbx : undefined;
+    if (here) delete data.bbx;
+    const { components = {}, link, lang, messages } = app();
+    const texts: BbxTexts = { ...(lang && { lang }), ...(messages && { messages }), ...here };
+    const key = JSON.stringify(texts);
+    const template = templates.get(key) ?? compile(source, { components: libraries, ...texts });
+    templates.set(key, template);
     const view = template.renderView(data, { keep: Object.keys(components), links: link ? "component" : "html" });
 
     /** Text and components, in order: HTML goes together, as most of a document is. */

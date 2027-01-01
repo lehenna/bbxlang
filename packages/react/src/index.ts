@@ -23,3 +23,4 @@ export type { BbxComponent, BbxComponents, BbxHtmlAttributes, BbxHostProps, BbxO
 export type { BbxProps } from "./catalog.js";
 export type { Action } from "@bbxlang/html/runtime";
 export type { View } from "@bbxlang/html";
+export type { BbxTexts } from "./sheet.js";

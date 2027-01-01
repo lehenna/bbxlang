@@ -86,8 +86,17 @@ try {
   [tr][td][icode]components: Record<string, string>[/icode][/td][td][icode]compile[/icode], [icode]render[/icode], [icode]check[/icode], [icode]lint[/icode][/td][td]Component libraries: a name → a source with [icode][component][/icode] definitions. See [url=/docs/user-components/]Your own components[/url].[/td][/tr]
   [tr][td][icode]classes: Record<string, string>[/icode][/td][td][icode]compile[/icode], [icode]render[/icode] of [icode]@bbxlang/html[/icode][/td][td]Your classes for each [icode]bbx-*[/icode] slot. See [url=/docs/theme/]Theme and classes[/url].[/td][/tr]
   [tr][td][icode]origin: string[/icode][/td][td]same, and [icode]renderView[/icode][/td][td]The address of your site, such as [icode]https://site.com[/icode]. Links with exactly that origin are written as paths, without the [icode]rel[/icode] of outside links.[/td][/tr]
+  [tr][td][icode]lang: string[/icode][/td][td][icode]compile[/icode], [icode]render[/icode], [icode]renderView[/icode], [icode]renderText[/icode], [icode]renderTree[/icode][/td][td]The language of the built-in texts, such as [icode]es[/icode]. See [url=#languages]Languages[/url].[/td][/tr]
+  [tr][td][icode]messages: Record<string, string>[/icode][/td][td]same[/td][td]Your own built-in texts.[/td][/tr]
   [tr][td][icode]rules: Record<string, Level>[/icode][/td][td][icode]lint[/icode], [icode]fix[/icode][/td][td]Sets each rule to [icode]off[/icode], [icode]info[/icode], [icode]warn[/icode] or [icode]error[/icode].[/td][/tr]
 [/table]
+
+[h3]Languages[/h3]
+[p]Some components show a text of their own when the document does not give one: the [i]Copy[/i] of [icode][copy][/icode], the [i]Close[/i] of [icode][modal][/icode], the [i]wrote:[/i] of [icode][quote][/icode]. They are in English; Spanish is included, and you can set your own.[/p]
+[code=ts]render(source, data, { lang: "es" });
+render(source, data, { messages: { "copy.label": "Copy the code" } });[/code]
+[p][icode]messages[/icode] wins over [icode]lang[/icode], and what the author writes wins over both. Each message is [icode]component.attribute[/icode]: [icode]breadcrumbs.label[/icode], [icode]bracket.round-label[/icode], [icode]bracket.winner-label[/icode], [icode]bracket.loser-label[/icode], [icode]copy.label[/icode], [icode]copy.done[/icode], [icode]filters.submit[/icode], [icode]modal.close[/icode], [icode]page-header.back-label[/icode], [icode]pagination.label[/icode], [icode]pagination.prev-label[/icode], [icode]pagination.next-label[/icode], [icode]standings.rank-label[/icode] and [icode]standings.name-label[/icode]; and also [icode]quote.wrote[/icode], [icode]spoiler.title[/icode] and [icode]youtube.title[/icode].[/p]
+[p]An imported [icode].bbx[/icode] takes [icode]lang[/icode] and [icode]messages[/icode] from the exports of [icode]bbx-components[/icode], or from its [icode]bbx[/icode] prop for one use.[/p]
 
 [h3]Diagnostic[/h3]
 [code=ts]interface Diagnostic {

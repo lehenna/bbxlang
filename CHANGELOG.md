@@ -10,6 +10,13 @@ a minor version (0.x.0) may contain breaking changes.
 
 ## [Unreleased]
 
+### Added
+
+- **Languages**: the `lang` and `messages` options set the built-in texts of components
+  (`Copy`, `Close`, `Previous`, the "wrote:" of `[quote]`…). English by default, Spanish included.
+  Imported `.bbx` files take them from `bbx-components` or from their `bbx` prop.
+  In Rust, code that lists every field of `bbxlang::Options` needs `..Default::default()`.
+
 ### Changed
 
 - The website moved to <https://bbxlang.lehenna.com>, rebuilt on Sillar UI, with a language menu

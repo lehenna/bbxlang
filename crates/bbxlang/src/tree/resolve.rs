@@ -13,6 +13,7 @@ use crate::ast::{AttrValue, Element, Expr, Node};
 use crate::catalog::{Component, Ty};
 use crate::components::PropType;
 use crate::eval::{self, MAX_ITEMS, Scope};
+use crate::messages::Messages;
 use crate::style;
 use crate::styles::Styles;
 
@@ -66,6 +67,7 @@ pub fn props<'a>(
     component: &'static Component,
     element: &'a Element,
     styles: &'a Styles,
+    messages: &'a Messages,
     scope: &Scope<'a>,
     out: &mut Vec<(&'static str, Prop<'a>)>,
 ) {
@@ -102,6 +104,10 @@ pub fn props<'a>(
         if let Some(default) = spec.default
             && !props.contains(spec.name)
         {
+            let default = match spec.ty {
+                Ty::Text => messages.get(component.name, spec.name).unwrap_or(default),
+                _ => default,
+            };
             // Typed like a written value: `around=1` is the number 1.
             let prop = coerce(spec.ty, Raw::Static(Cow::Borrowed(default), false))
                 .unwrap_or(Prop::Text(Cow::Borrowed(default)));

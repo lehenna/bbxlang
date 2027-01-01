@@ -443,7 +443,8 @@ pub(super) fn close(element: &Element, out: &mut Html<'_>) {
             out.push_str("<button");
             out.classes_attr(&["button", "button--primary"]);
             out.push_str(" type=\"submit\">");
-            escape_into(out, filled(element, "submit").unwrap_or("Apply"));
+            let submit = filled(element, "submit").unwrap_or_else(|| out.message("filters", "submit", "Apply"));
+            escape_into(out, submit);
             out.push_str("</button>");
             if let Some(clear) = filled(element, "clear") {
                 out.push_str("<a");
@@ -492,7 +493,8 @@ fn page_header(element: &Element, out: &mut Html<'_>) -> Close {
         href_attr(back, out);
         out.push('>');
         icon(Some("arrow-left"), out);
-        escape_into(out, filled(element, "back-label").unwrap_or("Back"));
+        let label = filled(element, "back-label").unwrap_or_else(|| out.message("page-header", "back-label", "Back"));
+        escape_into(out, label);
         out.push_str("</a>");
     }
     open_tag("div", &["page-header__main"], out);

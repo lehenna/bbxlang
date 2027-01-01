@@ -75,6 +75,7 @@ impl Options {
         Writer {
             classes: self.classes.clone(),
             site: Site::new(self.origin.as_deref()),
+            messages: bbxlang::Messages::new(self.language.lang.as_deref(), &self.language.messages),
         }
     }
 }

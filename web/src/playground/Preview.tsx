@@ -61,7 +61,7 @@ export function Preview({ html, css, theme, onAction }: Props) {
     const actions = new Proxy({} as Record<string, (v: unknown) => void>, {
       get: (_t, name) => (typeof name === "string" ? (value: unknown) => cb.current(name, value) : undefined),
     });
-    const undo = hydrate(shadow, { actions, onError: (e) => console.warn(e) });
+    const undo = hydrate(shadow, { actions, locale: document.documentElement.lang, onError: (e) => console.warn(e) });
 
     // Links open in a new tab instead of leaving the playground.
     const onClick = (e: Event) => {

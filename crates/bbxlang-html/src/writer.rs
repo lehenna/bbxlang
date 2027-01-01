@@ -14,7 +14,7 @@ use std::borrow::Cow;
 
 use bbxlang::backend::{self, Backend};
 use bbxlang::tree::plain;
-use bbxlang::{Children, Choice, Element, Node, Prop, Tree, value as json_value};
+use bbxlang::{Children, Choice, Element, Messages, Node, Prop, Tree, value as json_value};
 
 use crate::Classes;
 use crate::css;
@@ -32,6 +32,7 @@ mod widgets;
 pub struct Writer {
     pub classes: Classes,
     pub site: Site,
+    pub messages: Messages,
 }
 
 impl Backend for Writer {
@@ -81,6 +82,11 @@ impl<'o> Html<'o> {
             writer,
             view: None,
         }
+    }
+
+    /// A text that is not in the props: the host's, or the English one.
+    fn message(&self, component: &str, name: &str, english: &'static str) -> &'o str {
+        self.writer.messages.get(component, name).unwrap_or(english)
     }
 
     /// ` class="bbx-{slot}"`, plus the host's classes for it.
@@ -595,6 +601,10 @@ fn open(element: &Element, out: &mut Html<'_>) -> Close {
             if blocks::filled(element, "author").is_some() {
                 out.push_str("<cite");
                 out.class_attr("quote__author");
+                // English is the CSS's.
+                if let Some(wrote) = out.writer.messages.get("quote", "wrote") {
+                    write_attr(out, "data-bbx-wrote", wrote);
+                }
                 out.push('>');
                 value(element, "author", out);
                 out.push_str("</cite>");
@@ -655,7 +665,8 @@ fn open(element: &Element, out: &mut Html<'_>) -> Close {
             if blocks::filled(element, "title").is_some() {
                 value(element, "title", out);
             } else {
-                out.push_str("Spoiler");
+                let text = out.message("spoiler", "title", "Spoiler");
+                escape_into(out, text);
             }
             out.push_str("</summary><div");
             out.class_attr("spoiler__body");
@@ -935,7 +946,10 @@ fn youtube(element: &Element, out: &mut Html<'_>) {
     write_attr(out, "src", &format!("https://www.youtube-nocookie.com/embed/{id}"));
     match element.text("title") {
         Some(title) if !title.is_empty() => write_attr(out, "title", title),
-        _ => out.push_str(" title=\"YouTube video\""),
+        _ => {
+            let title = out.message("youtube", "title", "YouTube video");
+            write_attr(out, "title", title);
+        }
     }
     out.push_str(
         " loading=\"lazy\" allow=\"accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen\" \

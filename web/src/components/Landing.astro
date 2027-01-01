@@ -39,8 +39,8 @@ const tourSteps = [
   { title: t("Logic"), text: t("[if] and [each] with a tiny, readable expression syntax.") },
   { title: t("Components"), text: t("Cards, alerts, tabs, forms and actions with semantic HTML.") },
 ];
-const steps = tourSteps.map((st, i) => ({ ...st, code: highlight(tour[i]), out: withBase(render(tour[i], data)) }));
-const hero = { code: highlight(heroCode), out: withBase(render(heroCode, data)) };
+const steps = tourSteps.map((st, i) => ({ ...st, code: highlight(tour[i]), out: withBase(render(tour[i], data, { lang })) }));
+const hero = { code: highlight(heroCode), out: withBase(render(heroCode, data, { lang })) };
 
 const tools = [
   { cmd: "check", text: t("Errors and warnings with line, column and hints.") },
@@ -262,6 +262,7 @@ const terminal = [
     for (const el of document.querySelectorAll<HTMLElement>(".bbx-frame")) {
       hydrate(el, {
         // Dates in the language of the page.
+        locale: document.documentElement.lang,
         actions: new Proxy({}, { get: () => (_v: unknown, e?: Event) => (e?.currentTarget as HTMLElement | undefined)?.animate?.([{ transform: "scale(.94)" }, { transform: "none" }], 260) }),
       });
     }

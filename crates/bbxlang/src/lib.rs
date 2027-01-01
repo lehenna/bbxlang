@@ -54,6 +54,7 @@ mod fmt;
 pub mod icons;
 #[cfg(feature = "lint")]
 pub mod lint;
+pub mod messages;
 pub mod source;
 pub mod style;
 pub mod styles;
@@ -74,12 +75,13 @@ pub use deps::{ActionDep, Deps, FieldDep};
 pub use diagnostics::{Diagnostic, Severity};
 #[cfg(feature = "lint")]
 pub use lint::{Level, LintOptions};
+pub use messages::Messages;
 pub use template::Template;
 pub use tokens::{Token, TokenKind, tokens};
 pub use tree::{Children, Choice, Element, Host, HostProps, Node, Prop, Props, TREE_VERSION, Tree};
 
 /// Options for checking and compiling. Without the `check` feature, [`compile_with`]
-/// only reports syntax errors, and only `components` is used.
+/// only reports syntax errors, and `actions` and `data` are not used.
 #[derive(Clone, Debug, Default, Deserialize)]
 #[serde(default, rename_all = "camelCase")]
 pub struct Options {
@@ -90,6 +92,10 @@ pub struct Options {
     /// Component libraries: a name (such as a file name) → a source with
     /// `[component]` definitions, usable by the document.
     pub components: BTreeMap<String, String>,
+    /// Language of the built-in texts (`es`, `es-MX`). English by default.
+    pub lang: Option<String>,
+    /// Built-in texts of yours, by `component.attribute`: see [`messages`].
+    pub messages: BTreeMap<String, String>,
 }
 
 /// Result of [`parse`]: always a document, even for broken input.
@@ -289,7 +295,7 @@ pub fn compile(source: &str) -> Result<Template, Error> {
 /// [`compile`] with [`Options`] (known actions, sample data, component
 /// libraries).
 pub fn compile_with(source: &str, options: &Options) -> Result<Template, Error> {
-    let template = prepare(source, options, true).finish();
+    let template = prepare(source, options, true).finish().localized(options);
     if template.diagnostics().iter().any(Diagnostic::is_error) {
         let mut diagnostics = template.into_diagnostics();
         diagnostics.sort_by_key(|d| d.severity);
@@ -301,7 +307,7 @@ pub fn compile_with(source: &str, options: &Options) -> Result<Template, Error> 
 /// A template whatever the errors, without diagnostics, for content that must
 /// always show: broken markup is recovered and unsafe values are dropped.
 pub fn compile_lossy(source: &str, options: &Options) -> Template {
-    prepare(source, options, false).template()
+    prepare(source, options, false).template().localized(options)
 }
 
 /// Renders plain text whatever the errors.

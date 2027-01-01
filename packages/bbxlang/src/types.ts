@@ -45,10 +45,37 @@ export interface Options {
    * that name as `file`.
    */
   components?: Record<string, string>;
+  /** Language of the built-in texts (`"es"`, `"es-MX"`). English by default. */
+  lang?: string;
+  /**
+   * Your own built-in texts, by `component.attribute`: `{ "copy.label": "Copy it" }`.
+   * They win over those of `lang`.
+   */
+  messages?: Partial<Record<MessageKey, string>>;
 }
 
+/** A text that components show when the document does not give its own. */
+export type MessageKey =
+  | "bracket.loser-label"
+  | "bracket.round-label"
+  | "bracket.winner-label"
+  | "breadcrumbs.label"
+  | "copy.done"
+  | "copy.label"
+  | "filters.submit"
+  | "modal.close"
+  | "page-header.back-label"
+  | "pagination.label"
+  | "pagination.next-label"
+  | "pagination.prev-label"
+  | "quote.wrote"
+  | "spoiler.title"
+  | "standings.name-label"
+  | "standings.rank-label"
+  | "youtube.title";
+
 /** Options of `renderText`, `renderTree` and `deps`. */
-export type RenderOptions = Pick<Options, "components">;
+export type RenderOptions = Pick<Options, "components" | "lang" | "messages">;
 
 /** A form field an action receives. */
 export interface FieldDep {

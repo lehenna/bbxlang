@@ -23,6 +23,7 @@ use crate::ast::{self, AttrValue, Expr, Node, UserRef};
 use crate::catalog::{Component, Ty};
 use crate::components::{self, Components};
 use crate::eval::{self, MAX_ITEMS, Scope};
+use crate::messages::Messages;
 use crate::tree::{Builder, Edge, Element, Prop, Shows, Tree, boundary, childless, resolve};
 
 /// Writes the view tree as text.
@@ -72,11 +73,13 @@ pub struct Program {
 impl Program {
     pub fn compile<B: Backend>(template: &Template, backend: &B) -> Self {
         let components = template.components();
+        let messages = template.messages();
         let compile = |source: &str, nodes: &[Node]| {
             let cx = Cx {
                 source,
                 backend,
                 components,
+                messages,
                 plans: &[],
             };
             sub(cx, nodes, true)
@@ -96,6 +99,7 @@ impl Program {
             source: template.source(),
             backend,
             components: template.components(),
+            messages: template.messages(),
             plans: &self.plans,
         };
         run(&self.plan, cx, &mut Scope::new(data), &mut Vec::new(), out);
@@ -107,6 +111,7 @@ struct Cx<'c, B> {
     source: &'c str,
     backend: &'c B,
     components: &'c Components,
+    messages: &'c Messages,
     /// The compiled content of each user component (empty while compiling).
     plans: &'c [Plan],
 }
@@ -312,7 +317,14 @@ impl Plan {
         let null = Value::Null;
         let scope = Scope::new(&null);
         let mut props = Vec::new();
-        resolve::props(component, element, &cx.components.styles, &scope, &mut props);
+        resolve::props(
+            component,
+            element,
+            &cx.components.styles,
+            cx.messages,
+            &scope,
+            &mut props,
+        );
         let shows = Shows::of(component.name, &props);
         if shows == Shows::Nothing {
             return;
@@ -420,7 +432,14 @@ fn hole_pieces(cx: Cx<'_, impl Backend>, component: &'static Component, element:
     let null = Value::Null;
     let scope = Scope::new(&null);
     let mut props = Vec::new();
-    resolve::props(component, &stand_in, &cx.components.styles, &scope, &mut props);
+    resolve::props(
+        component,
+        &stand_in,
+        &cx.components.styles,
+        cx.messages,
+        &scope,
+        &mut props,
+    );
     let mut slots = Vec::new();
     for hole in &holes {
         let name = component.attr(&hole.name)?.name;
@@ -561,7 +580,7 @@ fn escaped(cx: Cx<'_, impl Backend>, text: &str) -> String {
 fn fragment<'a>(cx: Cx<'a, impl Backend>, build: impl FnOnce(&mut Builder<'a>, &mut Scope<'a>)) -> String {
     static NULL: Value = Value::Null;
     let mut scope = Scope::new(&NULL);
-    let mut builder = Builder::new(cx.source, cx.components);
+    let mut builder = Builder::new(cx.source, cx.components, cx.messages);
     build(&mut builder, &mut scope);
     let mut out = String::new();
     cx.backend.tree(&builder.finish(), &mut out);
@@ -709,7 +728,7 @@ fn run<'a>(
                         if let Some(plan) = hidden.slot.plan {
                             run(plan, caller, scope, props, out);
                         } else {
-                            let mut builder = Builder::new(caller.source, cx.components);
+                            let mut builder = Builder::new(caller.source, cx.components, cx.messages);
                             builder.nodes(hidden.slot.children, true, scope);
                             cx.backend.tree(&builder.finish(), out);
                         }
@@ -849,7 +868,7 @@ fn open<'a, B: Backend>(
     out: &mut String,
 ) -> Option<(After<B::End>, Shows)> {
     let start = props.len();
-    resolve::props(component, element, &cx.components.styles, scope, props);
+    resolve::props(component, element, &cx.components.styles, cx.messages, scope, props);
     let shows = Shows::of(component.name, &props[start..]);
     if shows == Shows::Nothing {
         props.truncate(start);
@@ -872,7 +891,7 @@ fn open<'a, B: Backend>(
 
 #[inline(never)]
 fn tree<'a>(cx: Cx<'a, impl Backend>, node: &'a Node, scope: &mut Scope<'a>, out: &mut String) {
-    let mut builder = Builder::new(cx.source, cx.components);
+    let mut builder = Builder::new(cx.source, cx.components, cx.messages);
     builder.node(node, scope);
     let tree: Tree<'_> = builder.finish();
     cx.backend.tree(&tree, out);

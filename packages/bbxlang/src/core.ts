@@ -99,19 +99,19 @@ export function language<T extends WasmTemplate, R extends Template<T>>(wasm: La
       }
       return wrap(inner);
     },
-    /** Renders plain text whatever the errors. Only `components` applies from `options`. */
+    /** Renders plain text whatever the errors. `components`, `lang` and `messages` apply from `options`. */
     renderText(source: string, data?: unknown, options?: RenderOptions): string {
       return wasm.renderText(source, json(data), options ? json(options) : "");
     },
     /**
      * What a document needs from the host, without rendering it, whatever the errors:
      * the data paths it reads, their top-level keys and the actions it calls.
-     * Only `components` applies from `options`.
+     * `components`, `lang` and `messages` apply from `options`.
      */
     deps(source: string, options?: RenderOptions): Deps {
       return JSON.parse(wasm.deps(source, options ? json(options) : "")) as Deps;
     },
-    /** The view tree whatever the errors. Only `components` applies from `options`. */
+    /** The view tree whatever the errors. `components`, `lang` and `messages` apply from `options`. */
     renderTree(source: string, data?: unknown, options?: RenderOptions): Tree {
       return JSON.parse(wasm.renderTree(source, json(data), options ? json(options) : "")) as Tree;
     },

@@ -299,3 +299,27 @@ fn links_of_the_site_are_paths_everywhere() {
     }
     assert!(links >= 9, "{links} links");
 }
+
+/// The host's own texts are escaped like any value.
+#[test]
+fn messages_of_the_host_are_escaped() {
+    let evil = "\"><script>x</script>";
+    let keys = [
+        "quote.wrote",
+        "spoiler.title",
+        "youtube.title",
+        "filters.submit",
+        "page-header.back-label",
+        "copy.done",
+        "modal.close",
+    ];
+    let options = bbxlang::Options {
+        messages: keys.iter().map(|key| ((*key).to_owned(), evil.to_owned())).collect(),
+        ..Default::default()
+    };
+    let source = "[quote=a]q[/quote][spoiler]s[/spoiler][youtube id=dQw4w9WgXcQ][filters][/filters]\
+                  [page-header title=t back=/x][/page-header][copy]c[/copy][modal id=m][/modal]";
+    let out = bbxlang_html::render_with(source, &Value::Null, &options.into());
+    assert_inert(&out);
+    assert!(!out.contains("<script"), "{out}");
+}

@@ -167,3 +167,13 @@ test("css: the styles of a document, whatever its data", () => {
   const components = { "a.bbx": "[style] x { gap: 9px; } [/style][component name=x-a][box style=x]a[/box][/component]" };
   assert.match(html.css("[x-a]", { components }), /gap:9px/);
 });
+
+test("built-in texts: in the language of the host, or its own ones", () => {
+  const source = "[quote=Ada]q[/quote][copy]c[/copy]";
+  assert.match(render(source), /title="Copy"/);
+  assert.match(render(source, null, { lang: "es" }), /data-bbx-wrote=" escribió:"/);
+  const template = compile(source, { lang: "es", messages: { "copy.label": "Copiar texto" } });
+  assert.match(template.render(), /title="Copiar texto"/);
+  assert.match(template.render(), /data-bbx-done="Copiado"/);
+  assert.match(JSON.stringify(template.renderTree()), /Copiar texto/);
+});

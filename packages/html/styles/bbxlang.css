@@ -480,6 +480,8 @@
 
 /* ── Text ─────────────────────────────────────────────────────────── */
 :where(.bbx-quote__author)::after { content: " wrote:"; font-weight: 400; color: var(--bbx-muted); }
+/* In another language: the HTML says what follows the name. */
+:where(.bbx-quote__author[data-bbx-wrote])::after { content: attr(data-bbx-wrote); }
 :where(.bbx-hl-punctuation) { color: var(--bbx-hl-punctuation); }
 :where(.bbx-hl-tag) { color: var(--bbx-hl-tag); }
 :where(.bbx-hl-keyword) { color: var(--bbx-hl-keyword); font-weight: 600; }

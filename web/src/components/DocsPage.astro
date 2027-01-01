@@ -101,6 +101,7 @@ const editUrl = `${REPO}/edit/main/web/src/docs/${lang}/${slug || "index"}.bbx`;
     for (const el of document.querySelectorAll<HTMLElement>(".live-frame")) {
       hydrate(el, {
         // Dates in the language of the page.
+        locale: document.documentElement.lang,
         actions: new Proxy({}, { get: () => (_v: unknown, e?: Event) => (e?.currentTarget as HTMLElement | undefined)?.animate?.([{ transform: "scale(.94)" }, { transform: "none" }], 260) }),
       });
     }

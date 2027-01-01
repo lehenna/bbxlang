@@ -122,9 +122,9 @@ export function docSource(lang: Lang, slug: string): string {
 }
 
 /** With the CSS of its `[style]`s, if it has some. */
-function styled(code: string, data: unknown): string {
+function styled(code: string, data: unknown, lang: Lang): string {
   const styles = css(code);
-  return (styles && `<style>${styles}</style>`) + render(code, data);
+  return (styles && `<style>${styles}</style>`) + render(code, data, { lang });
 }
 
 export function renderDoc(lang: Lang, slug: string) {
@@ -140,7 +140,7 @@ export function renderDoc(lang: Lang, slug: string) {
     throw new Error(`src/docs/${lang}/${slug || "index"}.bbx:${e.range.start.line}:${e.range.start.column} ${e.message} [${e.code}]`);
   }
 
-  let html = render(source, data);
+  let html = render(source, data, { lang });
 
   // Headings (before live examples are inserted, so their headings stay out of the TOC).
   const toc: Heading[] = [];
@@ -173,7 +173,7 @@ export function renderDoc(lang: Lang, slug: string) {
     if (!live) return block;
     return (
       `<figure class="live">${block}<div class="live-out"><span class="live-label">${iconSvg("eye")}${labels.result}</span>` +
-      `<div class="bbx-frame live-frame">${styled(code, data)}</div></div></figure>`
+      `<div class="bbx-frame live-frame">${styled(code, data, lang)}</div></div></figure>`
     );
   });
 

@@ -103,3 +103,11 @@ test("bbx: the same module, in Vite", () => {
   assert.throws(() => transform.call(context, "Hi\n [b]open", file), /page\.bbx:2:2 .*BBX104/);
   assert.deepEqual(errors[0].loc, { file, line: 2, column: 2 });
 });
+
+test("createSheet: built-in texts of the app, and `bbx` for one use", () => {
+  const Sheet = createSheet("[copy]c[/copy]{{bbx}}", { app: () => ({ lang: "es" }) });
+  assert.match(renderToStaticMarkup(h(Sheet)), /title="Copiar"/);
+  assert.match(renderToStaticMarkup(h(Sheet, { bbx: { lang: "en" } })), /title="Copy"/);
+  assert.match(renderToStaticMarkup(h(Sheet, { bbx: { messages: { "copy.label": "Take it" } } })), /title="Take it"/);
+  assert.match(renderToStaticMarkup(h(Sheet, { bbx: "data" })), /data<\/div>/);
+});

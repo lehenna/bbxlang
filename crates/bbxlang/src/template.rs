@@ -7,6 +7,7 @@ use serde_json::Value;
 use crate::ast::{Document, Node};
 use crate::components::Components;
 use crate::diagnostics::Diagnostic;
+use crate::messages::Messages;
 use crate::styles::Style;
 use crate::tree::{self, Hosts, Tree};
 
@@ -22,6 +23,7 @@ pub struct Template {
     /// User components (`[component]`), from the document and the host's libraries.
     components: Components,
     diagnostics: Vec<Diagnostic>,
+    messages: Messages,
 }
 
 impl Template {
@@ -36,7 +38,20 @@ impl Template {
             document,
             components,
             diagnostics,
+            messages: Messages::default(),
         }
+    }
+
+    /// With the built-in texts in the language of the host.
+    pub(crate) fn localized(mut self, options: &crate::Options) -> Self {
+        self.messages = Messages::new(options.lang.as_deref(), &options.messages);
+        self
+    }
+
+    /// The built-in texts of the host, for renderers. Unstable, like [`crate::backend`].
+    #[doc(hidden)]
+    pub fn messages(&self) -> &Messages {
+        &self.messages
     }
 
     /// The document as it was written.
@@ -55,20 +70,41 @@ impl Template {
     /// User components are expanded, except hosts, which the platform draws
     /// ([`crate::Node::Host`]).
     pub fn render_tree<'a>(&'a self, data: &'a Value) -> Tree<'a> {
-        tree::build(&self.source, &self.document, data, &self.components, Hosts::All)
+        tree::build(
+            &self.source,
+            &self.document,
+            data,
+            &self.components,
+            &self.messages,
+            Hosts::All,
+        )
     }
 
     /// The tree for renderers that write everything themselves: hosts are
     /// their fallback, and there are no keys. Unstable, like [`crate::backend`].
     #[doc(hidden)]
     pub fn render_expanded<'a>(&'a self, data: &'a Value) -> Tree<'a> {
-        tree::build(&self.source, &self.document, data, &self.components, Hosts::Expanded)
+        tree::build(
+            &self.source,
+            &self.document,
+            data,
+            &self.components,
+            &self.messages,
+            Hosts::Expanded,
+        )
     }
 
     /// [`render_tree`](Self::render_tree) for a platform that draws only the
     /// hosts with these names: the rest are the fallback of their definition.
     pub fn render_keeping<'a>(&'a self, data: &'a Value, hosts: &'a [String]) -> Tree<'a> {
-        tree::build(&self.source, &self.document, data, &self.components, Hosts::Only(hosts))
+        tree::build(
+            &self.source,
+            &self.document,
+            data,
+            &self.components,
+            &self.messages,
+            Hosts::Only(hosts),
+        )
     }
 
     /// Every style that it can use, whatever the data, with each place that it

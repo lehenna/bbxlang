@@ -35,6 +35,7 @@ use crate::ast;
 use crate::catalog::Component;
 use crate::components::{self, Components, Definition};
 use crate::eval::{self, MAX_ITEMS, Scope};
+use crate::messages::Messages;
 use crate::styles::{Style, Styles, Table};
 
 pub use resolve::MAX_POINTS;
@@ -675,10 +676,11 @@ pub fn build<'a>(
     document: &'a ast::Document,
     data: &'a Value,
     components: &'a Components,
+    messages: &'a Messages,
     hosts: Hosts<'a>,
 ) -> Tree<'a> {
     let mut scope = Scope::new(data);
-    let mut builder = Builder::new(source, components);
+    let mut builder = Builder::new(source, components, messages);
     builder.view = !matches!(hosts, Hosts::Expanded);
     builder.kept = hosts;
     builder.keyed = builder.view && varies(&document.children);
@@ -691,6 +693,7 @@ pub(crate) struct Builder<'a> {
     /// The source of the nodes being built (a component's, inside one).
     source: &'a str,
     components: &'a Components,
+    messages: &'a Messages,
     nodes: Vec<Slot<'a>>,
     props: Vec<(&'static str, Prop<'a>)>,
     /// Whether the last node is text that the next text can extend (a
@@ -713,10 +716,11 @@ pub(crate) struct Builder<'a> {
 }
 
 impl<'a> Builder<'a> {
-    pub(crate) fn new(source: &'a str, components: &'a Components) -> Self {
+    pub(crate) fn new(source: &'a str, components: &'a Components, messages: &'a Messages) -> Self {
         Self {
             source,
             components,
+            messages,
             nodes: Vec::new(),
             props: Vec::new(),
             open_text: false,
@@ -931,7 +935,14 @@ impl<'a> Builder<'a> {
         self.add_key();
         let index = self.nodes.len();
         let start = self.props.len();
-        resolve::props(component, element, &self.components.styles, scope, &mut self.props);
+        resolve::props(
+            component,
+            element,
+            &self.components.styles,
+            self.messages,
+            scope,
+            &mut self.props,
+        );
         let shows = Shows::of(component.name, &self.props[start..]);
         let bracket = (component.name == "bracket").then(|| {
             let matches = self.take_prop(start, "matches");

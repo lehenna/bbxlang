@@ -73,3 +73,10 @@ test("the integration turns a `.bbx` into a component, and leaves `?raw` alone",
   assert.throws(() => documents.transform.call(context, "[b]Hi\n[button action=nope]", file), (error) => error.loc.line === 1 && /src\/sheets\/songs\.bbx:1:1 /.test(error.message));
   assert.match(actions.load(actions.resolveId("virtual:bbxlang/actions")), /^export \* from ".*examples\/astro\/src\/bbx-actions\.ts";$/);
 });
+
+test("built-in texts of the app, and `bbx` for one use", async () => {
+  const Sheet = createSheet("[copy]c[/copy]{{bbx}}", { app: () => ({ lang: "es" }) });
+  assert.match(await show(Sheet), /title="Copiar"/);
+  assert.match(await show(Sheet, { bbx: { lang: "en" } }), /title="Copy"/);
+  assert.match(await show(Sheet, { bbx: "data" }), /data$/);
+});

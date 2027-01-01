@@ -132,12 +132,12 @@ export default function Playground({ lang, links, logo }: Props) {
       dataError = (e as Error).message;
     }
     const t0 = performance.now();
-    const html = bbxlang.render(source, data);
+    const html = bbxlang.render(source, data, { lang });
     const css = bbxlang.css(source);
     const ms = performance.now() - t0;
     const diags = bbxlang.lint(source, { data });
     return { html, css, ms, diags, dataError };
-  }, [bbxlang, source, dataText]);
+  }, [bbxlang, source, dataText, lang]);
 
   const counts = useMemo(() => {
     const c = { error: 0, warning: 0, info: 0 };

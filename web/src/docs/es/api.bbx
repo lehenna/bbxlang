@@ -86,8 +86,17 @@ try {
   [tr][td][icode]components: Record<string, string>[/icode][/td][td][icode]compile[/icode], [icode]render[/icode], [icode]check[/icode], [icode]lint[/icode][/td][td]Bibliotecas de componentes: un nombre → un código con definiciones [icode][component][/icode]. Ver [url=/es/docs/user-components/]Componentes propios[/url].[/td][/tr]
   [tr][td][icode]classes: Record<string, string>[/icode][/td][td][icode]compile[/icode], [icode]render[/icode] de [icode]@bbxlang/html[/icode][/td][td]Tus clases para cada slot [icode]bbx-*[/icode]. Ver [url=/es/docs/theme/]Tema y clases[/url].[/td][/tr]
   [tr][td][icode]origin: string[/icode][/td][td]las mismas, y [icode]renderView[/icode][/td][td]La dirección de tu sitio, como [icode]https://site.com[/icode]. Los enlaces con exactamente ese origen se escriben como rutas, sin el [icode]rel[/icode] de los enlaces externos.[/td][/tr]
+  [tr][td][icode]lang: string[/icode][/td][td][icode]compile[/icode], [icode]render[/icode], [icode]renderView[/icode], [icode]renderText[/icode], [icode]renderTree[/icode][/td][td]El idioma de los textos propios, como [icode]es[/icode]. Mira [url=#idiomas]Idiomas[/url].[/td][/tr]
+  [tr][td][icode]messages: Record<string, string>[/icode][/td][td]los mismos[/td][td]Tus propios textos.[/td][/tr]
   [tr][td][icode]rules: Record<string, Level>[/icode][/td][td][icode]lint[/icode], [icode]fix[/icode][/td][td]Pone cada regla en [icode]off[/icode], [icode]info[/icode], [icode]warn[/icode] o [icode]error[/icode].[/td][/tr]
 [/table]
+
+[h3]Idiomas[/h3]
+[p]Algunos componentes muestran un texto propio cuando el documento no da uno: el [i]Copiar[/i] de [icode][copy][/icode], el [i]Cerrar[/i] de [icode][modal][/icode], el [i]escribió:[/i] de [icode][quote][/icode]. Están en inglés; el español viene incluido y puedes poner los tuyos.[/p]
+[code=ts]render(source, data, { lang: "es" });
+render(source, data, { messages: { "copy.label": "Copiar el código" } });[/code]
+[p][icode]messages[/icode] gana a [icode]lang[/icode], y lo que escribe el autor gana a ambos. Cada mensaje es [icode]componente.atributo[/icode]: [icode]breadcrumbs.label[/icode], [icode]bracket.round-label[/icode], [icode]bracket.winner-label[/icode], [icode]bracket.loser-label[/icode], [icode]copy.label[/icode], [icode]copy.done[/icode], [icode]filters.submit[/icode], [icode]modal.close[/icode], [icode]page-header.back-label[/icode], [icode]pagination.label[/icode], [icode]pagination.prev-label[/icode], [icode]pagination.next-label[/icode], [icode]standings.rank-label[/icode] y [icode]standings.name-label[/icode]; y además [icode]quote.wrote[/icode], [icode]spoiler.title[/icode] y [icode]youtube.title[/icode].[/p]
+[p]Un [icode].bbx[/icode] importado toma [icode]lang[/icode] y [icode]messages[/icode] de lo que exporta [icode]bbx-components[/icode], o de su prop [icode]bbx[/icode] para un solo uso.[/p]
 
 [h3]Diagnostic[/h3]
 [code=ts]interface Diagnostic {
